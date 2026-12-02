@@ -42,15 +42,6 @@ nav{position:sticky;top:0;z-index:200;height:68px;padding:0 5%;background:#0a3d4
 .nav-wb{display:flex;flex-direction:column;line-height:1.1}
 .nav-wb-top{font-size:.58rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#5eead4}
 .nav-wb-bot{font-size:.95rem;font-weight:800;color:#5eead4}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.nav-links{display:flex;gap:8px;list-style:none}
-.nav-links a{font-size:.82rem;font-weight:500;color:#a7f3e8;text-decoration:none;transition:color .2s}
-.nav-links a:hover{color:#5eead4}
-.nav-pill{display:inline-flex;align-items:center;gap:7px;background:#f97316;color:#fff;padding:9px 20px;border-radius:100px;font-size:.8rem;font-weight:800;text-decoration:none;transition:background .2s,transform .2s;white-space:nowrap;box-shadow:0 4px 14px rgba(249,115,22,.4)}
-.nav-pill:hover{background:#fb8c3c;transform:translateY(-1px)}
-.nav-pill-sm{padding:7px 16px;font-size:.76rem}
-.hb{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:4px}
-.hb span{width:22px;height:2px;background:#e0fdfb;border-radius:2px;display:block;transition:.3s}
 
 
 /* ─── HERO ─── */
@@ -157,10 +148,6 @@ footer{background:#0a3d42;padding:40px 5%;display:flex;justify-content:space-bet
   .hero-right{min-height:320px;padding:40px}
 }
 @media(max-width:768px){
-  .nav-links{display:none}
-  .nav-links.mob{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;position:absolute;top:100%;left:0;right:0;background:#0a3d42;padding:14px 5%;border-bottom:1px solid #0d9488;gap:8px;z-index:99}
-  .nav-pill-sm{padding:7px 14px;font-size:.74rem}
-  .hb{display:flex}
   .pub-grid{grid-template-columns:1fr}
 }
 @media(max-width:500px){
@@ -204,8 +191,8 @@ body{background:#fffaf3}
 .toast{bottom:88px}
 
 /* Microinteracciones: respuesta inmediata al toque */
-.hero-cta-primary,.hero-cta-sec,.nav-pill,.cnt-btn{transition:transform .15s var(--ease-out),background .2s,border-color .2s,box-shadow .2s}
-.hero-cta-primary:active,.hero-cta-sec:active,.nav-pill:active,.cnt-btn:active{transform:scale(.96)}
+.hero-cta-primary,.hero-cta-sec,.cnt-btn{transition:transform .15s var(--ease-out),background .2s,border-color .2s,box-shadow .2s}
+.hero-cta-primary:active,.hero-cta-sec:active,.cnt-btn:active{transform:scale(.96)}
 
 /* Reveal con GSAP: se saca la transición CSS para que no se pelee con el movimiento */
 .gs-on .reveal{transition:none}
@@ -275,22 +262,27 @@ body{background:#fffaf3}
   .px-card:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.px-sheet svg{animation:none!important}}
-/* ─── ACCESOS: fila compacta con miniaturas ─── */
-.acc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px 5%;background:#fffaf3}
-.acc-card{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;background:#fff;border:0;border-radius:14px;box-shadow:0 2px 10px rgba(120,80,30,.08);text-decoration:none;color:#0a3d42;font-family:inherit;text-align:left;cursor:pointer;transition:transform .15s var(--ease-out),box-shadow .2s}
-.acc-card img{display:block;width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0}
+/* ─── ACCESOS DENTRO DEL MENÚ (a la altura del logo) ─── */
+.nav-acc{display:flex;align-items:center;gap:10px}
+.acc-card{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;background:rgba(255,255,255,.09);border:0;border-radius:12px;color:#fff;text-decoration:none;font-family:inherit;text-align:left;cursor:pointer;transition:transform .15s var(--ease-out),background .2s}
+.acc-card img{display:block;width:40px;height:40px;border-radius:8px;object-fit:cover;flex-shrink:0}
 .acc-t{min-width:0}
-.acc-t b{display:block;font-size:.95rem;font-weight:800;line-height:1.2}
-.acc-t small{display:block;font-size:.74rem;color:#6b6357;line-height:1.35;margin-top:2px}
-@media(hover:hover){.acc-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(120,80,30,.14)}}
-.acc-card:active{transform:scale(.98)}
-@media(max-width:700px){
-  .acc-row{gap:8px;padding:10px 4%}
-  .acc-card{flex-direction:column;align-items:center;gap:6px;padding:8px 6px 9px;text-align:center}
-  .acc-t small{display:none}
-  .acc-t b{font-size:.8rem}
-  .acc-card img{width:46px;height:46px}
+.acc-t b{display:block;font-size:.86rem;font-weight:800;line-height:1.2;white-space:nowrap}
+.acc-t small{display:block;font-size:.66rem;color:#a7d9d6;line-height:1.3;margin-top:1px;white-space:nowrap}
+.acc-card.acc-tienda{background:#f97316}
+.acc-card.acc-tienda small{color:rgba(255,255,255,.9)}
+.acc-card.acc-tienda img{outline:2px solid rgba(255,255,255,.4);outline-offset:-2px}
+@media(hover:hover){.acc-card:hover{background:rgba(255,255,255,.18)}.acc-card.acc-tienda:hover{background:#fb8c3c}}
+.acc-card:active{transform:scale(.97)}
+@media(max-width:1180px){.acc-t small{display:none}.acc-card{padding-right:14px}}
+@media(max-width:768px){
+  .nav-acc{gap:6px}
+  .acc-card{flex-direction:column;justify-content:center;gap:2px;padding:5px 5px 4px;min-width:54px;text-align:center;border-radius:10px}
+  .acc-card img{width:34px;height:34px}
+  .acc-t b{font-size:.6rem;font-weight:700}
+  .nav-wb{display:none}
 }
+@media(max-width:380px){.nav-acc{gap:4px}.acc-card{min-width:50px}.acc-card img{width:32px;height:32px}}
 </style>
 <script>
 /* Si el usuario NO pidió reducir movimiento, los adornos esperan a GSAP (máx. 2,5 s). El texto nunca se oculta. */
@@ -315,36 +307,23 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
       <span class="nav-wb-bot">Garmendia</span>
     </div>
   </a>
-  <div class="nav-actions">
-    <ul class="nav-links" id="nl">
-      <li><a href="#" id="nav-contact" class="nav-pill nav-pill-sm">
-        <svg aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Contacto</a></li>
-      <li><a href="farmaclick.html" class="nav-pill nav-pill-sm"><svg aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Turnos</a></li>
-    </ul>
-    <a href="tienda.html" class="nav-pill">
-      <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" width="14"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-      Tienda
+  <div class="nav-acc">
+    <button type="button" class="acc-card" id="acc-open-contact" aria-label="Contactanos">
+      <img src="img/acc-contacto.webp" alt="" width="40" height="40" decoding="async">
+      <span class="acc-t"><b>Contactanos</b><small>WhatsApp, Instagram y ubicación</small></span>
+    </button>
+    <a class="acc-card acc-tienda" href="tienda.html">
+      <img src="img/acc-tienda.webp" alt="" width="40" height="40" decoding="async">
+      <span class="acc-t"><b>Tienda</b><small>Catálogo y ofertas online</small></span>
+    </a>
+    <a class="acc-card" href="farmaclick.html">
+      <img src="img/acc-turnos.webp" alt="" width="40" height="40" decoding="async">
+      <span class="acc-t"><b>Turnos</b><small>Farmacia de guardia más cercana</small></span>
     </a>
   </div>
-  <button class="hb" id="hb" aria-label="Abrir menú" aria-expanded="false" aria-controls="nl"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- ACCESOS RÁPIDOS (franja) -->
-<div class="acc-row" id="acc-wrap">
-  <button type="button" class="acc-card" id="acc-open-contact">
-    <img src="img/acc-contacto.webp" alt="" width="56" height="56" decoding="async">
-    <span class="acc-t"><b>Contactanos</b><small>WhatsApp, Instagram y ubicación</small></span>
-  </button>
-  <a class="acc-card" href="tienda.html">
-    <img src="img/acc-tienda.webp" alt="" width="56" height="56" decoding="async">
-    <span class="acc-t"><b>Tienda</b><small>Catálogo y ofertas online</small></span>
-  </a>
-  <a class="acc-card" href="farmaclick.html">
-    <img src="img/acc-turnos.webp" alt="" width="56" height="56" decoding="async">
-    <span class="acc-t"><b>Turnos</b><small>Farmacia de guardia más cercana</small></span>
-  </a>
-</div>
-
 <!-- HERO -->
 <section id="hero">
   <div class="hero-left">
@@ -483,9 +462,6 @@ function toast(m,err){
   t.textContent=m;t.className='toast on'+(err?' err':'');
   setTimeout(()=>t.className='toast',err?4000:2600);
 }
-
-// ── NAV ──
-document.getElementById('hb').addEventListener('click',function(){const open=document.getElementById('nl').classList.toggle('mob');this.setAttribute('aria-expanded',open?'true':'false');});
 
 // ── REVEAL ──
 
