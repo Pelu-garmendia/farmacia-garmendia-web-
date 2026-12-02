@@ -1,17 +1,22 @@
-# Farmacia Garmendia — Sitio Web
+# Farmacia Garmendia — sitio web
 
-Sitio web oficial de Farmacia Garmendia, Laferrere, Buenos Aires.
+Sitio de Farmacia Garmendia (Garmendia 3402, Laferrere). Se publica en Netlify desde GitHub: cada push a `main` actualiza el sitio.
 
-## Archivos
-- `index.html` — Página principal
-- `tienda.html` — Tienda virtual con panel Admin
-- `farmaclick.html` — Turnos de guardia La Matanza
-- `netlify.toml` — Configuración de Netlify
+## Páginas
+- `index.html` — portada: datos de la farmacia, horarios, servicios y accesos.
+- `tienda.html` — catálogo y ofertas (se leen de Supabase; si no responde, usa un respaldo incluido en la página).
+- `farmaclick.html` — farmacias de turno de La Matanza.
+- `admin.html` — panel privado (`/admin`): avisos de turnos, productos y ofertas. Requiere sesión de Supabase.
+- `data/turnos-db.js` — farmacias y calendario de turnos (lo usan FarmaClick y el admin).
 
-## Deploy
-Conectado a Netlify con deploy automático.
-Cada push a `main` actualiza el sitio automáticamente.
+## Datos (Supabase)
+Tablas `productos`, `ofertas` y `turnos_avisos`, y el bucket de fotos `productos`. Lectura pública solo de lo publicado; escribe únicamente el admin con sesión iniciada. Los avisos de turno se borran solos a las 8:30 hs (fin del turno).
+Una función programada de Netlify (`netlify/functions/supabase-keepalive.mjs`) hace una consulta por día para que el proyecto gratuito no se pause.
 
-## Inventario
-Las imágenes y el inventario JSON están en:
-[imagenes-farmacia](https://github.com/Pelu-garmendia/imagenes-farmacia)
+## Mantenimiento anual: calendario de turnos
+El calendario de `data/turnos-db.js` cubre un solo año. Al cargar uno nuevo, cambiar `CAL_YEAR` en `farmaclick.html` (hoy 2026). Mientras falte, FarmaClick muestra "Calendario pendiente" con un botón de WhatsApp.
+
+## Imágenes
+- `img/` — fotos y logos del sitio (con una semana de caché).
+- `img/p/` — versiones livianas (WebP) de las fotos pesadas de productos y ofertas; `tienda.html` las usa a través del mapa `IMG_OPT`.
+- Las fotos originales de productos siguen en [imagenes-farmacia](https://github.com/Pelu-garmendia/imagenes-farmacia); las que se suben desde `/admin` van a Supabase Storage.

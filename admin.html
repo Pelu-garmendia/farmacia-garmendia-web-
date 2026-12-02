@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin · Farmacia Garmendia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4f7f8;--card:#fff;--ink:#0f2a33;--muted:#5f7680;--line:#dbe5e8;
-  --brand:#0e8a7d;--brand-d:#0a6b61;--danger:#dc2626;--ok:#15803d;--aviso-bg:#fef2f2;--off:#94a3b8;
+  --brand:#0f766e;--brand-d:#0b5f57;--btn:#0f766e;--danger:#dc2626;--ok:#15803d;--aviso-bg:#fef2f2;--off:#94a3b8;
 }
 @media (prefers-color-scheme: dark){
   :root{--bg:#0b1a20;--card:#12262e;--ink:#e6f1f3;--muted:#8fa8b1;--line:#23404a;--brand:#2dd4bf;--brand-d:#14b8a6;--aviso-bg:#3a1a1d;--off:#64808a}
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header h1{font-size:16px;margin:0}
 main{max-width:720px;margin:0 auto;padding:16px}
@@ -22,12 +24,12 @@ main{max-width:720px;margin:0 auto;padding:16px}
 label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 4px}
 input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 button{font:inherit;cursor:pointer}
-.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;width:100%}
+.btn{background:var(--btn,#0f766e);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;width:100%}
 .btn:disabled{opacity:.6}
 .btn-ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;width:auto}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-weight:700}
-.tab[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tab[aria-selected="true"]{background:var(--btn,#0f766e);color:#fff;border-color:var(--btn,#0f766e)}
 .tab[disabled]{opacity:.55;cursor:not-allowed;border-style:dashed}
 .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
 .farm{display:flex;align-items:center;gap:12px;justify-content:space-between}
@@ -112,7 +114,7 @@ dialog form{padding:18px}
     <div id="sec-turnos">
     <div class="card">
       <h2 style="margin:0 0 4px;font-size:17px">Avisos de turnos</h2>
-      <p class="sub">Activá el aviso de una farmacia y contá qué pasa. Lo ven todos los visitantes de FarmaClick.</p>
+      <p class="sub">Activá el aviso de una farmacia y contá qué pasa. Lo ven todos los visitantes de FarmaClick y se borra solo cuando termina el turno (8:30 hs).</p>
       <div id="lista"></div>
       <p class="msg" id="msg-guardar" role="status"></p>
       <button class="btn" type="button" id="btn-guardar">Guardar cambios</button>
@@ -249,19 +251,19 @@ function render() {
     w.dataset.nombre = f.nombre;
     w.innerHTML = `
       <div class="farm">
-        <div><b>Farmacia ${esc(f.nombre)}</b><small>${esc(f.dir)}, ${esc(f.loc)}</small><span class="estado">${on ? '● Con aviso' : '● Sin aviso'}</span></div>
+        <div><b>Farmacia ${esc(f.nombre)}</b><small>${esc(f.dir)}, ${esc(f.loc)}</small><span class="estado">${on ? '● Con aviso · vence ' + venceTxt(a.vence_at) : '● Sin aviso'}</span></div>
         <button type="button" class="switch" aria-pressed="${on}" aria-label="Aviso para Farmacia ${esc(f.nombre)}"></button>
       </div>
       <div class="detalle">
         <label>Motivo</label>
-        <select class="f-motivo">
+        <select class="f-motivo" aria-label="Motivo del aviso para Farmacia ${esc(f.nombre)}">
           ${Object.entries(MOTIVOS).map(([k, v]) => `<option value="${k}"${a && a.motivo === k ? ' selected' : ''}>${v}</option>`).join('')}
         </select>
         <label>Detalle (opcional)</label>
-        <input class="f-detalle" maxlength="200" placeholder="Ej: por inventario anual" value="${a ? esc(a.detalle) : ''}">
+        <input class="f-detalle" aria-label="Detalle del aviso para Farmacia ${esc(f.nombre)}" maxlength="200" placeholder="Ej: por inventario anual" value="${a ? esc(a.detalle) : ''}">
         <div class="count"><span class="f-cont">${a ? a.detalle.length : 0}</span>/200</div>
         <label>Reabre a las (opcional)</label>
-        <input class="f-hora" type="time" value="${a && a.reabre_hora ? esc(a.reabre_hora) : ''}">
+        <input class="f-hora" aria-label="Hora de reapertura de Farmacia ${esc(f.nombre)}" type="time" value="${a && a.reabre_hora ? esc(a.reabre_hora) : ''}">
       </div>`;
     cont.appendChild(w);
   });
@@ -273,7 +275,7 @@ $('lista').addEventListener('click', e => {
   const on = b.getAttribute('aria-pressed') !== 'true';
   b.setAttribute('aria-pressed', on);
   b.closest('.farm-wrap').classList.toggle('on', on);
-  b.closest('.farm-wrap').querySelector('.estado').textContent = on ? '● Con aviso' : '● Sin aviso';
+  b.closest('.farm-wrap').querySelector('.estado').textContent = on ? '● Con aviso · vence al terminar el turno' : '● Sin aviso';
 });
 $('lista').addEventListener('input', e => {
   if (e.target.classList.contains('f-detalle'))
@@ -282,11 +284,21 @@ $('lista').addEventListener('input', e => {
 
 function msg(id, t, cls) { const m = $(id); m.textContent = t; m.className = 'msg ' + (cls || ''); }
 
+// Fin del turno actual: las 8:30 hs (hora de Argentina) siguientes. Igual que la regla de la base de datos.
+function finDelTurno() {
+  const ar = Date.now() - 3 * 3600e3;                         // hora de Argentina (UTC-3, sin horario de verano)
+  const d = new Date(ar - (8 * 60 + 30) * 60e3);
+  const medianoche = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  return new Date(medianoche + (24 * 60 + 8 * 60 + 30) * 60e3 + 3 * 3600e3).toISOString();
+}
+const venceTxt = iso => new Date(iso).toLocaleString('es-AR', { weekday: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'America/Argentina/Buenos_Aires' });
+
 async function cargarAvisos() {
   const { data, error } = await sb.from('turnos_avisos').select('*');
   if (error) { msg('msg-guardar', 'No se pudieron cargar los avisos.', 'err'); return; }
   avisos = {};
-  data.forEach(r => { avisos[r.farmacia] = r; });
+  const ahora = Date.now();
+  data.forEach(r => { if (new Date(r.vence_at).getTime() > ahora) avisos[r.farmacia] = r; });   // los vencidos cuentan como apagados
   render();
 }
 
@@ -302,13 +314,15 @@ async function guardar() {
         motivo: w.querySelector('.f-motivo').value,
         detalle: w.querySelector('.f-detalle').value.trim().slice(0, 200),
         reabre_hora: w.querySelector('.f-hora').value || null,
-        updated_at: new Date().toISOString()
+        updated_at: new Date().toISOString(),
+        vence_at: finDelTurno()
       });
     } else if (avisos[nombre]) apagar.push(nombre);
   });
   let error = null;
   if (activos.length) ({ error } = await sb.from('turnos_avisos').upsert(activos));
   if (!error && apagar.length) ({ error } = await sb.from('turnos_avisos').delete().in('farmacia', apagar));
+  if (!error) await sb.from('turnos_avisos').delete().lt('vence_at', new Date().toISOString());   // limpia los vencidos
   btn.disabled = false;
   if (error) { msg('msg-guardar', 'No se pudo guardar. Probá de nuevo.', 'err'); return; }
   msg('msg-guardar', '✓ Guardado. Ya se ve en FarmaClick.', 'ok');

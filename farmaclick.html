@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1e3a5f" />
-  <meta name="description" content="Farmacia Garmendia, farmacias de turno en La Matanza" />
+  <meta name="theme-color" content="#0a3d42" />
+  <meta name="description" content="Farmacias de turno en La Matanza: grupo del día, direcciones y cómo llegar. Calendario de Laferrere, por Farmacia Garmendia." />
+  <link rel="canonical" href="https://farmagarmendia.netlify.app/farmaclick" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Turnos de Farmacia · Farmacia Garmendia" />
+  <meta property="og:description" content="Farmacias de turno en La Matanza: grupo del día, direcciones y cómo llegar." />
+  <meta property="og:image" content="https://farmagarmendia.netlify.app/img/frente.jpg" />
+  <meta property="og:url" content="https://farmagarmendia.netlify.app/farmaclick" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png"/>
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png"/>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Farmacia Garmendia" />
@@ -24,7 +33,7 @@
   </script> -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Farmacia%20Garmendia%22%2C%22short_name%22%3A%22Turnos%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2300b894%22%2C%22theme_color%22%3A%22%2200b894%22%2C%22lang%22%3A%22es-AR%22%7D" />
 
   <style>
@@ -53,7 +62,7 @@
     }
 
     html, body {
-      font-family: 'Nunito', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background: #0b1524;
       color: #e8f0fe;
       min-height: 100%;
@@ -71,7 +80,7 @@
     #install-btn {
       background: var(--brand); color: #fff; border: none; border-radius: 20px;
       padding: 6px 16px; font-size: 12px; font-weight: 700; cursor: pointer;
-      font-family: 'Nunito', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
     #install-close { background: none; border: none; font-size: 18px; color: var(--gray-500); cursor: pointer; padding: 0 4px; }
 
@@ -108,7 +117,7 @@
       background: var(--wsp); color: #fff; border: none; border-radius: 20px;
       padding: 6px 12px; font-size: 11px; font-weight: 700; cursor: pointer;
       display: flex; align-items: center; gap: 5px; white-space: nowrap;
-      text-decoration: none; font-family: 'Nunito', sans-serif; flex-shrink: 0;
+      text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif; flex-shrink: 0;
     }
     .btn-wsp svg { width: 14px; height: 14px; fill: #fff; }
 
@@ -132,7 +141,7 @@
       background: #152847; border: 1.5px solid #22c55e;
       border-radius: var(--radius-sm); padding: 10px 36px 10px 12px;
       font-size: 14px; font-weight: 700; color: #e8f0fe;
-      font-family: 'Nunito', sans-serif; cursor: pointer; outline: none;
+      font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; outline: none;
     }
     #locality-select:focus { box-shadow: 0 0 0 3px rgba(0,184,148,0.2); }
 
@@ -253,7 +262,7 @@
       color: #fff; border: none; border-radius: 22px;
       padding: 11px 24px; font-size: 13px; font-weight: 700; cursor: pointer;
       display: flex; align-items: center; gap: 7px;
-      text-decoration: none; font-family: 'Nunito', sans-serif;
+      text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif;
       box-shadow: 0 4px 14px rgba(0,184,148,0.35);
     }
     .btn-anunciar svg { width: 16px; height: 16px; fill: #fff; }
@@ -269,14 +278,14 @@
     .date-row { display: flex; gap: 8px; align-items: center; }
     .date-row input[type=date] {
       flex: 1; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
-      padding: 9px 11px; font-size: 13px; font-family: 'Nunito', sans-serif;
+      padding: 9px 11px; font-size: 13px; font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg); color: var(--gray-900); outline: none;
     }
     .date-row input[type=date]:focus { border-color: var(--brand); }
     .btn-buscar {
       background: var(--brand); color: #fff; border: none; border-radius: var(--radius-sm);
       padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
-      font-family: 'Nunito', sans-serif; white-space: nowrap;
+      font-family: 'Plus Jakarta Sans', sans-serif; white-space: nowrap;
     }
     .result-box {
       display: none; margin-top: 10px; background: var(--brand-light);
@@ -384,7 +393,7 @@
       border: none; border-radius: 22px;
       padding: 13px 28px; font-size: 14px; font-weight: 900;
       cursor: pointer; display: inline-flex; align-items: center;
-      gap: 8px; text-decoration: none; font-family: 'Nunito', sans-serif;
+      gap: 8px; text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif;
       box-shadow: 0 4px 16px rgba(0,0,0,0.2);
       width: 100%; justify-content: center;
     }
@@ -403,6 +412,65 @@
     }
     .fcard-warning b { color: #fecaca; }
 
+    /* ═══ TEMA CÁLIDO (acorde a la portada y la tienda) ═══ */
+    :root {
+      --brand: #0f766e; --brand-dark: #0b5f57; --wsp: #0e7c3f; --maps: #c2410c; --brand-light: rgba(13,148,136,0.10);
+      --gray-900: #0a3d42; --gray-500: #6b6357; --gray-200: #f1e3cf; --gray-100: #fff1de;
+      --bg: #fffaf3; --card: #ffffff;
+      --shadow-sm: 0 2px 10px rgba(120,80,30,.08); --shadow-md: 0 6px 18px rgba(120,80,30,.13);
+      --fg-sh: 0 2px 10px rgba(120,80,30,.08); --fg-sh2: 0 6px 18px rgba(120,80,30,.13);
+      --ease: cubic-bezier(.22,1,.36,1);
+    }
+    html, body { background: #fffaf3; color: #0a3d42; }
+    #install-banner { border-bottom: 0; }
+    .topbar { background: #0a3d42; border-bottom: 0; box-shadow: none; }
+    .logo-name { color: #fff; }
+    .logo-sub { color: #a7d9d6; }
+    .promo-strip { background: #fff1de; }
+    .promo-strip-text { color: #0a3d42; }
+    .promo-strip-text small { color: #6b6357; opacity: 1; }
+    .locality-bar { background: #fffaf3; border-bottom: 0; }
+    #locality-select { background: #fff; border: 0; color: #0a3d42; box-shadow: var(--shadow-sm); }
+    #locality-select:focus { box-shadow: 0 0 0 2px #0d9488; }
+    .hero { background: linear-gradient(150deg, #0a3d42 0%, #0d5c63 100%); border-bottom: 0; }
+    .section-title { color: #0f766e; }
+    .fcard { background: #fff; border: 0; box-shadow: var(--shadow-sm); }
+    .fcard.featured { box-shadow: 0 0 0 2px #0d9488, var(--shadow-sm); }
+    .fcard-logo { border-color: var(--gray-200); }
+    .fcard-logo.featured-logo { border-color: #0d9488; }
+    .picker-card, .ad-slot { background: #fff; }
+    .ad-slot { border: 1.5px dashed rgba(13,148,136,.4); }
+    .offline-toast, #offline-toast { background: #0a3d42; color: #fff; border: 0; }
+    .fcard-warning { background: #fef2f2; border: 0; color: #b91c1c; }
+    .fcard-warning b { color: #991b1b; }
+    .footer a { color: #0f766e; }
+
+    #farmacias-list { min-height: 204px; }
+    /* Movimiento: las filas entran escalonadas, responden al tocar */
+    @keyframes fcIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes gPop { 0% { opacity: 0; transform: scale(.6); } 60% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: none; } }
+    .fcard { animation: fcIn .4s var(--ease) both; transition: transform .2s var(--ease), box-shadow .2s; }
+    .fcard:nth-child(2) { animation-delay: .05s; } .fcard:nth-child(3) { animation-delay: .1s; }
+    .fcard:nth-child(4) { animation-delay: .15s; } .fcard:nth-child(n+5) { animation-delay: .2s; }
+    .fcard-warning { animation: fcIn .4s .1s var(--ease) both; }
+    .group-letter { display: inline-block; animation: gPop .55s var(--ease) both; }
+    .fcard-btn, .btn-buscar, .btn-wsp, .btn-anunciar, .btn-sumate, .btn-sumate svg { transition: transform .15s var(--ease), background .2s; }
+    .fcard-btn:active, .btn-buscar:active, .btn-wsp:active, .btn-anunciar:active, .btn-sumate:active { transform: scale(.95); }
+    @media (hover: hover) { .fcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    /* Accesibilidad: contraste, etiquetas y estructura */
+    .btn-inicio { display: inline-flex; align-items: center; gap: 5px; background: #fff; color: #0a3d42; text-decoration: none; padding: 8px 12px; border-radius: 9px; font-size: 11px; font-weight: 700; white-space: nowrap; transition: transform .15s var(--ease), background .2s; }
+    .btn-inicio:hover { background: #fff1de; }
+    .btn-inicio:active { transform: scale(.95); }
+    .locality-label { display: block; }
+    .btn-wsp { min-height: 44px; }
+    .btn-inicio { min-height: 44px; }
+    .logo { min-height: 44px; }
+    #locality-select { min-height: 44px; }
+    .fcard-btn { width: 44px; height: 44px; }
+    .btn-anunciar, .btn-buscar, #fecha-input { min-height: 44px; }
+    .footer a { display: inline-block; padding: 10px 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   </style>
 </head>
 <body>
@@ -423,22 +491,18 @@
         <div class="logo-sub">Turnos · La Matanza</div>
       </div>
     </a>
-    <a href="index.html"
-       style="display:inline-flex;align-items:center;gap:5px;background:#ffffff;
-              border:1px solid #dbeafe;color:#5b7fa6;text-decoration:none;
-              padding:7px 12px;border-radius:9px;font-size:11px;font-weight:700;
-              white-space:nowrap;transition:all .2s;font-family:Nunito,sans-serif"
-       onmouseover="this.style.borderColor='#22c55e';this.style.color='#22c55e'"
-       onmouseout="this.style.borderColor='#1e3560';this.style.color='#94afd4'">
+    <a href="index.html" class="btn-inicio">
       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" width="12" height="12"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       Inicio
     </a>
   </header>
 
   <!-- PROMO GARMENDIA -->
+  <main>
+  <h1 class="sr-only">Farmacias de turno en La Matanza</h1>
   <div class="promo-strip">
     <div class="promo-strip-text">
-      ⭐ Visitá Farmacia Garmendia
+      Farmacia Garmendia
       <small>Garmendia 3402, Laferrere</small>
     </div>
     <a class="btn-wsp" href="https://wa.me/541130858200?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20turnos%20y%20quiero%20consultar" target="_blank" rel="noopener">
@@ -449,7 +513,7 @@
 
   <!-- SELECTOR LOCALIDAD -->
   <div class="locality-bar">
-    <div class="locality-label">📍 Seleccioná tu localidad</div>
+    <label class="locality-label" for="locality-select">Localidad</label>
     <div class="locality-select-wrap">
       <select id="locality-select" onchange="onLocalityChange()">
         <option value="laferrere">Laferrere</option>
@@ -490,8 +554,8 @@
       <div class="section-title">Publicidad</div>
       <div class="ad-slot">
         <span class="ad-label">Espacio publicitario disponible</span>
-        <div class="ad-title">¿Querés llegar a miles de vecinos de La Matanza?</div>
-        <div class="ad-sub">Mostrá tu negocio o promoción a toda la comunidad que consulta esta guía todos los días.</div>
+        <div class="ad-title">Anunciá tu negocio en esta guía</div>
+        <div class="ad-sub">Escribinos por WhatsApp y te contamos cómo aparecer acá.</div>
         <a class="btn-anunciar" href="https://wa.me/541130858200?text=Hola%2C%20quiero%20anunciar%20en%20la%20p%C3%A1gina%20de%20turnos" target="_blank" rel="noopener">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Anunciá aquí
@@ -506,7 +570,7 @@
       <div class="picker-card">
         <p>Elegí una fecha del 2026 para ver qué grupo está de turno:</p>
         <div class="date-row">
-          <input type="date" id="fecha-input" min="2026-01-01" max="2026-12-31" />
+          <input type="date" id="fecha-input" aria-label="Fecha a consultar" min="2026-01-01" max="2026-12-31" />
           <button class="btn-buscar" onclick="consultarFecha()">Buscar</button>
         </div>
         <div class="result-box" id="result-box"></div>
@@ -517,21 +581,19 @@
     <div style="padding-top:6px;" class="sumate-section">
       <div class="section-title">Para farmacias</div>
       <div class="sumate-card">
-        <span class="sumate-icon">💊</span>
         <div class="sumate-title">Sumate a <span>la red de turnos</span></div>
         <div class="sumate-sub">
-          Miles de vecinos de La Matanza consultan esta app todos los días.<br>
-          Mostrá tu farmacia, tus productos y tus promociones.
+          Mostrá tu farmacia en la guía de turnos: logo, foto, WhatsApp y más.
         </div>
 
         <!-- BENEFICIOS -->
         <div class="sumate-pills">
-          <div class="sumate-pill"><span>📍</span> Logo en tu card</div>
-          <div class="sumate-pill"><span>📸</span> Foto de portada</div>
-          <div class="sumate-pill"><span>💬</span> Botón WhatsApp directo</div>
-          <div class="sumate-pill"><span>📞</span> Botón Llamar</div>
-          <div class="sumate-pill"><span>⭐</span> Card destacada</div>
-          <div class="sumate-pill"><span>📊</span> Más visibilidad</div>
+          <div class="sumate-pill"><span>✓</span> Logo en tu card</div>
+          <div class="sumate-pill"><span>✓</span> Foto de portada</div>
+          <div class="sumate-pill"><span>✓</span> Botón WhatsApp directo</div>
+          <div class="sumate-pill"><span>✓</span> Botón Llamar</div>
+          <div class="sumate-pill"><span>✓</span> Card destacada</div>
+          <div class="sumate-pill"><span>✓</span> Más visibilidad</div>
         </div>
 
         <!-- PLANES -->
@@ -547,7 +609,7 @@
             <div class="plan-item">✓ Logo<br>✓ WhatsApp</div>
           </div>
           <div class="plan-card destacado">
-            <div class="plan-nombre">⭐ Pro</div>
+            <div class="plan-nombre">Pro</div>
             <div class="plan-precio">Consultá</div>
             <div class="plan-item">✓ Maps<br>✓ Logo<br>✓ WhatsApp<br>✓ Destacado<br>✓ Foto de portada<br>✓ Banner</div>
           </div>
@@ -568,11 +630,12 @@
       </div>
     </div>
 
-    <div class="footer">
-      <a href="index.html" style="color:#22c55e;font-weight:700;text-decoration:none">← Farmacia Garmendia</a> &nbsp;·&nbsp; Turnos de Farmacia · La Matanza 2026<br>
-      <span style="opacity:0.7;">Datos según calendario oficial · Siempre verificá con la farmacia</span><br>
+    </main>
+    <footer class="footer">
+      <a href="index.html" style="font-weight:700;text-decoration:none">← Farmacia Garmendia</a> &nbsp;·&nbsp; Turnos de Farmacia · La Matanza 2026<br>
+      <span style="color:#6b6357;">Datos según calendario oficial · Siempre verificá con la farmacia</span><br>
       <a href="https://wa.me/541130858200?text=Hola%2C%20quiero%20anunciar%20en%20la%20p%C3%A1gina%20de%20turnos">Anunciá aquí</a>
-    </div>
+    </footer>
   </div>
 
   <div id="offline-toast">Sin conexión, mostrando datos guardados</div>
@@ -604,10 +667,13 @@
     return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
   }
 
+  // Año que cubre el calendario cargado en data/turnos-db.js. Al cargar el calendario 2027, cambiar solo este número.
+  const CAL_YEAR = 2026;
+
   function buildCAL(calendario) {
     const cal = {};
     calendario.forEach(([m, d, l]) => {
-      cal[`2026-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`] = l;
+      cal[`${CAL_YEAR}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`] = l;
     });
     return cal;
   }
@@ -717,7 +783,6 @@
       document.getElementById('group-name').textContent   = 'Próximamente';
       document.getElementById('farmacias-list').innerHTML = `
         <div class="coming-soon">
-          <div class="cs-icon">🏗️</div>
           <h3>Próximamente en ${data.nombre}</h3>
           <p>Estamos cargando los datos de esta localidad.<br>¡Volvé pronto o escribinos para colaborar!</p>
         </div>`;
@@ -738,10 +803,16 @@
       document.getElementById('group-name').textContent   = String(data.grupos[letra].length);
       renderCards(letra, loc);
     } else {
-      document.getElementById('group-letter').textContent = '-';
-      document.getElementById('group-name').textContent   = '0';
-      document.getElementById('farmacias-list').innerHTML =
-        '<div style="padding:16px;color:var(--gray-500);font-size:13px;text-align:center;">Sin datos para hoy.</div>';
+      const sinAnio = now.getFullYear() !== CAL_YEAR;
+      document.getElementById('group-letter').textContent = sinAnio ? '?' : '-';
+      document.getElementById('group-name').textContent   = sinAnio ? '—' : '0';
+      document.getElementById('farmacias-list').innerHTML = sinAnio
+        ? `<div class="coming-soon">
+             <h3>Calendario ${now.getFullYear()} pendiente</h3>
+             <p>Todavía no cargamos los turnos de este año.<br>Podés consultar por WhatsApp.</p>
+             <a class="btn-wsp" style="display:inline-flex;margin-top:12px;text-decoration:none" href="https://wa.me/541130858200?text=Hola%2C%20quiero%20saber%20qu%C3%A9%20farmacia%20est%C3%A1%20de%20turno%20hoy" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+           </div>`
+        : '<div style="padding:16px;color:var(--gray-500);font-size:13px;text-align:center;">Sin datos para hoy.</div>';
     }
   }
 
@@ -796,7 +867,7 @@
 
   async function cargarEstadoProblemas() {
     try {
-      const res = await fetch(SUPABASE_URL + '/rest/v1/turnos_avisos?select=*', {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/turnos_avisos?select=farmacia,motivo,detalle,reabre_hora', {
         headers: { apikey: SUPABASE_ANON_KEY },
         cache: 'no-store'
       });
