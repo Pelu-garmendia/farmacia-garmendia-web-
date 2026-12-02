@@ -405,7 +405,7 @@
 
     /* ═══ TEMA CÁLIDO (acorde a la portada y la tienda) ═══ */
     :root {
-      --brand: #0d9488; --brand-dark: #0a6b61; --brand-light: rgba(13,148,136,0.10);
+      --brand: #0f766e; --brand-dark: #0b5f57; --wsp: #0e7c3f; --maps: #c2410c; --brand-light: rgba(13,148,136,0.10);
       --gray-900: #0a3d42; --gray-500: #6b6357; --gray-200: #f1e3cf; --gray-100: #fff1de;
       --bg: #fffaf3; --card: #ffffff;
       --shadow-sm: 0 2px 10px rgba(120,80,30,.08); --shadow-md: 0 6px 18px rgba(120,80,30,.13);
@@ -424,7 +424,7 @@
     #locality-select { background: #fff; border: 0; color: #0a3d42; box-shadow: var(--shadow-sm); }
     #locality-select:focus { box-shadow: 0 0 0 2px #0d9488; }
     .hero { background: linear-gradient(150deg, #0a3d42 0%, #0d5c63 100%); border-bottom: 0; }
-    .section-title { color: #0d9488; }
+    .section-title { color: #0f766e; }
     .fcard { background: #fff; border: 0; box-shadow: var(--shadow-sm); }
     .fcard.featured { box-shadow: 0 0 0 2px #0d9488, var(--shadow-sm); }
     .fcard-logo { border-color: var(--gray-200); }
@@ -434,7 +434,7 @@
     .offline-toast, #offline-toast { background: #0a3d42; color: #fff; border: 0; }
     .fcard-warning { background: #fef2f2; border: 0; color: #b91c1c; }
     .fcard-warning b { color: #991b1b; }
-    .footer a { color: #0d9488; }
+    .footer a { color: #0f766e; }
 
     #farmacias-list { min-height: 204px; }
     /* Movimiento: las filas entran escalonadas, responden al tocar */
@@ -449,6 +449,12 @@
     .fcard-btn:active, .btn-buscar:active, .btn-wsp:active, .btn-anunciar:active, .btn-sumate:active { transform: scale(.95); }
     @media (hover: hover) { .fcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    /* Accesibilidad: contraste, etiquetas y estructura */
+    .btn-inicio { display: inline-flex; align-items: center; gap: 5px; background: #fff; color: #0a3d42; text-decoration: none; padding: 8px 12px; border-radius: 9px; font-size: 11px; font-weight: 700; white-space: nowrap; transition: transform .15s var(--ease), background .2s; }
+    .btn-inicio:hover { background: #fff1de; }
+    .btn-inicio:active { transform: scale(.95); }
+    .locality-label { display: block; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   </style>
 </head>
 <body>
@@ -469,19 +475,15 @@
         <div class="logo-sub">Turnos · La Matanza</div>
       </div>
     </a>
-    <a href="index.html"
-       style="display:inline-flex;align-items:center;gap:5px;background:#ffffff;
-              border:1px solid #dbeafe;color:#5b7fa6;text-decoration:none;
-              padding:7px 12px;border-radius:9px;font-size:11px;font-weight:700;
-              white-space:nowrap;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif"
-       onmouseover="this.style.borderColor='#22c55e';this.style.color='#22c55e'"
-       onmouseout="this.style.borderColor='#1e3560';this.style.color='#94afd4'">
+    <a href="index.html" class="btn-inicio">
       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" width="12" height="12"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       Inicio
     </a>
   </header>
 
   <!-- PROMO GARMENDIA -->
+  <main>
+  <h1 class="sr-only">Farmacias de turno en La Matanza</h1>
   <div class="promo-strip">
     <div class="promo-strip-text">
       Farmacia Garmendia
@@ -495,7 +497,7 @@
 
   <!-- SELECTOR LOCALIDAD -->
   <div class="locality-bar">
-    <div class="locality-label">Localidad</div>
+    <label class="locality-label" for="locality-select">Localidad</label>
     <div class="locality-select-wrap">
       <select id="locality-select" onchange="onLocalityChange()">
         <option value="laferrere">Laferrere</option>
@@ -552,7 +554,7 @@
       <div class="picker-card">
         <p>Elegí una fecha del 2026 para ver qué grupo está de turno:</p>
         <div class="date-row">
-          <input type="date" id="fecha-input" min="2026-01-01" max="2026-12-31" />
+          <input type="date" id="fecha-input" aria-label="Fecha a consultar" min="2026-01-01" max="2026-12-31" />
           <button class="btn-buscar" onclick="consultarFecha()">Buscar</button>
         </div>
         <div class="result-box" id="result-box"></div>
@@ -612,11 +614,12 @@
       </div>
     </div>
 
-    <div class="footer">
-      <a href="index.html" style="color:#22c55e;font-weight:700;text-decoration:none">← Farmacia Garmendia</a> &nbsp;·&nbsp; Turnos de Farmacia · La Matanza 2026<br>
-      <span style="opacity:0.7;">Datos según calendario oficial · Siempre verificá con la farmacia</span><br>
+    </main>
+    <footer class="footer">
+      <a href="index.html" style="font-weight:700;text-decoration:none">← Farmacia Garmendia</a> &nbsp;·&nbsp; Turnos de Farmacia · La Matanza 2026<br>
+      <span style="color:#6b6357;">Datos según calendario oficial · Siempre verificá con la farmacia</span><br>
       <a href="https://wa.me/541130858200?text=Hola%2C%20quiero%20anunciar%20en%20la%20p%C3%A1gina%20de%20turnos">Anunciá aquí</a>
-    </div>
+    </footer>
   </div>
 
   <div id="offline-toast">Sin conexión, mostrando datos guardados</div>

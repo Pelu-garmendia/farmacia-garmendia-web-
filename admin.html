@@ -10,7 +10,7 @@
 <style>
 :root{
   --bg:#f4f7f8;--card:#fff;--ink:#0f2a33;--muted:#5f7680;--line:#dbe5e8;
-  --brand:#0e8a7d;--brand-d:#0a6b61;--danger:#dc2626;--ok:#15803d;--aviso-bg:#fef2f2;--off:#94a3b8;
+  --brand:#0f766e;--brand-d:#0b5f57;--btn:#0f766e;--danger:#dc2626;--ok:#15803d;--aviso-bg:#fef2f2;--off:#94a3b8;
 }
 @media (prefers-color-scheme: dark){
   :root{--bg:#0b1a20;--card:#12262e;--ink:#e6f1f3;--muted:#8fa8b1;--line:#23404a;--brand:#2dd4bf;--brand-d:#14b8a6;--aviso-bg:#3a1a1d;--off:#64808a}
@@ -24,12 +24,12 @@ main{max-width:720px;margin:0 auto;padding:16px}
 label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 4px}
 input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 button{font:inherit;cursor:pointer}
-.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;width:100%}
+.btn{background:var(--btn,#0f766e);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;width:100%}
 .btn:disabled{opacity:.6}
 .btn-ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;width:auto}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-weight:700}
-.tab[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tab[aria-selected="true"]{background:var(--btn,#0f766e);color:#fff;border-color:var(--btn,#0f766e)}
 .tab[disabled]{opacity:.55;cursor:not-allowed;border-style:dashed}
 .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
 .farm{display:flex;align-items:center;gap:12px;justify-content:space-between}
@@ -256,14 +256,14 @@ function render() {
       </div>
       <div class="detalle">
         <label>Motivo</label>
-        <select class="f-motivo">
+        <select class="f-motivo" aria-label="Motivo del aviso para Farmacia ${esc(f.nombre)}">
           ${Object.entries(MOTIVOS).map(([k, v]) => `<option value="${k}"${a && a.motivo === k ? ' selected' : ''}>${v}</option>`).join('')}
         </select>
         <label>Detalle (opcional)</label>
-        <input class="f-detalle" maxlength="200" placeholder="Ej: por inventario anual" value="${a ? esc(a.detalle) : ''}">
+        <input class="f-detalle" aria-label="Detalle del aviso para Farmacia ${esc(f.nombre)}" maxlength="200" placeholder="Ej: por inventario anual" value="${a ? esc(a.detalle) : ''}">
         <div class="count"><span class="f-cont">${a ? a.detalle.length : 0}</span>/200</div>
         <label>Reabre a las (opcional)</label>
-        <input class="f-hora" type="time" value="${a && a.reabre_hora ? esc(a.reabre_hora) : ''}">
+        <input class="f-hora" aria-label="Hora de reapertura de Farmacia ${esc(f.nombre)}" type="time" value="${a && a.reabre_hora ? esc(a.reabre_hora) : ''}">
       </div>`;
     cont.appendChild(w);
   });
