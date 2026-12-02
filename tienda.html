@@ -225,6 +225,38 @@ input[type=checkbox]{width:15px;height:15px;accent-color:var(--g);cursor:pointer
   .oferta-grid{gap:10px}
   .fgrow{grid-template-columns:1fr}
 }
+/* ═══ ESTILO CÁLIDO (acorde a la portada) ═══ */
+:root{--bg:#fffaf3;--border:#f1e3cf;--text2:#6b6357;--sh:0 2px 10px rgba(120,80,30,.08);--sh2:0 8px 22px rgba(120,80,30,.14);--ease:cubic-bezier(.22,1,.36,1)}
+.topbar{border-bottom:0;box-shadow:none}
+.back-btn{border:0;background:rgba(255,255,255,.09);padding:8px 14px}
+.back-btn:hover{background:rgba(255,255,255,.18)}
+.main{padding-top:20px}
+.search-inp,.cat-sel{border:0;box-shadow:var(--sh)}
+.search-inp:focus{box-shadow:0 0 0 2px #0d9488,var(--sh)}
+.divider{border:0;margin:22px 0 8px}
+.prod-card,.oferta-card{border:0;background:#fff;box-shadow:var(--sh)}
+.prod-img{background:#fff;border-bottom:0}
+.oferta-img{background:#fff}
+.carousel-btn{border:0;box-shadow:var(--sh2)}
+.sec-eyebrow{color:#0d9488}
+.sec-title{font-size:1.2rem}
+.wa-btn,.wa-btn-oferta{white-space:nowrap}
+.prod-name{overflow-wrap:anywhere}
+
+/* Movimiento: entran suave, levantan al pasar, responden al tocar */
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.prod-card{animation:cardIn .45s var(--ease) both;content-visibility:auto;contain-intrinsic-size:auto 320px;transition:transform .2s var(--ease),box-shadow .2s}
+.prod-card:nth-child(2){animation-delay:.04s}.prod-card:nth-child(3){animation-delay:.08s}.prod-card:nth-child(4){animation-delay:.12s}
+.prod-card:nth-child(5){animation-delay:.16s}.prod-card:nth-child(6){animation-delay:.2s}.prod-card:nth-child(n+7){animation-delay:.24s}
+.oferta-card{transition:transform .2s var(--ease),box-shadow .2s}
+@media(hover:hover){.prod-card:hover,.oferta-card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:transparent}.prod-card:hover .prod-img img{transform:scale(1.04)}}
+.prod-img img{transition:transform .35s var(--ease)}
+.wa-btn,.wa-btn-oferta,.back-btn{transition:transform .15s var(--ease),background .2s}
+.wa-btn:active,.wa-btn-oferta:active,.back-btn:active{transform:scale(.96)}
+.carousel-btn:active{transform:translateY(-50%) scale(.92)}
+.oferta-grid{transition:transform .5s var(--ease)}
+@media(max-width:640px){.search-wrap{flex:1 1 100%}.cat-sel{flex:1 1 100%;width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -246,24 +278,16 @@ input[type=checkbox]{width:15px;height:15px;accent-color:var(--g);cursor:pointer
     Sitio principal
   </a>
 </header>
-
-<nav class="tabs">
-  <button class="tab active" id="tab-tienda">
-    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="13"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-    Tienda
-  </button>
-</nav>
-
 <div class="main">
 
   <!-- TIENDA PÚBLICA -->
   <section id="sec-tienda" class="anim-up">
-    <div id="ofertas-pub" style="display:none">
+    <div id="ofertas-pub" style="min-height:369px;visibility:hidden">
       <div class="ofertas-sec">
-        <div class="sec-eyebrow">🔥 Ofertas especiales</div>
+        <div class="sec-eyebrow">Ofertas</div>
         <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-          <div class="sec-title" style="margin-bottom:0">Aprovechá estas ofertas</div>
-          <div style="font-size:.72rem;color:#f97316;font-weight:700;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.25);padding:3px 10px;border-radius:100px;white-space:nowrap">⏳ Válido hasta agotar stock</div>
+          <div class="sec-title" style="margin-bottom:0">Ofertas de la semana</div>
+          <div style="font-size:.72rem;color:#f97316;font-weight:700;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.25);padding:3px 10px;border-radius:100px;white-space:nowrap">Hasta agotar stock</div>
         </div>
         <div class="oferta-carousel-wrap">
           <button class="carousel-btn carousel-btn-left" id="of-prev" onclick="ofCarousel(-1)" disabled aria-label="Ofertas anteriores">&#8249;</button>
@@ -381,7 +405,7 @@ function renderTienda(){
   grid.innerHTML=pubs.map(p=>{
     const waMsg=encodeURIComponent('Hola! Consulto por:\n*'+p.name+'*\n¿Tiene stock y cuál es el precio?');
     const imgH = p.img
-      ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" style="width:100%;height:100%;object-fit:contain;padding:8px" onerror="imgError(this)">'
+      ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;padding:8px" onerror="imgError(this)">'
       : '<div class="prod-img-ph"><svg fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" width="36"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>';
     const nuevoBadge = esProdNuevo(p) ? '<div class="nuevo-badge">✨ NUEVO</div>' : '';
     return '<div class="prod-card" style="position:relative">'+
@@ -465,7 +489,7 @@ function renderOfsPub(){
   const sec=document.getElementById('ofertas-pub'),grid=document.getElementById('ofertas-pub-grid');
   if(!sec||!grid)return;
   const pubs=ofs.filter(o=>o.publicada!=='NO');
-  sec.style.display=pubs.length?'block':'none';
+  sec.style.display=pubs.length?'block':'none';sec.style.minHeight='';sec.style.visibility='visible';
   if(!pubs.length)return;
   const money=n=>'$'+n.toLocaleString('es-AR');
   grid.innerHTML=pubs.map(o=>{
@@ -473,7 +497,7 @@ function renderOfsPub(){
     const pct=(tieneNew&&tieneOld&&o.precioOld>o.precioNew)?Math.round((1-o.precioNew/o.precioOld)*100):0;
     const waMsg=encodeURIComponent('Hola! Quiero aprovechar la oferta:\n*'+o.nombre+'*'+(tieneNew?' a '+money(o.precioNew):'')+'\n¿Está disponible?');
     const imgH = o.img
-      ? '<img src="' + esc(o.img) + '" alt="' + esc(o.nombre) + '" style="width:100%;height:100%;object-fit:contain;padding:8px" onerror="imgError(this)">'
+      ? '<img src="' + esc(o.img) + '" alt="' + esc(o.nombre) + '" decoding="async" style="width:100%;height:100%;object-fit:contain;padding:8px" onerror="imgError(this)">'
       : '<div class="prod-img-ph"><svg fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" width="32"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>';
     const precios = tieneNew
       ? '<div class="oferta-precios">'+(tieneOld?'<span class="precio-old">'+money(o.precioOld)+'</span>':'')+'<span class="precio-new">'+money(o.precioNew)+'</span></div>'
@@ -486,7 +510,7 @@ function renderOfsPub(){
         precios+
         '<button class="wa-btn-oferta" onclick="consultarProd(\''+waMsg+'\')">'+
           '<svg fill="currentColor" viewBox="0 0 24 24" width="13"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a3.46 3.46 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'+
-          'Quiero esta oferta'+
+          'Consultar'+
         '</button>'+
       '</div>'+
     '</div>';
