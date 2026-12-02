@@ -36,7 +36,7 @@ a,button{touch-action:manipulation}
 #servicios{scroll-margin-top:68px}
 
 /* ─── NAV ─── */
-nav{position:sticky;top:0;z-index:200;height:68px;padding:0 5%;background:#0a3d42;border-bottom:1px solid #cce9e8;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px 0 2px 12px rgba(10,61,66,.1)}
+nav{position:sticky;top:0;z-index:200;height:68px;padding:0 5%;background:#0a3d42;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px 0 2px 12px rgba(10,61,66,.1)}
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .nav-svg{width:50px;height:50px;filter:drop-shadow(0 2px 8px rgba(13,148,136,.3))}
 .nav-wb{display:flex;flex-direction:column;line-height:1.1}
@@ -52,25 +52,6 @@ nav{position:sticky;top:0;z-index:200;height:68px;padding:0 5%;background:#0a3d4
 .hb{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:4px}
 .hb span{width:22px;height:2px;background:#e0fdfb;border-radius:2px;display:block;transition:.3s}
 
-/* ─── ACCESOS RÁPIDOS (franja bajo el header) ─── */
-.acc-strip-wrap{position:relative;overflow:hidden;height:140px}
-.acc-strip-track{display:flex;height:100%;transition:transform .5s cubic-bezier(.65,0,.35,1)}
-.acc-strip-slide{flex:0 0 100%;height:100%;display:flex;align-items:center;padding:0 56px;text-decoration:none;cursor:pointer;position:relative;border:none;font-family:inherit;text-align:left;appearance:none}
-.acc-bg-1{background:linear-gradient(90deg,rgba(10,61,66,.82) 0%,rgba(10,61,66,.5) 45%,rgba(10,61,66,.1) 75%),url(img/contacto.jpg) center 65%/cover}
-.acc-bg-2{background:linear-gradient(90deg,rgba(10,61,66,.82) 0%,rgba(10,61,66,.5) 45%,rgba(10,61,66,.1) 75%),url(img/tienda.jpg) center/cover}
-.acc-bg-3{background:linear-gradient(90deg,rgba(10,61,66,.82) 0%,rgba(10,61,66,.5) 45%,rgba(10,61,66,.1) 75%),url(img/turnos.jpg) center 60%/cover}
-.acc-strip-txt{color:#fff}
-.acc-strip-h{font-size:1.15rem;font-weight:800;line-height:1.2}
-.acc-strip-p{font-size:.8rem;color:rgba(255,255,255,.8);margin-top:4px}
-.acc-strip-nav{position:absolute;top:0;bottom:0;z-index:5;width:42px;background:rgba(10,61,66,.35);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:background .2s}
-.acc-strip-nav:hover{background:rgba(10,61,66,.6)}
-.acc-strip-prev{left:0}
-.acc-strip-next{right:0}
-@media(max-width:520px){
-  .acc-strip-slide{padding:0 44px}
-  .acc-strip-h{font-size:1rem}
-  .acc-strip-p{font-size:.72rem}
-}
 
 /* ─── HERO ─── */
 #hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 68px);background:linear-gradient(135deg,#f0fdfd 0%,#d9f5ef 50%,#bdeee2 100%);overflow:hidden;position:relative}
@@ -126,7 +107,7 @@ nav{position:sticky;top:0;z-index:200;height:68px;padding:0 5%;background:#0a3d4
 /* ─── INFO ─── */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(10,61,66,.55);z-index:500;align-items:center;justify-content:center;padding:16px;overscroll-behavior:contain}
 .modal-bg.open{display:flex}
-.modal-box{background:#f0fdfd;border:1px solid #cce9e8;border-radius:var(--r2);padding:32px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;animation:up .3s both;box-shadow:0 20px 60px rgba(10,61,66,.35)}
+.modal-box{background:#f0fdfd;border-radius:var(--r2);padding:32px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;animation:up .3s both;box-shadow:0 20px 60px rgba(10,61,66,.35)}
 .modal-box h3{font-size:1.15rem;font-weight:800;color:#0a3d42;margin-bottom:6px}
 .modal-box>p{font-size:.8rem;color:#5b8c8f;margin-bottom:22px}
 .modal-footer{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
@@ -150,14 +131,14 @@ nav{position:sticky;top:0;z-index:200;height:68px;padding:0 5%;background:#0a3d4
 .modal-map iframe{width:100%;height:100%;border:none;display:block}
 
 /* ─── FOOTER ─── */
-footer{background:#0a3d42;border-top:1px solid #cce9e8;padding:40px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+footer{background:#0a3d42;padding:40px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 .f-brand{font-size:1rem;font-weight:800;color:#0a3d42}
 .f-copy{font-size:.72rem;color:#5ec8c2;margin-top:3px}
 
 
 
 /* ─── TOAST ─── */
-.toast{position:fixed;bottom:76px;right:22px;z-index:400;background:#ffffff;color:#0a3d42;border:1px solid #cce9e8;padding:11px 18px;border-radius:100px;font-size:.8rem;font-weight:600;transform:translateY(8px);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
+.toast{position:fixed;bottom:76px;right:22px;z-index:400;background:#ffffff;color:#0a3d42;padding:11px 18px;border-radius:100px;font-size:.8rem;font-weight:600;transform:translateY(8px);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
 .toast.on{transform:translateY(0);opacity:1}
 .toast.err{background:#fef2f2;color:#dc2626;border-color:#fecaca}
 
@@ -262,7 +243,7 @@ body{background:#fffaf3}
 }
 
 /* ═══ SERVICIOS EN PIXEL ART (estilo 32 bits, sprites animados por cuadros) ═══ */
-#servicios{background-color:#0a3d42;background-image:linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px);background-size:24px 24px}
+#servicios{background-color:#0a3d42}
 #servicios.sec{padding:40px 5% 48px}
 .px-card{position:relative;background:#fff6e8;color:#0a3d42;box-shadow:0 -4px 0 0 #031f22,0 4px 0 0 #031f22,-4px 0 0 0 #031f22,4px 0 0 0 #031f22,inset -4px -4px 0 0 #ead9bb}
 .px-title{font-weight:800;font-size:1.7rem;color:#fff;letter-spacing:-.02em;line-height:1.1;margin:0 4px 22px}
@@ -294,6 +275,22 @@ body{background:#fffaf3}
   .px-card:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.px-sheet svg{animation:none!important}}
+/* ─── ACCESOS: fila compacta con miniaturas ─── */
+.acc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px 5%;background:#fffaf3}
+.acc-card{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;background:#fff;border:0;border-radius:14px;box-shadow:0 2px 10px rgba(120,80,30,.08);text-decoration:none;color:#0a3d42;font-family:inherit;text-align:left;cursor:pointer;transition:transform .15s var(--ease-out),box-shadow .2s}
+.acc-card img{display:block;width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.acc-t{min-width:0}
+.acc-t b{display:block;font-size:.95rem;font-weight:800;line-height:1.2}
+.acc-t small{display:block;font-size:.74rem;color:#6b6357;line-height:1.35;margin-top:2px}
+@media(hover:hover){.acc-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(120,80,30,.14)}}
+.acc-card:active{transform:scale(.98)}
+@media(max-width:700px){
+  .acc-row{gap:8px;padding:10px 4%}
+  .acc-card{flex-direction:column;align-items:center;gap:6px;padding:8px 6px 9px;text-align:center}
+  .acc-t small{display:none}
+  .acc-t b{font-size:.8rem}
+  .acc-card img{width:46px;height:46px}
+}
 </style>
 <script>
 /* Si el usuario NO pidió reducir movimiento, los adornos esperan a GSAP (máx. 2,5 s). El texto nunca se oculta. */
@@ -333,29 +330,19 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
 </nav>
 
 <!-- ACCESOS RÁPIDOS (franja) -->
-<div class="acc-strip-wrap" id="acc-wrap">
-  <button class="acc-strip-nav acc-strip-prev" onclick="accMove(-1)" aria-label="Anterior">&#8249;</button>
-  <div class="acc-strip-track" id="acc-track">
-    <button type="button" class="acc-strip-slide acc-bg-1" id="acc-open-contact">
-      <div class="acc-strip-txt">
-        <div class="acc-strip-h">Contactanos</div>
-        <div class="acc-strip-p">WhatsApp, Instagram y ubicación</div>
-      </div>
-    </button>
-    <a class="acc-strip-slide acc-bg-2" href="tienda.html">
-      <div class="acc-strip-txt">
-        <div class="acc-strip-h">Tienda</div>
-        <div class="acc-strip-p">Catálogo y ofertas online</div>
-      </div>
-    </a>
-    <a class="acc-strip-slide acc-bg-3" href="farmaclick.html">
-      <div class="acc-strip-txt">
-        <div class="acc-strip-h">Turnos</div>
-        <div class="acc-strip-p">Farmacia de guardia más cercana</div>
-      </div>
-    </a>
-  </div>
-  <button class="acc-strip-nav acc-strip-next" onclick="accMove(1)" aria-label="Siguiente">&#8250;</button>
+<div class="acc-row" id="acc-wrap">
+  <button type="button" class="acc-card" id="acc-open-contact">
+    <img src="img/acc-contacto.webp" alt="" width="56" height="56" decoding="async">
+    <span class="acc-t"><b>Contactanos</b><small>WhatsApp, Instagram y ubicación</small></span>
+  </button>
+  <a class="acc-card" href="tienda.html">
+    <img src="img/acc-tienda.webp" alt="" width="56" height="56" decoding="async">
+    <span class="acc-t"><b>Tienda</b><small>Catálogo y ofertas online</small></span>
+  </a>
+  <a class="acc-card" href="farmaclick.html">
+    <img src="img/acc-turnos.webp" alt="" width="56" height="56" decoding="async">
+    <span class="acc-t"><b>Turnos</b><small>Farmacia de guardia más cercana</small></span>
+  </a>
 </div>
 
 <!-- HERO -->
@@ -515,27 +502,6 @@ function rAds(){
 }
 rAds();
 let adT=0;document.getElementById('ad-up').addEventListener('change',function(){[...this.files].forEach(f=>{compress(f,1000,.85,data=>{if(!data)return;const idx=ads.indexOf(null);if(idx!==-1)ads[idx]=data;else{ads[adT%2]=data;adT++;}S.set('ads',ads);rAds();toast('Aviso guardado');});});this.value='';});
-
-// ── ACCESOS RÁPIDOS (franja carrusel) ──
-const ACC_SLIDES=3;
-let accIdx=0,accTimer=null;
-function accGoto(i){
-  accIdx=(i+ACC_SLIDES)%ACC_SLIDES;
-  const track=document.getElementById('acc-track');
-  if(track)track.style.transform=`translateX(-${accIdx*100}%)`;
-}
-function accMove(dir){accGoto(accIdx+dir);accRestart();}
-function accAutoplay(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  clearInterval(accTimer);
-  accTimer=setInterval(()=>accGoto(accIdx+1),4500);
-}
-function accRestart(){clearInterval(accTimer);accAutoplay();}
-const accWrap=document.getElementById('acc-wrap');
-accWrap?.addEventListener('mouseenter',()=>clearInterval(accTimer));
-accWrap?.addEventListener('mouseleave',accAutoplay);
-accGoto(0);
-accAutoplay();
 
 // ── CONTACTANOS (modal) ──
 function openContact(e){e.preventDefault();document.getElementById('contact-modal').classList.add('open');}
