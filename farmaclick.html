@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1e3a5f" />
-  <meta name="description" content="Farmacia Garmendia, farmacias de turno en La Matanza" />
+  <meta name="theme-color" content="#0a3d42" />
+  <meta name="description" content="Farmacias de turno en La Matanza: grupo del día, direcciones y cómo llegar. Calendario de Laferrere, por Farmacia Garmendia." />
+  <link rel="canonical" href="https://farmagarmendia.netlify.app/farmaclick" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Turnos de Farmacia · Farmacia Garmendia" />
+  <meta property="og:description" content="Farmacias de turno en La Matanza: grupo del día, direcciones y cómo llegar." />
+  <meta property="og:image" content="https://farmagarmendia.netlify.app/img/frente.jpg" />
+  <meta property="og:url" content="https://farmagarmendia.netlify.app/farmaclick" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png"/>
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png"/>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Farmacia Garmendia" />
@@ -454,6 +463,13 @@
     .btn-inicio:hover { background: #fff1de; }
     .btn-inicio:active { transform: scale(.95); }
     .locality-label { display: block; }
+    .btn-wsp { min-height: 44px; }
+    .btn-inicio { min-height: 44px; }
+    .logo { min-height: 44px; }
+    #locality-select { min-height: 44px; }
+    .fcard-btn { width: 44px; height: 44px; }
+    .btn-anunciar, .btn-buscar, #fecha-input { min-height: 44px; }
+    .footer a { display: inline-block; padding: 10px 6px; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   </style>
 </head>
@@ -851,7 +867,7 @@
 
   async function cargarEstadoProblemas() {
     try {
-      const res = await fetch(SUPABASE_URL + '/rest/v1/turnos_avisos?select=*', {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/turnos_avisos?select=farmacia,motivo,detalle,reabre_hora', {
         headers: { apikey: SUPABASE_ANON_KEY },
         cache: 'no-store'
       });

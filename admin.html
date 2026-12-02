@@ -114,7 +114,7 @@ dialog form{padding:18px}
     <div id="sec-turnos">
     <div class="card">
       <h2 style="margin:0 0 4px;font-size:17px">Avisos de turnos</h2>
-      <p class="sub">Activá el aviso de una farmacia y contá qué pasa. Lo ven todos los visitantes de FarmaClick.</p>
+      <p class="sub">Activá el aviso de una farmacia y contá qué pasa. Lo ven todos los visitantes de FarmaClick y se borra solo cuando termina el turno (8:30 hs).</p>
       <div id="lista"></div>
       <p class="msg" id="msg-guardar" role="status"></p>
       <button class="btn" type="button" id="btn-guardar">Guardar cambios</button>
@@ -251,7 +251,7 @@ function render() {
     w.dataset.nombre = f.nombre;
     w.innerHTML = `
       <div class="farm">
-        <div><b>Farmacia ${esc(f.nombre)}</b><small>${esc(f.dir)}, ${esc(f.loc)}</small><span class="estado">${on ? '● Con aviso' : '● Sin aviso'}</span></div>
+        <div><b>Farmacia ${esc(f.nombre)}</b><small>${esc(f.dir)}, ${esc(f.loc)}</small><span class="estado">${on ? '● Con aviso · vence ' + venceTxt(a.vence_at) : '● Sin aviso'}</span></div>
         <button type="button" class="switch" aria-pressed="${on}" aria-label="Aviso para Farmacia ${esc(f.nombre)}"></button>
       </div>
       <div class="detalle">
@@ -275,7 +275,7 @@ $('lista').addEventListener('click', e => {
   const on = b.getAttribute('aria-pressed') !== 'true';
   b.setAttribute('aria-pressed', on);
   b.closest('.farm-wrap').classList.toggle('on', on);
-  b.closest('.farm-wrap').querySelector('.estado').textContent = on ? '● Con aviso' : '● Sin aviso';
+  b.closest('.farm-wrap').querySelector('.estado').textContent = on ? '● Con aviso · vence al terminar el turno' : '● Sin aviso';
 });
 $('lista').addEventListener('input', e => {
   if (e.target.classList.contains('f-detalle'))
@@ -284,11 +284,21 @@ $('lista').addEventListener('input', e => {
 
 function msg(id, t, cls) { const m = $(id); m.textContent = t; m.className = 'msg ' + (cls || ''); }
 
+// Fin del turno actual: las 8:30 hs (hora de Argentina) siguientes. Igual que la regla de la base de datos.
+function finDelTurno() {
+  const ar = Date.now() - 3 * 3600e3;                         // hora de Argentina (UTC-3, sin horario de verano)
+  const d = new Date(ar - (8 * 60 + 30) * 60e3);
+  const medianoche = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  return new Date(medianoche + (24 * 60 + 8 * 60 + 30) * 60e3 + 3 * 3600e3).toISOString();
+}
+const venceTxt = iso => new Date(iso).toLocaleString('es-AR', { weekday: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'America/Argentina/Buenos_Aires' });
+
 async function cargarAvisos() {
   const { data, error } = await sb.from('turnos_avisos').select('*');
   if (error) { msg('msg-guardar', 'No se pudieron cargar los avisos.', 'err'); return; }
   avisos = {};
-  data.forEach(r => { avisos[r.farmacia] = r; });
+  const ahora = Date.now();
+  data.forEach(r => { if (new Date(r.vence_at).getTime() > ahora) avisos[r.farmacia] = r; });   // los vencidos cuentan como apagados
   render();
 }
 
@@ -304,13 +314,15 @@ async function guardar() {
         motivo: w.querySelector('.f-motivo').value,
         detalle: w.querySelector('.f-detalle').value.trim().slice(0, 200),
         reabre_hora: w.querySelector('.f-hora').value || null,
-        updated_at: new Date().toISOString()
+        updated_at: new Date().toISOString(),
+        vence_at: finDelTurno()
       });
     } else if (avisos[nombre]) apagar.push(nombre);
   });
   let error = null;
   if (activos.length) ({ error } = await sb.from('turnos_avisos').upsert(activos));
   if (!error && apagar.length) ({ error } = await sb.from('turnos_avisos').delete().in('farmacia', apagar));
+  if (!error) await sb.from('turnos_avisos').delete().lt('vence_at', new Date().toISOString());   // limpia los vencidos
   btn.disabled = false;
   if (error) { msg('msg-guardar', 'No se pudo guardar. Probá de nuevo.', 'err'); return; }
   msg('msg-guardar', '✓ Guardado. Ya se ve en FarmaClick.', 'ok');
