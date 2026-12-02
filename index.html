@@ -191,9 +191,8 @@ footer{background:#0a3d42;border-top:1px solid #cce9e8;padding:40px 5%;display:f
 body{background:#fffaf3}
 .sec-alt{background:#fffaf3}
 #hero{background:linear-gradient(160deg,#fffaf3 0%,#ffefdc 58%,#ffe2c6 100%)}
-.hero-eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#0d9488;margin-bottom:14px;animation:up .6s .1s both}
-.hero-h1{font-size:clamp(3rem,7.2vw,5.6rem);line-height:1;letter-spacing:-.035em}
-.hero-h1 .pt{margin-left:-.06em}
+.hero-h1{font-size:clamp(2.3rem,4.4vw,3.7rem);line-height:1.05;letter-spacing:-.025em;margin-bottom:10px}
+.hero-slogan{font-size:clamp(1.1rem,1.9vw,1.4rem);font-weight:700;color:#f97316;letter-spacing:-.005em;margin-bottom:18px;animation:up .7s .25s both}
 .hero-h1 mark{color:#f97316}
 .hero-p{color:#5f5a50}
 .hstat{background:#fff;border-color:#f1dfc9}
@@ -211,17 +210,6 @@ body{background:#fffaf3}
 .blob.b3{width:320px;height:320px;right:14%;top:-90px;background:radial-gradient(circle,rgba(255,206,110,.4) 0%,rgba(255,206,110,0) 68%);animation:drift 21s -3s ease-in-out infinite}
 
 /* Tarjeta de producto con el botón de WhatsApp adentro */
-.pill{position:absolute;width:40px;height:17px}
-.pill i{display:block;width:100%;height:100%;border-radius:99px;background:linear-gradient(90deg,#f97316 50%,#fff 50%);box-shadow:0 4px 10px rgba(10,61,66,.2),inset 0 0 0 1.5px rgba(10,61,66,.12);transform:rotate(var(--rot,0deg));animation:bob 5s ease-in-out infinite}
-.pill.pl1{right:-14px;top:18%;--rot:-28deg}
-.pill.pl2{right:8%;bottom:-34px;--rot:24deg}
-.pill.pl3{left:30%;top:-26px;--rot:62deg}
-.pill.pl2 i{animation-delay:.6s}.pill.pl3 i{animation-delay:1.2s}
-.plus{position:absolute;font-weight:800;line-height:1}
-.plus i{display:block;font-style:normal;color:#0d9488;animation:bob 6s ease-in-out infinite}
-.plus.pp1{right:26%;top:-12px;font-size:1.9rem}
-.plus.pp2{right:-8px;bottom:22%;font-size:1.3rem}
-.plus.pp2 i{color:#f97316;animation-delay:.9s}
 #hero.off *{animation-play-state:paused!important}
 
 /* Los adornos esperan a GSAP; si no llega, a los 2,5 s se muestran igual */
@@ -251,7 +239,6 @@ body{background:#fffaf3}
 @keyframes mIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
 @keyframes mOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.97)}}
 
-@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-7px) rotate(var(--rot,0deg))}}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,18px)}}
 
 @media(max-width:960px){
@@ -271,7 +258,7 @@ body{background:#fffaf3}
   .hero-ctas{margin-bottom:22px}
 }
 @media(prefers-reduced-motion:reduce){
-  .blob,.pill i,.plus i{animation:none!important}
+  .blob{animation:none!important}
 }
 
 /* ═══ SERVICIOS EN PIXEL ART (estilo 32 bits, sprites animados por cuadros) ═══ */
@@ -374,8 +361,8 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
 <!-- HERO -->
 <section id="hero">
   <div class="hero-left">
-    <p class="hero-eyebrow">Farmacia Garmendia</p>
-    <h1 class="hero-h1">Cerca tuyo<span class="pt">.</span><br><mark>Siempre<span class="pt">.</span></mark></h1>
+    <h1 class="hero-h1">Farmacia Garmendia</h1>
+    <p class="hero-slogan">Cerca tuyo. Siempre.</p>
     <p class="hero-p">Medicamentos, dermocosmética, perfumería y servicios de salud. Garmendia 3402, Laferrere.</p>
     <div class="hero-ctas">
       <a href="https://wa.me/541130858200?text=Hola!%20Tengo%20una%20consulta" target="_blank" class="hero-cta-primary">
@@ -396,11 +383,6 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
     <span class="blob b3" aria-hidden="true"></span>
     <div class="hero-stage">
       <img src="img/frente.jpg" alt="Frente de Farmacia Garmendia en Garmendia 3402, Laferrere" class="hero-photo" width="1600" height="900" loading="eager" fetchpriority="high"/>
-      <span class="pill pl1 gs-hide" aria-hidden="true"><i></i></span>
-      <span class="pill pl2 gs-hide" aria-hidden="true"><i></i></span>
-      <span class="pill pl3 gs-hide" aria-hidden="true"><i></i></span>
-      <span class="plus pp1 gs-hide" aria-hidden="true"><i>+</i></span>
-      <span class="plus pp2 gs-hide" aria-hidden="true"><i>+</i></span>
     </div>
   </div>
 </section>
@@ -591,9 +573,7 @@ window.addEventListener('DOMContentLoaded', function(){
 
   // ── Hero: la tarjeta sube, el frasco cae y se acomoda, aparece el botón y salen las pastillas ──
   var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  tl.fromTo('.pill', { y: -24, scale: .4, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .55, ease: 'back.out(2)', stagger: .12 }, .3)
-    .fromTo('.plus', { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(2.2)', stagger: .12 }, .6)
-    .fromTo('.wa-fab', { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(2)' }, .8);
+  tl.fromTo('.wa-fab', { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(2)' }, .8);
   root.classList.remove('gs-wait'); // GSAP ya fijó el estado inicial de los adornos
 
   // ── Secciones: entran de a poco al hacer scroll ──
