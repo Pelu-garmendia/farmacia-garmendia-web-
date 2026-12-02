@@ -648,10 +648,13 @@
     return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
   }
 
+  // Año que cubre el calendario cargado en data/turnos-db.js. Al cargar el calendario 2027, cambiar solo este número.
+  const CAL_YEAR = 2026;
+
   function buildCAL(calendario) {
     const cal = {};
     calendario.forEach(([m, d, l]) => {
-      cal[`2026-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`] = l;
+      cal[`${CAL_YEAR}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`] = l;
     });
     return cal;
   }
@@ -761,7 +764,6 @@
       document.getElementById('group-name').textContent   = 'Próximamente';
       document.getElementById('farmacias-list').innerHTML = `
         <div class="coming-soon">
-          <div class="cs-icon">🏗️</div>
           <h3>Próximamente en ${data.nombre}</h3>
           <p>Estamos cargando los datos de esta localidad.<br>¡Volvé pronto o escribinos para colaborar!</p>
         </div>`;
@@ -782,10 +784,16 @@
       document.getElementById('group-name').textContent   = String(data.grupos[letra].length);
       renderCards(letra, loc);
     } else {
-      document.getElementById('group-letter').textContent = '-';
-      document.getElementById('group-name').textContent   = '0';
-      document.getElementById('farmacias-list').innerHTML =
-        '<div style="padding:16px;color:var(--gray-500);font-size:13px;text-align:center;">Sin datos para hoy.</div>';
+      const sinAnio = now.getFullYear() !== CAL_YEAR;
+      document.getElementById('group-letter').textContent = sinAnio ? '?' : '-';
+      document.getElementById('group-name').textContent   = sinAnio ? '—' : '0';
+      document.getElementById('farmacias-list').innerHTML = sinAnio
+        ? `<div class="coming-soon">
+             <h3>Calendario ${now.getFullYear()} pendiente</h3>
+             <p>Todavía no cargamos los turnos de este año.<br>Podés consultar por WhatsApp.</p>
+             <a class="btn-wsp" style="display:inline-flex;margin-top:12px;text-decoration:none" href="https://wa.me/541130858200?text=Hola%2C%20quiero%20saber%20qu%C3%A9%20farmacia%20est%C3%A1%20de%20turno%20hoy" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+           </div>`
+        : '<div style="padding:16px;color:var(--gray-500);font-size:13px;text-align:center;">Sin datos para hoy.</div>';
     }
   }
 
