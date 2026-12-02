@@ -108,40 +108,7 @@ nav{position:sticky;top:0;z-index:200;height:68px;padding:0 5%;background:#0a3d4
 .js-anim .reveal.vis{opacity:1;transform:none}
 .sec-top{margin-bottom:48px}
 
-/* Cascada de entrada para la grilla de servicios */
-.srv-card.reveal:nth-child(1){transition-delay:0ms}
-.srv-card.reveal:nth-child(2){transition-delay:70ms}
-.srv-card.reveal:nth-child(3){transition-delay:140ms}
-.srv-card.reveal:nth-child(4){transition-delay:210ms}
-.srv-card.reveal:nth-child(5){transition-delay:280ms}
-.srv-card.reveal:nth-child(6){transition-delay:350ms}
-.srv-card.reveal:nth-child(7){transition-delay:420ms}
 
-
-/* ─── SERVICIOS ─── */
-.srv-featured{background:linear-gradient(135deg,#0d9488,#0f766e);border-radius:var(--r2);padding:36px 40px;margin-bottom:24px;display:flex;gap:28px;align-items:flex-start;position:relative;overflow:hidden}
-.srv-featured::after{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06)}
-.sf-ico{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
-.sf-ico svg{width:24px}
-.sf-tag{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:6px}
-.sf-h{font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:7px}
-.sf-p{font-size:.86rem;color:rgba(255,255,255,.75);line-height:1.7;max-width:520px}
-.srv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
-.srv-card{background:#e1f5ee;border:1.5px solid rgba(13,148,136,.08);border-radius:var(--r2);padding:24px 20px;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease;box-shadow:0 4px 18px rgba(10,61,66,.1)}
-.srv-card:hover{border-color:rgba(13,148,136,.35);transform:translateY(-8px) scale(1.03);box-shadow:0 16px 38px rgba(13,148,136,.22)}
-.sc-ico{width:42px;height:42px;border-radius:10px;background:rgba(13,148,136,.14);display:flex;align-items:center;justify-content:center;color:#0d9488;margin-bottom:14px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .35s ease,color .35s ease}
-.srv-card:hover .sc-ico{transform:scale(1.15) rotate(-6deg);background:#0d9488;color:#fff}
-.sc-ico svg{width:18px}
-.srv-card h3{font-size:.9rem;font-weight:700;color:#0a3d42;margin-bottom:6px;transition:color .35s ease}
-.srv-card:hover h3{color:#0d9488}
-.srv-card p{font-size:.78rem;color:#5b8c8f;line-height:1.6}
-
-.btn-up{display:inline-flex;align-items:center;gap:7px;background:#0d9488;color:#042f2c;border:none;padding:9px 20px;border-radius:100px;font-size:.82rem;font-weight:800;cursor:pointer;font-family:inherit;transition:background .2s}
-.btn-up:hover{background:#14b8a6}
-.btn-up-alt{background:transparent;color:#0d9488;border:1.5px solid rgba(13,148,136,.35)}
-.btn-up-alt:hover{background:rgba(13,148,136,.08);color:#0a3d42}
-
-.sec-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:28px}
 
 /* -- PUBLICIDAD -- */
 .pub-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -241,14 +208,12 @@ body{background:#fffaf3}
 .blob.b3{width:320px;height:320px;right:14%;top:-90px;background:radial-gradient(circle,rgba(255,206,110,.4) 0%,rgba(255,206,110,0) 68%);animation:drift 21s -3s ease-in-out infinite}
 
 /* Tarjeta de producto con el botón de WhatsApp adentro */
-.pcard{position:absolute;left:-26px;bottom:-72px;width:236px;padding:58px 16px 16px;background:#fff;border-radius:22px;box-shadow:0 18px 40px rgba(120,70,20,.2);display:flex;flex-direction:column;gap:2px}
+.pcard{position:absolute;left:-26px;bottom:-56px;width:236px;padding:18px 16px 16px;background:#fff;border-radius:22px;box-shadow:0 18px 40px rgba(120,70,20,.2);display:flex;flex-direction:column;gap:2px}
 .pcard-t{font-size:1rem;font-weight:800;line-height:1.15;color:#0a3d42}
 .pcard-s{font-size:.72rem;color:#7a7266;margin-bottom:10px}
 .pcard-btn{display:flex;align-items:center;justify-content:center;gap:7px;background:#f97316;color:#fff;text-decoration:none;font-size:.76rem;font-weight:800;padding:10px 8px;white-space:nowrap;border-radius:100px;box-shadow:0 4px 12px rgba(249,115,22,.3);transition:transform .15s var(--ease-out),background .2s}
 .pcard-btn svg{width:15px;flex-shrink:0}
 .pcard-btn:hover{background:#fb8c3c}
-.bottle-wrap{position:absolute;left:50%;top:-58px;width:78px;margin-left:-39px}
-.bottle{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 12px rgba(10,61,66,.25));transform-origin:50% 100%;animation:bob 4.5s 2.4s ease-in-out infinite}
 .pill{position:absolute;width:40px;height:17px}
 .pill i{display:block;width:100%;height:100%;border-radius:99px;background:linear-gradient(90deg,#f97316 50%,#fff 50%);box-shadow:0 4px 10px rgba(10,61,66,.2),inset 0 0 0 1.5px rgba(10,61,66,.12);transform:rotate(var(--rot,0deg));animation:bob 5s ease-in-out infinite}
 .pill.pl1{right:-14px;top:18%;--rot:-28deg}
@@ -275,7 +240,6 @@ body{background:#fffaf3}
 /* Microinteracciones: respuesta inmediata al toque */
 .hero-cta-primary,.hero-cta-sec,.nav-pill,.cnt-btn{transition:transform .15s var(--ease-out),background .2s,border-color .2s,box-shadow .2s}
 .hero-cta-primary:active,.hero-cta-sec:active,.nav-pill:active,.cnt-btn:active,.pcard-btn:active{transform:scale(.96)}
-@media(hover:none){.srv-card:hover{transform:none;box-shadow:0 4px 18px rgba(13,148,136,.1)}}
 
 /* Reveal con GSAP: se saca la transición CSS para que no se pelee con el movimiento */
 .gs-on .reveal{transition:none}
@@ -299,9 +263,8 @@ body{background:#fffaf3}
 }
 @media(max-width:768px){
   .blob{animation:none}
-  .pcard{left:8px;bottom:-84px;width:222px;padding:52px 14px 14px}
-  .bottle-wrap{width:66px;margin-left:-33px;top:-50px}
-  footer{padding-bottom:92px}
+  .pcard{left:8px;bottom:-64px;width:222px;padding:16px 14px 14px}
+    footer{padding-bottom:92px}
 }
 @media(max-width:500px){
   .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -311,9 +274,48 @@ body{background:#fffaf3}
   .hero-ctas{margin-bottom:22px}
 }
 @media(prefers-reduced-motion:reduce){
-  .blob,.bottle,.pill i,.plus i{animation:none!important}
+  .blob,.pill i,.plus i{animation:none!important}
 }
+
+/* ═══ SERVICIOS EN PIXEL ART (estilo 16 bits) ═══ */
+#servicios{background-color:#0a3d42;background-image:linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px);background-size:24px 24px}
+.px-featured,.px-card{position:relative;background:#fff6e8;color:#0a3d42;box-shadow:0 -4px 0 0 #031f22,0 4px 0 0 #031f22,-4px 0 0 0 #031f22,4px 0 0 0 #031f22,inset -4px -4px 0 0 #ead9bb}
+.px-featured{display:flex;gap:22px;align-items:center;padding:22px;margin:4px 4px 32px}
+.px-tile{position:relative;flex-shrink:0;width:88px;height:88px;display:grid;place-items:center;background-color:var(--c,#f97316);background-image:conic-gradient(rgba(255,255,255,.22) 25%,transparent 0 50%,rgba(255,255,255,.22) 0 75%,transparent 0);background-size:16px 16px;box-shadow:0 -4px 0 0 #031f22,0 4px 0 0 #031f22,-4px 0 0 0 #031f22,4px 0 0 0 #031f22}
+.px-featured .px-tile{width:112px;height:112px}
+.px-spr{display:block;image-rendering:pixelated;animation:pxBob 1.1s steps(1,end) infinite;animation-delay:var(--d,0s)}
+.px-spark{position:absolute;right:10px;top:10px;width:4px;height:4px;background:#fff;box-shadow:4px 0 #fff,-4px 0 #fff,0 4px #fff,0 -4px #fff;opacity:0;animation:pxSpark 1.6s steps(1,end) infinite;animation-delay:var(--d,0s)}
+.px-tag{display:inline-block;background:#f97316;color:#fff;font:600 .72rem/1 'Pixelify Sans','Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px 7px;box-shadow:inset 0 -3px 0 #c2570c;margin-bottom:10px}
+.px-h,.px-card h3{font-family:'Pixelify Sans','Plus Jakarta Sans',sans-serif;font-weight:600;color:#0a3d42;line-height:1.1;letter-spacing:.01em}
+.px-h{font-size:1.7rem;margin-bottom:8px}
+.px-p{font-size:.92rem;color:#4a4538;line-height:1.65;max-width:540px}
+.px-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:32px 26px;padding:4px}
+.px-card{padding:16px 16px 18px;transition:transform .12s steps(2)}
+.px-card h3{font-size:1.2rem;margin:16px 0 6px;overflow-wrap:anywhere}
+.px-card p{font-size:.82rem;color:#4a4538;line-height:1.55}
+@media(hover:hover){.px-card:hover{transform:translateY(-4px)}.px-card:hover .px-spr{animation-duration:.45s}}
+.px-card:active{transform:translateY(2px)}
+.px-beat .px-spr{animation:pxBeat 1.1s steps(1,end) infinite}
+#servicios.px-off *{animation-play-state:paused!important}
+@keyframes pxBob{0%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pxBeat{0%{transform:scale(1)}20%{transform:scale(1.125)}40%{transform:scale(1)}60%{transform:scale(1.125)}72%{transform:scale(1)}}
+@keyframes pxSpark{0%{opacity:0}30%{opacity:1}60%{opacity:0}}
+@media(max-width:600px){
+  .px-featured{flex-direction:column;align-items:flex-start;gap:18px;padding:18px}
+  .px-featured .px-tile{width:96px;height:96px}
+  .px-featured .px-spr{width:72px;height:72px}
+  .px-h{font-size:1.4rem}
+  .px-grid{grid-template-columns:repeat(2,1fr);gap:26px 18px}
+  .px-card{padding:12px 12px 14px}
+  .px-tile{width:72px;height:72px}
+  .px-tile .px-spr{width:52px;height:52px}
+  .px-card h3{font-size:1rem;margin-top:12px}
+  .px-card p{font-size:.76rem}
+  .px-card:last-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.px-spr,.px-spark{animation:none!important}.px-spark{opacity:1}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap&text=Medicamentos%20Dermocosm%C3%A9tica%20Perfumer%C3%ADa%20Toma%20de%20glucosa%20Toma%20de%20presi%C3%B3n%20Carga%20virtual%20Masoterapia%20Atenci%C3%B3n%20personalizada%20Nuestro%20diferencial%20NUESTRO%20DIFERENCIAL" rel="stylesheet"/>
 <script>
 /* Si el usuario NO pidió reducir movimiento, los adornos esperan a GSAP (máx. 2,5 s). El texto nunca se oculta. */
 if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
@@ -403,16 +405,6 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
     <div class="hero-stage">
       <img src="img/frente.jpg" alt="Frente de Farmacia Garmendia en Garmendia 3402, Laferrere" class="hero-photo" width="1600" height="900" loading="eager" fetchpriority="high"/>
       <div class="pcard gs-hide">
-        <div class="bottle-wrap gs-hide" aria-hidden="true">
-          <svg class="bottle" viewBox="0 0 100 160" focusable="false">
-            <rect x="22" y="4" width="56" height="26" rx="7" fill="#f97316"/>
-            <rect x="22" y="22" width="56" height="8" fill="#ea6a0c"/>
-            <rect x="16" y="30" width="68" height="124" rx="14" fill="#0d9488"/>
-            <rect x="16" y="58" width="68" height="62" fill="#fff"/>
-            <path d="M44 74h12v10h10v12H56v10H44V96H34V84h10z" fill="#0d9488"/>
-            <rect x="24" y="38" width="6" height="100" rx="3" fill="#fff" opacity=".25"/>
-          </svg>
-        </div>
         <span class="pcard-t">Tu farmacia<br>de barrio</span>
         <span class="pcard-s">Garmendia 3402, Laferrere</span>
         <a class="pcard-btn" href="https://wa.me/541130858200?text=Hola!%20Tengo%20una%20consulta" target="_blank" rel="noopener">
@@ -438,22 +430,22 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
     <h2 class="h2">Más que una farmacia,<br>un lugar de confianza</h2>
     <p class="subp">Cada persona recibe atención real, con tiempo, dedicación y profesionalismo.</p>
   </div>
-  <div class="srv-featured reveal">
-    <div class="sf-ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+  <div class="px-featured px-in">
+    <div class="px-tile" style="--c:#0d9488;--d:0s"><svg class="px-spr" viewBox="0 0 16 16" width="88" height="88" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="5" y="1" width="6" height="1" fill="#0a3d42"/><rect x="4" y="2" width="1" height="1" fill="#0a3d42"/><rect x="5" y="2" width="6" height="1" fill="#8a5a3c"/><rect x="11" y="2" width="1" height="1" fill="#0a3d42"/><rect x="3" y="3" width="1" height="1" fill="#0a3d42"/><rect x="4" y="3" width="8" height="1" fill="#8a5a3c"/><rect x="12" y="3" width="1" height="1" fill="#0a3d42"/><rect x="3" y="4" width="1" height="1" fill="#0a3d42"/><rect x="4" y="4" width="1" height="1" fill="#8a5a3c"/><rect x="5" y="4" width="6" height="1" fill="#ffc9a0"/><rect x="11" y="4" width="1" height="1" fill="#8a5a3c"/><rect x="12" y="4" width="1" height="1" fill="#0a3d42"/><rect x="3" y="5" width="1" height="1" fill="#0a3d42"/><rect x="4" y="5" width="2" height="1" fill="#ffc9a0"/><rect x="6" y="5" width="1" height="1" fill="#0a3d42"/><rect x="7" y="5" width="2" height="1" fill="#ffc9a0"/><rect x="9" y="5" width="1" height="1" fill="#0a3d42"/><rect x="10" y="5" width="2" height="1" fill="#ffc9a0"/><rect x="12" y="5" width="1" height="1" fill="#0a3d42"/><rect x="3" y="6" width="1" height="1" fill="#0a3d42"/><rect x="4" y="6" width="8" height="1" fill="#ffc9a0"/><rect x="12" y="6" width="1" height="1" fill="#0a3d42"/><rect x="4" y="7" width="1" height="1" fill="#0a3d42"/><rect x="5" y="7" width="2" height="1" fill="#ffc9a0"/><rect x="7" y="7" width="2" height="1" fill="#e29b6f"/><rect x="9" y="7" width="2" height="1" fill="#ffc9a0"/><rect x="11" y="7" width="1" height="1" fill="#0a3d42"/><rect x="5" y="8" width="1" height="1" fill="#0a3d42"/><rect x="6" y="8" width="4" height="1" fill="#ffc9a0"/><rect x="10" y="8" width="1" height="1" fill="#0a3d42"/><rect x="3" y="9" width="2" height="1" fill="#0a3d42"/><rect x="5" y="9" width="6" height="1" fill="#ffffff"/><rect x="11" y="9" width="2" height="1" fill="#0a3d42"/><rect x="2" y="10" width="1" height="1" fill="#0a3d42"/><rect x="3" y="10" width="4" height="1" fill="#ffffff"/><rect x="7" y="10" width="2" height="1" fill="#2e9e5b"/><rect x="9" y="10" width="4" height="1" fill="#ffffff"/><rect x="13" y="10" width="1" height="1" fill="#0a3d42"/><rect x="2" y="11" width="1" height="1" fill="#0a3d42"/><rect x="3" y="11" width="3" height="1" fill="#ffffff"/><rect x="6" y="11" width="4" height="1" fill="#2e9e5b"/><rect x="10" y="11" width="3" height="1" fill="#ffffff"/><rect x="13" y="11" width="1" height="1" fill="#0a3d42"/><rect x="2" y="12" width="1" height="1" fill="#0a3d42"/><rect x="3" y="12" width="3" height="1" fill="#ffffff"/><rect x="6" y="12" width="4" height="1" fill="#2e9e5b"/><rect x="10" y="12" width="3" height="1" fill="#ffffff"/><rect x="13" y="12" width="1" height="1" fill="#0a3d42"/><rect x="2" y="13" width="1" height="1" fill="#0a3d42"/><rect x="3" y="13" width="4" height="1" fill="#ffffff"/><rect x="7" y="13" width="2" height="1" fill="#2e9e5b"/><rect x="9" y="13" width="4" height="1" fill="#ffffff"/><rect x="13" y="13" width="1" height="1" fill="#0a3d42"/><rect x="2" y="14" width="1" height="1" fill="#0a3d42"/><rect x="3" y="14" width="10" height="1" fill="#ffffff"/><rect x="13" y="14" width="1" height="1" fill="#0a3d42"/><rect x="2" y="15" width="12" height="1" fill="#0a3d42"/></svg><i class="px-spark" aria-hidden="true"></i></div>
     <div>
-      <div class="sf-tag">Nuestro diferencial</div>
-      <h3 class="sf-h">Atención personalizada</h3>
-      <p class="sf-p">No somos una farmacia más. Nos tomamos el tiempo para escucharte, orientarte y acompañarte. Farmacéuticos matriculados, trato cercano y sin apuros.</p>
+      <span class="px-tag">Nuestro diferencial</span>
+      <h3 class="px-h">Atención personalizada</h3>
+      <p class="px-p">No somos una farmacia más. Nos tomamos el tiempo para escucharte, orientarte y acompañarte. Farmacéuticos matriculados, trato cercano y sin apuros.</p>
     </div>
   </div>
-  <div class="srv-grid">
-    <div class="srv-card reveal"><div class="sc-ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg></div><h3>Medicamentos</h3><p>Stock completo de venta libre y receta.</p></div>
-    <div class="srv-card reveal"><div class="sc-ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Dermocosmética</h3><p>Las mejores marcas con asesoramiento personalizado.</p></div>
-    <div class="srv-card reveal"><div class="sc-ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><h3>Perfumería</h3><p>Marcas nacionales e importadas a tu alcance.</p></div>
-    <div class="srv-card reveal"><div class="sc-ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>Toma de glucosa</h3><p>Medición sin cargo. Prevención real.</p></div>
-    <div class="srv-card reveal"><div class="sc-ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h3>Toma de presión</h3><p>Control cardiovascular sin cargo.</p></div>
-    <div class="srv-card reveal"><div class="sc-ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><h3>Carga virtual</h3><p>Recargá saldo de celular en la farmacia.</p></div>
-    <div class="srv-card reveal"><div class="sc-ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><h3>Masoterapia</h3><p>Servicio profesional. Consultá disponibilidad.</p></div>
+  <div class="px-grid">
+    <article class="px-card px-in" style="--c:#f97316;--d:0.00s"><div class="px-tile"><svg class="px-spr" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="2" width="10" height="1" fill="#0a3d42"/><rect x="2" y="3" width="1" height="1" fill="#0a3d42"/><rect x="3" y="3" width="1" height="1" fill="#e8453c"/><rect x="4" y="3" width="1" height="1" fill="#ffffff"/><rect x="5" y="3" width="3" height="1" fill="#e8453c"/><rect x="8" y="3" width="1" height="1" fill="#0a3d42"/><rect x="9" y="3" width="4" height="1" fill="#ffffff"/><rect x="13" y="3" width="1" height="1" fill="#0a3d42"/><rect x="2" y="4" width="1" height="1" fill="#0a3d42"/><rect x="3" y="4" width="5" height="1" fill="#e8453c"/><rect x="8" y="4" width="1" height="1" fill="#0a3d42"/><rect x="9" y="4" width="4" height="1" fill="#ffffff"/><rect x="13" y="4" width="1" height="1" fill="#0a3d42"/><rect x="2" y="5" width="1" height="1" fill="#0a3d42"/><rect x="3" y="5" width="5" height="1" fill="#b02a24"/><rect x="8" y="5" width="1" height="1" fill="#0a3d42"/><rect x="9" y="5" width="4" height="1" fill="#c9d3d6"/><rect x="13" y="5" width="1" height="1" fill="#0a3d42"/><rect x="3" y="6" width="10" height="1" fill="#0a3d42"/><rect x="8" y="8" width="4" height="1" fill="#0a3d42"/><rect x="7" y="9" width="1" height="1" fill="#0a3d42"/><rect x="8" y="9" width="4" height="1" fill="#ffd23f"/><rect x="12" y="9" width="1" height="1" fill="#0a3d42"/><rect x="6" y="10" width="1" height="1" fill="#0a3d42"/><rect x="7" y="10" width="6" height="1" fill="#ffd23f"/><rect x="13" y="10" width="1" height="1" fill="#0a3d42"/><rect x="6" y="11" width="1" height="1" fill="#0a3d42"/><rect x="7" y="11" width="2" height="1" fill="#ffd23f"/><rect x="9" y="11" width="2" height="1" fill="#0a3d42"/><rect x="11" y="11" width="2" height="1" fill="#ffd23f"/><rect x="13" y="11" width="1" height="1" fill="#0a3d42"/><rect x="6" y="12" width="1" height="1" fill="#0a3d42"/><rect x="7" y="12" width="6" height="1" fill="#ffd23f"/><rect x="13" y="12" width="1" height="1" fill="#0a3d42"/><rect x="7" y="13" width="1" height="1" fill="#0a3d42"/><rect x="8" y="13" width="4" height="1" fill="#d99a1a"/><rect x="12" y="13" width="1" height="1" fill="#0a3d42"/><rect x="8" y="14" width="4" height="1" fill="#0a3d42"/></svg><i class="px-spark" aria-hidden="true"></i></div><h3>Medicamentos</h3><p>Stock completo de venta libre y receta.</p></article>
+    <article class="px-card px-in" style="--c:#7dd3fc;--d:0.23s"><div class="px-tile"><svg class="px-spr" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="4" y="2" width="8" height="1" fill="#0a3d42"/><rect x="3" y="3" width="1" height="1" fill="#0a3d42"/><rect x="4" y="3" width="8" height="1" fill="#f97316"/><rect x="12" y="3" width="1" height="1" fill="#0a3d42"/><rect x="3" y="4" width="1" height="1" fill="#0a3d42"/><rect x="4" y="4" width="2" height="1" fill="#f97316"/><rect x="6" y="4" width="1" height="1" fill="#d99a1a"/><rect x="7" y="4" width="5" height="1" fill="#f97316"/><rect x="12" y="4" width="1" height="1" fill="#0a3d42"/><rect x="3" y="5" width="10" height="1" fill="#0a3d42"/><rect x="2" y="6" width="1" height="1" fill="#0a3d42"/><rect x="3" y="6" width="10" height="1" fill="#fff3dc"/><rect x="13" y="6" width="1" height="1" fill="#0a3d42"/><rect x="2" y="7" width="1" height="1" fill="#0a3d42"/><rect x="3" y="7" width="3" height="1" fill="#fff3dc"/><rect x="6" y="7" width="4" height="1" fill="#ff8fb1"/><rect x="10" y="7" width="3" height="1" fill="#fff3dc"/><rect x="13" y="7" width="1" height="1" fill="#0a3d42"/><rect x="2" y="8" width="1" height="1" fill="#0a3d42"/><rect x="3" y="8" width="2" height="1" fill="#fff3dc"/><rect x="5" y="8" width="2" height="1" fill="#ff8fb1"/><rect x="7" y="8" width="2" height="1" fill="#ffffff"/><rect x="9" y="8" width="2" height="1" fill="#ff8fb1"/><rect x="11" y="8" width="2" height="1" fill="#fff3dc"/><rect x="13" y="8" width="1" height="1" fill="#0a3d42"/><rect x="2" y="9" width="1" height="1" fill="#0a3d42"/><rect x="3" y="9" width="3" height="1" fill="#fff3dc"/><rect x="6" y="9" width="4" height="1" fill="#ff8fb1"/><rect x="10" y="9" width="3" height="1" fill="#fff3dc"/><rect x="13" y="9" width="1" height="1" fill="#0a3d42"/><rect x="2" y="10" width="1" height="1" fill="#0a3d42"/><rect x="3" y="10" width="4" height="1" fill="#fff3dc"/><rect x="7" y="10" width="2" height="1" fill="#ff8fb1"/><rect x="9" y="10" width="4" height="1" fill="#fff3dc"/><rect x="13" y="10" width="1" height="1" fill="#0a3d42"/><rect x="2" y="11" width="1" height="1" fill="#0a3d42"/><rect x="3" y="11" width="10" height="1" fill="#fff3dc"/><rect x="13" y="11" width="1" height="1" fill="#0a3d42"/><rect x="2" y="12" width="1" height="1" fill="#0a3d42"/><rect x="3" y="12" width="10" height="1" fill="#a9d0ff"/><rect x="13" y="12" width="1" height="1" fill="#0a3d42"/><rect x="3" y="13" width="10" height="1" fill="#0a3d42"/></svg><i class="px-spark" aria-hidden="true"></i></div><h3>Dermocosmética</h3><p>Las mejores marcas con asesoramiento personalizado.</p></article>
+    <article class="px-card px-in" style="--c:#c4b5fd;--d:0.46s"><div class="px-tile"><svg class="px-spr" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="6" y="1" width="4" height="1" fill="#0a3d42"/><rect x="5" y="2" width="1" height="1" fill="#0a3d42"/><rect x="6" y="2" width="4" height="1" fill="#ffd23f"/><rect x="10" y="2" width="1" height="1" fill="#0a3d42"/><rect x="5" y="3" width="6" height="1" fill="#0a3d42"/><rect x="7" y="4" width="2" height="1" fill="#0a3d42"/><rect x="4" y="5" width="8" height="1" fill="#0a3d42"/><rect x="3" y="6" width="1" height="1" fill="#0a3d42"/><rect x="4" y="6" width="8" height="1" fill="#ff8fb1"/><rect x="12" y="6" width="1" height="1" fill="#0a3d42"/><rect x="3" y="7" width="1" height="1" fill="#0a3d42"/><rect x="4" y="7" width="1" height="1" fill="#ff8fb1"/><rect x="5" y="7" width="1" height="1" fill="#ffffff"/><rect x="6" y="7" width="6" height="1" fill="#ff8fb1"/><rect x="12" y="7" width="1" height="1" fill="#0a3d42"/><rect x="3" y="8" width="1" height="1" fill="#0a3d42"/><rect x="4" y="8" width="1" height="1" fill="#ff8fb1"/><rect x="5" y="8" width="1" height="1" fill="#ffffff"/><rect x="6" y="8" width="6" height="1" fill="#ff8fb1"/><rect x="12" y="8" width="1" height="1" fill="#0a3d42"/><rect x="3" y="9" width="1" height="1" fill="#0a3d42"/><rect x="4" y="9" width="8" height="1" fill="#ff8fb1"/><rect x="12" y="9" width="1" height="1" fill="#0a3d42"/><rect x="3" y="10" width="1" height="1" fill="#0a3d42"/><rect x="4" y="10" width="3" height="1" fill="#ff8fb1"/><rect x="7" y="10" width="2" height="1" fill="#ffd23f"/><rect x="9" y="10" width="3" height="1" fill="#ff8fb1"/><rect x="12" y="10" width="1" height="1" fill="#0a3d42"/><rect x="3" y="11" width="1" height="1" fill="#0a3d42"/><rect x="4" y="11" width="2" height="1" fill="#ff8fb1"/><rect x="6" y="11" width="4" height="1" fill="#ffd23f"/><rect x="10" y="11" width="2" height="1" fill="#ff8fb1"/><rect x="12" y="11" width="1" height="1" fill="#0a3d42"/><rect x="3" y="12" width="1" height="1" fill="#0a3d42"/><rect x="4" y="12" width="3" height="1" fill="#ff8fb1"/><rect x="7" y="12" width="2" height="1" fill="#ffd23f"/><rect x="9" y="12" width="3" height="1" fill="#ff8fb1"/><rect x="12" y="12" width="1" height="1" fill="#0a3d42"/><rect x="3" y="13" width="1" height="1" fill="#0a3d42"/><rect x="4" y="13" width="8" height="1" fill="#ff8fb1"/><rect x="12" y="13" width="1" height="1" fill="#0a3d42"/><rect x="4" y="14" width="8" height="1" fill="#0a3d42"/></svg><i class="px-spark" aria-hidden="true"></i></div><h3>Perfumería</h3><p>Marcas nacionales e importadas a tu alcance.</p></article>
+    <article class="px-card px-in" style="--c:#fcd34d;--d:0.69s"><div class="px-tile"><svg class="px-spr" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="7" y="1" width="2" height="1" fill="#0a3d42"/><rect x="6" y="2" width="1" height="1" fill="#0a3d42"/><rect x="7" y="2" width="2" height="1" fill="#e8453c"/><rect x="9" y="2" width="1" height="1" fill="#0a3d42"/><rect x="6" y="3" width="1" height="1" fill="#0a3d42"/><rect x="7" y="3" width="2" height="1" fill="#e8453c"/><rect x="9" y="3" width="1" height="1" fill="#0a3d42"/><rect x="5" y="4" width="1" height="1" fill="#0a3d42"/><rect x="6" y="4" width="4" height="1" fill="#e8453c"/><rect x="10" y="4" width="1" height="1" fill="#0a3d42"/><rect x="5" y="5" width="1" height="1" fill="#0a3d42"/><rect x="6" y="5" width="4" height="1" fill="#e8453c"/><rect x="10" y="5" width="1" height="1" fill="#0a3d42"/><rect x="4" y="6" width="1" height="1" fill="#0a3d42"/><rect x="5" y="6" width="6" height="1" fill="#e8453c"/><rect x="11" y="6" width="1" height="1" fill="#0a3d42"/><rect x="3" y="7" width="1" height="1" fill="#0a3d42"/><rect x="4" y="7" width="2" height="1" fill="#e8453c"/><rect x="6" y="7" width="1" height="1" fill="#ffffff"/><rect x="7" y="7" width="5" height="1" fill="#e8453c"/><rect x="12" y="7" width="1" height="1" fill="#0a3d42"/><rect x="3" y="8" width="1" height="1" fill="#0a3d42"/><rect x="4" y="8" width="2" height="1" fill="#e8453c"/><rect x="6" y="8" width="1" height="1" fill="#ffffff"/><rect x="7" y="8" width="5" height="1" fill="#e8453c"/><rect x="12" y="8" width="1" height="1" fill="#0a3d42"/><rect x="3" y="9" width="1" height="1" fill="#0a3d42"/><rect x="4" y="9" width="8" height="1" fill="#e8453c"/><rect x="12" y="9" width="1" height="1" fill="#0a3d42"/><rect x="3" y="10" width="1" height="1" fill="#0a3d42"/><rect x="4" y="10" width="6" height="1" fill="#e8453c"/><rect x="10" y="10" width="1" height="1" fill="#b02a24"/><rect x="11" y="10" width="1" height="1" fill="#e8453c"/><rect x="12" y="10" width="1" height="1" fill="#0a3d42"/><rect x="4" y="11" width="1" height="1" fill="#0a3d42"/><rect x="5" y="11" width="4" height="1" fill="#e8453c"/><rect x="9" y="11" width="2" height="1" fill="#b02a24"/><rect x="11" y="11" width="1" height="1" fill="#0a3d42"/><rect x="5" y="12" width="1" height="1" fill="#0a3d42"/><rect x="6" y="12" width="2" height="1" fill="#e8453c"/><rect x="8" y="12" width="2" height="1" fill="#b02a24"/><rect x="10" y="12" width="1" height="1" fill="#0a3d42"/><rect x="6" y="13" width="4" height="1" fill="#0a3d42"/></svg><i class="px-spark" aria-hidden="true"></i></div><h3>Toma de glucosa</h3><p>Medición sin cargo. Prevención real.</p></article>
+    <article class="px-card px-in px-beat" style="--c:#5eead4;--d:0.92s"><div class="px-tile"><svg class="px-spr" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3" height="1" fill="#0a3d42"/><rect x="10" y="2" width="3" height="1" fill="#0a3d42"/><rect x="2" y="3" width="1" height="1" fill="#0a3d42"/><rect x="3" y="3" width="3" height="1" fill="#e8453c"/><rect x="6" y="3" width="1" height="1" fill="#0a3d42"/><rect x="9" y="3" width="1" height="1" fill="#0a3d42"/><rect x="10" y="3" width="3" height="1" fill="#e8453c"/><rect x="13" y="3" width="1" height="1" fill="#0a3d42"/><rect x="1" y="4" width="1" height="1" fill="#0a3d42"/><rect x="2" y="4" width="2" height="1" fill="#e8453c"/><rect x="4" y="4" width="1" height="1" fill="#ffffff"/><rect x="5" y="4" width="2" height="1" fill="#e8453c"/><rect x="7" y="4" width="2" height="1" fill="#0a3d42"/><rect x="9" y="4" width="5" height="1" fill="#e8453c"/><rect x="14" y="4" width="1" height="1" fill="#0a3d42"/><rect x="1" y="5" width="1" height="1" fill="#0a3d42"/><rect x="2" y="5" width="2" height="1" fill="#e8453c"/><rect x="4" y="5" width="1" height="1" fill="#ffffff"/><rect x="5" y="5" width="9" height="1" fill="#e8453c"/><rect x="14" y="5" width="1" height="1" fill="#0a3d42"/><rect x="1" y="6" width="1" height="1" fill="#0a3d42"/><rect x="2" y="6" width="12" height="1" fill="#e8453c"/><rect x="14" y="6" width="1" height="1" fill="#0a3d42"/><rect x="1" y="7" width="1" height="1" fill="#0a3d42"/><rect x="2" y="7" width="12" height="1" fill="#e8453c"/><rect x="14" y="7" width="1" height="1" fill="#0a3d42"/><rect x="2" y="8" width="1" height="1" fill="#0a3d42"/><rect x="3" y="8" width="10" height="1" fill="#e8453c"/><rect x="13" y="8" width="1" height="1" fill="#0a3d42"/><rect x="3" y="9" width="1" height="1" fill="#0a3d42"/><rect x="4" y="9" width="8" height="1" fill="#e8453c"/><rect x="12" y="9" width="1" height="1" fill="#0a3d42"/><rect x="4" y="10" width="1" height="1" fill="#0a3d42"/><rect x="5" y="10" width="6" height="1" fill="#e8453c"/><rect x="11" y="10" width="1" height="1" fill="#0a3d42"/><rect x="5" y="11" width="1" height="1" fill="#0a3d42"/><rect x="6" y="11" width="4" height="1" fill="#e8453c"/><rect x="10" y="11" width="1" height="1" fill="#0a3d42"/><rect x="6" y="12" width="1" height="1" fill="#0a3d42"/><rect x="7" y="12" width="2" height="1" fill="#e8453c"/><rect x="9" y="12" width="1" height="1" fill="#0a3d42"/><rect x="7" y="13" width="2" height="1" fill="#0a3d42"/></svg><i class="px-spark" aria-hidden="true"></i></div><h3>Toma de presión</h3><p>Control cardiovascular sin cargo.</p></article>
+    <article class="px-card px-in" style="--c:#fdba74;--d:0.05s"><div class="px-tile"><svg class="px-spr" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="4" y="1" width="8" height="1" fill="#0a3d42"/><rect x="4" y="2" width="1" height="1" fill="#0a3d42"/><rect x="5" y="2" width="6" height="1" fill="#46555c"/><rect x="11" y="2" width="1" height="1" fill="#0a3d42"/><rect x="4" y="3" width="1" height="1" fill="#0a3d42"/><rect x="5" y="3" width="3" height="1" fill="#a9d0ff"/><rect x="8" y="3" width="2" height="1" fill="#ffd23f"/><rect x="10" y="3" width="1" height="1" fill="#a9d0ff"/><rect x="11" y="3" width="1" height="1" fill="#0a3d42"/><rect x="4" y="4" width="1" height="1" fill="#0a3d42"/><rect x="5" y="4" width="2" height="1" fill="#a9d0ff"/><rect x="7" y="4" width="2" height="1" fill="#ffd23f"/><rect x="9" y="4" width="2" height="1" fill="#a9d0ff"/><rect x="11" y="4" width="1" height="1" fill="#0a3d42"/><rect x="4" y="5" width="1" height="1" fill="#0a3d42"/><rect x="5" y="5" width="1" height="1" fill="#a9d0ff"/><rect x="6" y="5" width="4" height="1" fill="#ffd23f"/><rect x="10" y="5" width="1" height="1" fill="#a9d0ff"/><rect x="11" y="5" width="1" height="1" fill="#0a3d42"/><rect x="4" y="6" width="1" height="1" fill="#0a3d42"/><rect x="5" y="6" width="3" height="1" fill="#a9d0ff"/><rect x="8" y="6" width="2" height="1" fill="#ffd23f"/><rect x="10" y="6" width="1" height="1" fill="#a9d0ff"/><rect x="11" y="6" width="1" height="1" fill="#0a3d42"/><rect x="4" y="7" width="1" height="1" fill="#0a3d42"/><rect x="5" y="7" width="2" height="1" fill="#a9d0ff"/><rect x="7" y="7" width="2" height="1" fill="#ffd23f"/><rect x="9" y="7" width="2" height="1" fill="#a9d0ff"/><rect x="11" y="7" width="1" height="1" fill="#0a3d42"/><rect x="4" y="8" width="1" height="1" fill="#0a3d42"/><rect x="5" y="8" width="2" height="1" fill="#a9d0ff"/><rect x="7" y="8" width="1" height="1" fill="#ffd23f"/><rect x="8" y="8" width="3" height="1" fill="#a9d0ff"/><rect x="11" y="8" width="1" height="1" fill="#0a3d42"/><rect x="4" y="9" width="1" height="1" fill="#0a3d42"/><rect x="5" y="9" width="6" height="1" fill="#a9d0ff"/><rect x="11" y="9" width="1" height="1" fill="#0a3d42"/><rect x="4" y="10" width="1" height="1" fill="#0a3d42"/><rect x="5" y="10" width="6" height="1" fill="#46555c"/><rect x="11" y="10" width="1" height="1" fill="#0a3d42"/><rect x="4" y="11" width="1" height="1" fill="#0a3d42"/><rect x="5" y="11" width="2" height="1" fill="#46555c"/><rect x="7" y="11" width="2" height="1" fill="#ffffff"/><rect x="9" y="11" width="2" height="1" fill="#46555c"/><rect x="11" y="11" width="1" height="1" fill="#0a3d42"/><rect x="4" y="12" width="1" height="1" fill="#0a3d42"/><rect x="5" y="12" width="6" height="1" fill="#46555c"/><rect x="11" y="12" width="1" height="1" fill="#0a3d42"/><rect x="4" y="13" width="8" height="1" fill="#0a3d42"/></svg><i class="px-spark" aria-hidden="true"></i></div><h3>Carga virtual</h3><p>Recargá saldo de celular en la farmacia.</p></article>
+    <article class="px-card px-in" style="--c:#86efac;--d:0.28s"><div class="px-tile"><svg class="px-spr" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="10" y="1" width="2" height="1" fill="#0a3d42"/><rect x="6" y="2" width="4" height="1" fill="#0a3d42"/><rect x="11" y="2" width="1" height="1" fill="#0a3d42"/><rect x="12" y="2" width="1" height="1" fill="#2e9e5b"/><rect x="13" y="2" width="1" height="1" fill="#0a3d42"/><rect x="5" y="3" width="1" height="1" fill="#0a3d42"/><rect x="6" y="3" width="4" height="1" fill="#c9d3d6"/><rect x="10" y="3" width="2" height="1" fill="#0a3d42"/><rect x="12" y="3" width="2" height="1" fill="#2e9e5b"/><rect x="14" y="3" width="1" height="1" fill="#0a3d42"/><rect x="5" y="4" width="1" height="1" fill="#0a3d42"/><rect x="6" y="4" width="2" height="1" fill="#c9d3d6"/><rect x="8" y="4" width="1" height="1" fill="#fff3dc"/><rect x="9" y="4" width="1" height="1" fill="#c9d3d6"/><rect x="10" y="4" width="1" height="1" fill="#0a3d42"/><rect x="12" y="4" width="2" height="1" fill="#0a3d42"/><rect x="6" y="5" width="4" height="1" fill="#0a3d42"/><rect x="4" y="6" width="8" height="1" fill="#0a3d42"/><rect x="3" y="7" width="1" height="1" fill="#0a3d42"/><rect x="4" y="7" width="8" height="1" fill="#8fa3a8"/><rect x="12" y="7" width="1" height="1" fill="#0a3d42"/><rect x="3" y="8" width="1" height="1" fill="#0a3d42"/><rect x="4" y="8" width="3" height="1" fill="#8fa3a8"/><rect x="7" y="8" width="1" height="1" fill="#fff3dc"/><rect x="8" y="8" width="4" height="1" fill="#8fa3a8"/><rect x="12" y="8" width="1" height="1" fill="#0a3d42"/><rect x="4" y="9" width="8" height="1" fill="#0a3d42"/><rect x="2" y="10" width="12" height="1" fill="#0a3d42"/><rect x="1" y="11" width="1" height="1" fill="#0a3d42"/><rect x="2" y="11" width="12" height="1" fill="#0d9488"/><rect x="14" y="11" width="1" height="1" fill="#0a3d42"/><rect x="1" y="12" width="1" height="1" fill="#0a3d42"/><rect x="2" y="12" width="3" height="1" fill="#0d9488"/><rect x="5" y="12" width="1" height="1" fill="#5eead4"/><rect x="6" y="12" width="8" height="1" fill="#0d9488"/><rect x="14" y="12" width="1" height="1" fill="#0a3d42"/><rect x="2" y="13" width="12" height="1" fill="#0a3d42"/></svg><i class="px-spark" aria-hidden="true"></i></div><h3>Masoterapia</h3><p>Servicio profesional. Consultá disponibilidad.</p></article>
   </div>
 </section>
 
@@ -611,6 +603,10 @@ window.addEventListener('DOMContentLoaded', function(){
   if (hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(function(es){ hero.classList.toggle('off', !es[0].isIntersecting); }).observe(hero);
   }
+  var srv = document.getElementById('servicios');
+  if (srv && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ srv.classList.toggle('px-off', !es[0].isIntersecting); }).observe(srv);
+  }
   if (reduce || !window.gsap || !window.ScrollTrigger) { root.classList.remove('gs-wait'); return; }
 
   gsap.registerPlugin(ScrollTrigger);
@@ -619,12 +615,11 @@ window.addEventListener('DOMContentLoaded', function(){
   // ── Hero: la tarjeta sube, el frasco cae y se acomoda, aparece el botón y salen las pastillas ──
   var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   tl.fromTo('.pcard', { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: .7 }, .15)
-    .fromTo('.bottle-wrap', { y: -170, rotation: -22, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: .95, ease: 'back.out(1.4)' }, .45)
-    .fromTo('.pcard-t, .pcard-s', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .45, stagger: .08 }, 1.0)
-    .fromTo('.pcard-btn', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .45 }, 1.15)
-    .fromTo('.pill', { y: -24, scale: .4, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .55, ease: 'back.out(2)', stagger: .12 }, 1.3)
-    .fromTo('.plus', { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(2.2)', stagger: .12 }, 1.55)
-    .fromTo('.wa-fab', { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(2)' }, 1.4);
+    .fromTo('.pcard-t, .pcard-s', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .45, stagger: .08 }, .5)
+    .fromTo('.pcard-btn', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .45 }, .7)
+    .fromTo('.pill', { y: -24, scale: .4, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .55, ease: 'back.out(2)', stagger: .12 }, .85)
+    .fromTo('.plus', { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(2.2)', stagger: .12 }, 1.1)
+    .fromTo('.wa-fab', { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(2)' }, 1.0);
   root.classList.remove('gs-wait'); // GSAP ya fijó el estado inicial de los adornos
 
   // ── Secciones: entran de a poco al hacer scroll ──
@@ -635,6 +630,17 @@ window.addEventListener('DOMContentLoaded', function(){
     start: 'top 92%', once: true,
     onEnter: function(batch){
       gsap.to(batch, { opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: .09, overwrite: true, clearProps: 'transform,transition' });
+    }
+  });
+
+  // ── Servicios (pixel art): caen "de a pasos", como un sprite ──
+  var pxs = gsap.utils.toArray('.px-in');
+  pxs.forEach(function(el){ el.style.transition = 'none'; });
+  gsap.set(pxs, { opacity: 0, y: -28 });
+  ScrollTrigger.batch(pxs, {
+    start: 'top 92%', once: true,
+    onEnter: function(batch){
+      gsap.to(batch, { opacity: 1, y: 0, duration: .5, ease: 'steps(5)', stagger: .09, overwrite: true, clearProps: 'transform,opacity,transition' });
     }
   });
 
