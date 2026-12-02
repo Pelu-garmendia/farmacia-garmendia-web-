@@ -219,6 +219,57 @@ footer{background:#0a3d42;border-top:1px solid #cce9e8;padding:40px 5%;display:f
   .hero-stats{flex-direction:column}
 }
 
+/* ═══ HERO ANIMADO (liviano: solo transform/opacity, se apaga con "reducir movimiento") ═══ */
+#hero{background:linear-gradient(160deg,#f7fffd 0%,#e4f8f3 60%,#d3f2ea 100%)}
+.hero-eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#0d9488;margin-bottom:14px;animation:up .6s .1s both}
+.hero-h1{font-size:clamp(3rem,7.2vw,5.6rem);line-height:.98;letter-spacing:-.04em}
+.hero-h1 mark{color:#f97316}
+.hstat-n{font-variant-numeric:tabular-nums}
+.hero-right{padding:56px 5% 64px;overflow:visible}
+.hero-stage{position:relative;width:100%;max-width:560px;z-index:1}
+.hero-stage .hero-photo{display:block;width:100%;height:auto;animation:stageIn .8s .15s cubic-bezier(.22,1,.36,1) both}
+.blob{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.blob.b1{width:420px;height:420px;left:-80px;top:-60px;background:radial-gradient(circle,rgba(94,234,212,.55) 0%,rgba(94,234,212,0) 68%);animation:drift 14s ease-in-out infinite}
+.blob.b2{width:360px;height:360px;right:-60px;bottom:-40px;background:radial-gradient(circle,rgba(249,115,22,.28) 0%,rgba(249,115,22,0) 68%);animation:drift 17s -6s ease-in-out infinite reverse}
+.blob.b3{width:300px;height:300px;right:12%;top:-80px;background:radial-gradient(circle,rgba(13,148,136,.22) 0%,rgba(13,148,136,0) 68%);animation:drift 19s -3s ease-in-out infinite}
+.pcard{position:absolute;left:-26px;bottom:-46px;width:176px;padding:56px 16px 16px;background:#fff;border-radius:22px;box-shadow:0 18px 40px rgba(10,61,66,.22);display:flex;flex-direction:column;gap:2px;animation:cardIn .7s .55s cubic-bezier(.22,1,.36,1) both}
+.pcard-t{font-size:.98rem;font-weight:800;line-height:1.15;color:#0a3d42}
+.pcard-s{font-size:.72rem;color:#5b8c8f}
+.bottle{position:absolute;left:50%;top:-58px;width:78px;height:auto;margin-left:-39px;filter:drop-shadow(0 10px 12px rgba(10,61,66,.28));animation:bottleIn 1.1s 1s cubic-bezier(.34,1.45,.5,1) both,bob 4.5s 2.2s ease-in-out infinite;transform-origin:50% 100%}
+.pill{position:absolute;width:40px;height:17px;border-radius:99px;background:linear-gradient(90deg,#f97316 50%,#fff 50%);box-shadow:0 4px 10px rgba(10,61,66,.2),inset 0 0 0 1.5px rgba(10,61,66,.12);opacity:0;animation:pillIn .6s both cubic-bezier(.34,1.56,.64,1),bob 5s ease-in-out infinite}
+.pill.pl1{right:-14px;top:18%;--rot:-28deg;animation-delay:1.7s,2.3s}
+.pill.pl2{right:8%;bottom:-34px;--rot:24deg;animation-delay:1.85s,2.6s}
+.pill.pl3{left:30%;top:-26px;--rot:62deg;animation-delay:2s,2.9s}
+.plus{position:absolute;font-weight:800;color:#0d9488;opacity:0;animation:pillIn .6s both,bob 6s ease-in-out infinite}
+.plus.pp1{right:26%;top:-12px;font-size:1.9rem;--rot:0deg;animation-delay:2.1s,3s}
+.plus.pp2{right:-8px;bottom:22%;font-size:1.3rem;color:#f97316;--rot:0deg;animation-delay:2.25s,3.2s}
+#hero.off *{animation-play-state:paused!important}
+@keyframes stageIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes bottleIn{0%{opacity:0;transform:translateY(-150px) rotate(-24deg)}55%{opacity:1}100%{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes pillIn{from{opacity:0;transform:translateY(-20px) rotate(var(--rot,0deg)) scale(.4)}to{opacity:1;transform:rotate(var(--rot,0deg))}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-7px) rotate(var(--rot,0deg))}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,18px)}}
+@media(max-width:960px){
+  .hero-right{min-height:0;padding:28px 6% 76px}
+  .hero-stage{max-width:440px}
+}
+@media(max-width:500px){
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .hstat{padding:10px 10px}
+  .hstat-n{font-size:1.15rem}
+  .hstat-l{font-size:.62rem}
+  .hero-ctas{margin-bottom:22px}
+}
+@media(max-width:768px){
+  .blob{animation:none}
+  .pcard{left:8px;bottom:-52px;width:150px;padding:50px 14px 14px}
+  .bottle{width:66px;margin-left:-33px;top:-50px}
+}
+@media(prefers-reduced-motion:reduce){
+  .blob,.pill,.plus,.bottle{animation:none!important}
+  .pill,.plus{opacity:1;transform:rotate(var(--rot,0deg))}
+}
 </style>
 </head>
 <body>
@@ -279,8 +330,9 @@ footer{background:#0a3d42;border-top:1px solid #cce9e8;padding:40px 5%;display:f
 <!-- HERO -->
 <section id="hero">
   <div class="hero-left">
-    <h1 class="hero-h1">Salud y bienestar,<br><mark>a tu alcance</mark></h1>
-    <p class="hero-p">Más que medicamentos: atención personalizada, trato cercano y profesionales que te escuchan. Garmendia 3402, Laferrere.</p>
+    <p class="hero-eyebrow">Farmacia Garmendia</p>
+    <h1 class="hero-h1">Cerca tuyo.<br><mark>Siempre.</mark></h1>
+    <p class="hero-p">Salud y bienestar a tu alcance. Más que medicamentos: atención personalizada, trato cercano y profesionales que te escuchan. Garmendia 3402, Laferrere.</p>
     <div class="hero-ctas">
       <a href="https://wa.me/541130858200?text=Hola!%20Tengo%20una%20consulta" target="_blank" class="hero-cta-primary">
         <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a3.46 3.46 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -289,13 +341,35 @@ footer{background:#0a3d42;border-top:1px solid #cce9e8;padding:40px 5%;display:f
       <a href="tienda.html" class="hero-cta-sec">Ver tienda</a>
     </div>
     <div class="hero-stats">
-      <div class="hstat"><div class="hstat-n">+10</div><div class="hstat-l">Años en el barrio</div></div>
-      <div class="hstat"><div class="hstat-n">+500</div><div class="hstat-l">Familias atendidas</div></div>
-      <div class="hstat"><div class="hstat-n">100%</div><div class="hstat-l">Profesional</div></div>
+      <div class="hstat"><div class="hstat-n" data-count="10" data-pre="+">+10</div><div class="hstat-l">Años en el barrio</div></div>
+      <div class="hstat"><div class="hstat-n" data-count="500" data-pre="+">+500</div><div class="hstat-l">Familias atendidas</div></div>
+      <div class="hstat"><div class="hstat-n" data-count="100" data-suf="%">100%</div><div class="hstat-l">Profesional</div></div>
     </div>
   </div>
-    <div class="hero-right" style="background:transparent;display:flex;align-items:center;justify-content:center;padding:40px 5%;position:relative;overflow:hidden">
-    <img src="img/frente.jpg" alt="Frente de Farmacia Garmendia en Garmendia 3402, Laferrere" class="hero-photo" width="1600" height="900" loading="eager" fetchpriority="high"/>
+    <div class="hero-right">
+    <span class="blob b1" aria-hidden="true"></span>
+    <span class="blob b2" aria-hidden="true"></span>
+    <span class="blob b3" aria-hidden="true"></span>
+    <div class="hero-stage">
+      <img src="img/frente.jpg" alt="Frente de Farmacia Garmendia en Garmendia 3402, Laferrere" class="hero-photo" width="1600" height="900" loading="eager" fetchpriority="high"/>
+      <div class="pcard" aria-hidden="true">
+        <svg class="bottle" viewBox="0 0 100 160" focusable="false">
+          <rect x="22" y="4" width="56" height="26" rx="7" fill="#f97316"/>
+          <rect x="22" y="22" width="56" height="8" fill="#ea6a0c"/>
+          <rect x="16" y="30" width="68" height="124" rx="14" fill="#0d9488"/>
+          <rect x="16" y="58" width="68" height="62" fill="#fff"/>
+          <path d="M44 74h12v10h10v12H56v10H44V96H34V84h10z" fill="#0d9488"/>
+          <rect x="24" y="38" width="6" height="100" rx="3" fill="#fff" opacity=".25"/>
+        </svg>
+        <span class="pcard-t">Tu farmacia<br>de barrio</span>
+        <span class="pcard-s">Garmendia 3402</span>
+      </div>
+      <span class="pill pl1" aria-hidden="true"></span>
+      <span class="pill pl2" aria-hidden="true"></span>
+      <span class="pill pl3" aria-hidden="true"></span>
+      <span class="plus pp1" aria-hidden="true">+</span>
+      <span class="plus pp2" aria-hidden="true">+</span>
+    </div>
   </div>
 </section>
 
@@ -463,6 +537,34 @@ document.getElementById('cls-contact')?.addEventListener('click',()=>document.ge
 document.getElementById('contact-modal')?.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
 
 
+})();
+</script>
+
+<script>
+// Animaciones del hero y contadores (sin librerías)
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero = document.getElementById('hero');
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ hero.classList.toggle('off', !es[0].isIntersecting); }).observe(hero);
+  }
+  var nums = document.querySelectorAll('[data-count]');
+  if (reduce || !('IntersectionObserver' in window)) return; // se queda el número final del HTML
+  function run(el){
+    var fin = +el.dataset.count, pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0 = null, dur = 1400;
+    function step(t){
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + Math.round(fin * e) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    }
+    el.textContent = pre + '0' + suf;
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+  }, { threshold: .6 });
+  nums.forEach(function(n){ io.observe(n); });
 })();
 </script>
 </body>
