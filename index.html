@@ -192,7 +192,8 @@ body{background:#fffaf3}
 .sec-alt{background:#fffaf3}
 #hero{background:linear-gradient(160deg,#fffaf3 0%,#ffefdc 58%,#ffe2c6 100%)}
 .hero-eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#0d9488;margin-bottom:14px;animation:up .6s .1s both}
-.hero-h1{font-size:clamp(3rem,7.2vw,5.6rem);line-height:.98;letter-spacing:-.04em}
+.hero-h1{font-size:clamp(3rem,7.2vw,5.6rem);line-height:1;letter-spacing:-.035em}
+.hero-h1 .pt{margin-left:-.06em}
 .hero-h1 mark{color:#f97316}
 .hero-p{color:#5f5a50}
 .hstat{background:#fff;border-color:#f1dfc9}
@@ -277,7 +278,7 @@ body{background:#fffaf3}
 #servicios{background-color:#0a3d42;background-image:linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px);background-size:24px 24px}
 #servicios.sec{padding:40px 5% 48px}
 .px-card{position:relative;background:#fff6e8;color:#0a3d42;box-shadow:0 -4px 0 0 #031f22,0 4px 0 0 #031f22,-4px 0 0 0 #031f22,4px 0 0 0 #031f22,inset -4px -4px 0 0 #ead9bb}
-.px-title{font-family:'Pixelify Sans','Plus Jakarta Sans',sans-serif;font-weight:600;font-size:1.5rem;color:#fff;letter-spacing:.02em;margin:0 4px 22px}
+.px-title{font-weight:800;font-size:1.7rem;color:#fff;letter-spacing:-.02em;line-height:1.1;margin:0 4px 22px}
 .px-card{display:flex;align-items:center;gap:12px;padding:10px 12px;transition:transform .12s steps(2)}
 .px-tile{position:relative;flex-shrink:0;width:80px;height:80px;display:grid;place-items:center;background-color:var(--c,#f97316);background-image:conic-gradient(rgba(255,255,255,.22) 25%,transparent 0 50%,rgba(255,255,255,.22) 0 75%,transparent 0);background-size:16px 16px;box-shadow:0 -4px 0 0 #031f22,0 4px 0 0 #031f22,-4px 0 0 0 #031f22,4px 0 0 0 #031f22}
 .px-tile-av{background:var(--bg,#eadbb8)}
@@ -288,7 +289,7 @@ body{background:#fffaf3}
 .px-sheet svg{width:calc(64px * var(--n))}
 .px-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 18px;padding:4px}
 .px-txt{min-width:0}
-.px-card h3{font-family:'Pixelify Sans','Plus Jakarta Sans',sans-serif;font-weight:600;color:#0a3d42;line-height:1.1;letter-spacing:.01em;font-size:1rem;margin:0 0 3px;overflow-wrap:anywhere}
+.px-card h3{font-weight:800;color:#0a3d42;line-height:1.15;letter-spacing:-.01em;font-size:1rem;margin:0 0 3px;overflow-wrap:anywhere}
 .px-card p{font-size:.74rem;color:#5c5648;line-height:1.35}
 @media(hover:hover){.px-card:hover{transform:translateY(-3px)}}
 .px-card:active{transform:translateY(2px)}
@@ -297,7 +298,7 @@ body{background:#fffaf3}
 @media(max-width:1100px){.px-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
   #servicios.sec{padding:30px 5% 36px}
-  .px-title{font-size:1.3rem;margin-bottom:16px}
+  .px-title{font-size:1.45rem;margin-bottom:16px}
   .px-grid{gap:14px 12px}
   .px-card{flex-direction:column;align-items:flex-start;gap:8px;padding:8px 8px 10px}
   .px-tile{width:64px;height:64px}
@@ -307,7 +308,6 @@ body{background:#fffaf3}
 }
 @media(prefers-reduced-motion:reduce){.px-sheet svg{animation:none!important}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap&text=Servicios%20Atenci%C3%B3n%20farmac%C3%A9utica%20Medicamentos%20Dermocosm%C3%A9tica%20Perfumer%C3%ADa%20Toma%20de%20glucosa%20presi%C3%B3n%20Carga%20virtual%20Masoterapia" rel="stylesheet"/>
 <script>
 /* Si el usuario NO pidió reducir movimiento, los adornos esperan a GSAP (máx. 2,5 s). El texto nunca se oculta. */
 if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
@@ -375,7 +375,7 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
 <section id="hero">
   <div class="hero-left">
     <p class="hero-eyebrow">Farmacia Garmendia</p>
-    <h1 class="hero-h1">Cerca tuyo.<br><mark>Siempre.</mark></h1>
+    <h1 class="hero-h1">Cerca tuyo<span class="pt">.</span><br><mark>Siempre<span class="pt">.</span></mark></h1>
     <p class="hero-p">Medicamentos, dermocosmética, perfumería y servicios de salud. Garmendia 3402, Laferrere.</p>
     <div class="hero-ctas">
       <a href="https://wa.me/541130858200?text=Hola!%20Tengo%20una%20consulta" target="_blank" class="hero-cta-primary">
