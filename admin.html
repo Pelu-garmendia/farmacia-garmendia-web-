@@ -54,7 +54,16 @@ button{font:inherit;cursor:pointer}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .count{font-size:12px;color:var(--muted);text-align:right}
 
-.tab-nav{display:flex;gap:8px;margin-bottom:14px}
+.tab-nav{display:flex;gap:8px;margin-bottom:14px;position:relative}
+.tab-ind{position:absolute;top:0;left:0;height:100%;border-radius:10px;background:var(--btn,#0f766e);pointer-events:none;transition:transform .3s cubic-bezier(.34,1.3,.64,1),width .3s cubic-bezier(.34,1.3,.64,1);z-index:0}
+.tab{position:relative;z-index:1;transition:color .2s,border-color .2s}
+.tab-nav.js .tab[aria-selected="true"]{background:transparent;border-color:transparent}
+/* Avisos flotantes (toast) */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);opacity:0;pointer-events:none;background:#12372a;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.34,1.3,.64,1),opacity .25s;z-index:50;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast.err{background:#9f1d1d}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
 .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .toolbar .full{grid-column:1/-1}
 .prod{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -98,6 +107,7 @@ dialog form{padding:18px}
 .horas div{background:var(--brand);border-radius:2px 2px 0 0;min-height:2px}
 .horas-eti{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted)}
 @media(max-width:480px){.tab{padding:10px 4px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.tab-ind,.toast{transition:none}.shake{animation:none}}
 </style>
 </head>
 <body>
@@ -124,7 +134,7 @@ dialog form{padding:18px}
 
   <!-- PANEL -->
   <section class="hidden" id="vista-panel">
-    <div class="tab-nav" role="tablist">
+    <div class="tab-nav" role="tablist"><span class="tab-ind" id="tab-ind" aria-hidden="true"></span>
       <button class="tab" role="tab" id="t-turnos" aria-selected="true" type="button" data-sec="turnos">Turnos</button>
       <button class="tab" role="tab" id="t-productos" aria-selected="false" type="button" data-sec="productos">Productos</button>
       <button class="tab" role="tab" id="t-ofertas" aria-selected="false" type="button" data-sec="ofertas">Ofertas</button>
@@ -315,7 +325,21 @@ $('lista').addEventListener('input', e => {
     e.target.closest('.farm-wrap').querySelector('.f-cont').textContent = e.target.value.length;
 });
 
-function msg(id, t, cls) { const m = $(id); m.textContent = t; m.className = 'msg ' + (cls || ''); }
+const EN_TOAST = new Set(['msg-guardar', 'msg-prod', 'msg-of', 'msg-vis']);
+let toastT;
+function toast(t, err) {
+  let el = $('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = t; el.className = 'toast' + (err ? ' err' : '');
+  void el.offsetWidth; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 3200);
+}
+function msg(id, t, cls) {
+  const m = $(id);
+  if (t && cls && EN_TOAST.has(id)) { m.textContent = ''; m.className = 'msg'; toast(t, cls === 'err'); return; }   // ok y errores: aviso flotante
+  m.textContent = t; m.className = 'msg ' + (cls || '');
+  if (id === 'msg-login' && cls === 'err') { const c = $('form-login'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
+}
 
 // Fin del turno actual: las 8:30 hs (hora de Argentina) siguientes. Igual que la regla de la base de datos.
 function finDelTurno() {
@@ -369,6 +393,7 @@ function mostrar(sesion) {
   if (sesion) {
     try { localStorage.setItem('fg_no_contar', '1'); } catch (e) {}   // el contador no cuenta las visitas de este dispositivo
     cargarAvisos();
+    moverInd();
   }
 }
 
@@ -391,10 +416,19 @@ function irA(sec) {
     $('sec-' + n).classList.toggle('hidden', n !== sec);
     $('t-' + n).setAttribute('aria-selected', n === sec);
   });
+  moverInd();
   if (sec === 'productos' && !cargados.productos) cargarProductos();
   if (sec === 'ofertas' && !cargados.ofertas) cargarOfertas();
   if (sec === 'visitas') cargarVisitas();
 }
+function moverInd() {
+  const nav = document.querySelector('.tab-nav'), ind = $('tab-ind'), act = nav.querySelector('.tab[aria-selected="true"]');
+  if (!act || !act.offsetWidth) return;
+  nav.classList.add('js');
+  ind.style.width = act.offsetWidth + 'px';
+  ind.style.transform = 'translateX(' + act.offsetLeft + 'px)';
+}
+window.addEventListener('resize', moverInd);
 document.querySelector('.tab-nav').addEventListener('click', e => {
   const b = e.target.closest('.tab'); if (b) irA(b.dataset.sec);
 });
