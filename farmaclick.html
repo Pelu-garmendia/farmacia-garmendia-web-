@@ -458,6 +458,15 @@
     .fcard-btn, .btn-buscar, .btn-wsp, .btn-anunciar, .btn-sumate, .btn-sumate svg { transition: transform .15s var(--ease), background .2s; }
     .fcard-btn:active, .btn-buscar:active, .btn-wsp:active, .btn-anunciar:active, .btn-sumate:active { transform: scale(.95); }
     @media (hover: hover) { .fcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); } }
+
+/* Esqueleto de carga: un brillo suave mientras llegan los datos (solo transform/opacity) */
+@keyframes skSweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.sk{position:relative;overflow:hidden;background:#ece6dc;border-radius:12px}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:skSweep 1.3s ease-in-out infinite}
+    .sk-row { height: 76px; margin-bottom: 10px; border-radius: 16px; }
+    /* Cambio de texto suave (fecha y cantidad de farmacias) */
+    @keyframes swapIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .swapin { animation: swapIn .3s var(--ease) both; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     /* Accesibilidad: contraste, etiquetas y estructura */
     .btn-inicio { display: inline-flex; align-items: center; gap: 5px; background: #fff; color: #0a3d42; text-decoration: none; padding: 8px 12px; border-radius: 9px; font-size: 11px; font-weight: 700; white-space: nowrap; transition: transform .15s var(--ease), background .2s; }
@@ -547,7 +556,7 @@
     <!-- FARMACIAS -->
     <div style="padding-top:16px;">
       <div class="section-title">Farmacias de turno hoy</div>
-      <div id="farmacias-list"></div>
+      <div id="farmacias-list"><div class="sk sk-row" aria-hidden="true"></div><div class="sk sk-row" aria-hidden="true"></div><div class="sk sk-row" aria-hidden="true"></div></div>
     </div>
 
     <!-- BANNER PUBLICITARIO — OCULTO por ahora (presentación al Colegio). Para volver a mostrarlo, quitar el atributo hidden. -->
@@ -651,6 +660,13 @@
   let currentCAL = {};
   let currentGrupo = null;
   let estadoProblemas = {};
+  // Cambia un texto con una entrada suave (solo si realmente cambió)
+  function fcSwap(id, txt) {
+    const el = document.getElementById(id);
+    if (el.textContent === txt) return;
+    el.textContent = txt;
+    el.classList.remove('swapin'); void el.offsetWidth; el.classList.add('swapin');
+  }
   const SUPABASE_URL = 'https://qlzwatloykyugyptxbvb.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_KMW3N1ZQtAbVEwxuBA-Jgw_YrPBkL4m';
 
@@ -797,18 +813,17 @@
     const letra = currentCAL[key];
     const now   = turnoDate();
 
-    document.getElementById('hero-date').textContent =
-      `${DIAS[now.getDay()]} ${now.getDate()} de ${MESES[now.getMonth()]} de ${now.getFullYear()}`;
+    fcSwap('hero-date', `${DIAS[now.getDay()]} ${now.getDate()} de ${MESES[now.getMonth()]} de ${now.getFullYear()}`);
     document.getElementById('fecha-input').value = key;
 
     if (letra && data.grupos[letra] && data.grupos[letra].length) {
       document.getElementById('group-letter').textContent = letra;
-      document.getElementById('group-name').textContent   = String(data.grupos[letra].length);
+      fcSwap('group-name', String(data.grupos[letra].length));
       renderCards(letra, loc);
     } else {
       const sinAnio = now.getFullYear() !== CAL_YEAR;
       document.getElementById('group-letter').textContent = sinAnio ? '?' : '-';
-      document.getElementById('group-name').textContent   = sinAnio ? '—' : '0';
+      fcSwap('group-name', sinAnio ? '—' : '0');
       document.getElementById('farmacias-list').innerHTML = sinAnio
         ? `<div class="coming-soon">
              <h3>Calendario ${now.getFullYear()} pendiente</h3>
