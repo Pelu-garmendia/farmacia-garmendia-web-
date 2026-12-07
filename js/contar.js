@@ -41,7 +41,7 @@
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
-      var boton = t.closest('.wa-btn, .wa-btn-oferta');                                 // botones "Consultar" de la tienda
+      var boton = t.closest('.cart-send');                                          // "Enviar consulta por WhatsApp" de la tienda
       if (boton) { enviar('wsp', detalleDe(boton)); return; }
       var a = t.closest('a[href]');
       if (!a) return;
