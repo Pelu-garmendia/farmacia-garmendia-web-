@@ -30,9 +30,10 @@ html{scroll-behavior:smooth}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
 .topbar{background:var(--navy);border-bottom:2px solid var(--navy2);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(15,39,68,.4)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand-text{display:flex;flex-direction:column;line-height:1.1}
-.brand-top{font-size:.56rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#5eead4}
-.brand-bot{font-size:.95rem;font-weight:800;color:#5eead4}
+.brand-text{display:flex;align-items:baseline;gap:.3em;line-height:1.1;white-space:nowrap}
+.brand-top{font-size:1rem;font-weight:800;color:#fff}
+.brand-bot{font-size:1rem;font-weight:800;color:#fff}
+@media(max-width:420px){.brand-top,.brand-bot{font-size:.86rem}.back-btn{white-space:nowrap;padding:8px 10px}.brand{gap:8px}}
 .back-btn{font-size:.75rem;color:#a7f3e8;text-decoration:none;display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:8px;border:1px solid rgba(167,243,232,.2);transition:all .2s}
 .back-btn:hover{color:#fff;border-color:rgba(167,243,232,.4)}
 .main{max-width:1200px;margin:0 auto;padding:24px 4%}
