@@ -54,11 +54,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 .prod-body{padding:11px 13px}
 .prod-cat{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--g);margin-bottom:3px}
 .prod-name{font-size:.84rem;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.3}
-.prod-price{font-size:.98rem;font-weight:800;color:var(--g);margin-bottom:10px}
-.wa-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:8px;background:#c2410c;color:#fff;border:none;border-radius:100px;font-size:.76rem;font-weight:800;cursor:pointer;font-family:inherit;transition:background .2s}
-.wa-btn:hover{background:#ad3a0a}
-.wa-btn-oferta{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:8px;background:#c2410c;color:#fff;border:none;border-radius:100px;font-size:.76rem;font-weight:800;cursor:pointer;font-family:inherit;transition:background .2s}
-.wa-btn-oferta:hover{background:#ad3a0a}
 .empty-grid{grid-column:1/-1;padding:56px;text-align:center;color:var(--text2);border:2px dashed var(--border);border-radius:var(--r2)}
 .empty-grid svg{width:48px;display:block;margin:0 auto 12px;opacity:.25}
 .ofertas-sec{margin-bottom:28px}
@@ -120,7 +115,6 @@ input[type=checkbox]{width:15px;height:15px;accent-color:var(--g);cursor:pointer
 .carousel-btn{border:0;box-shadow:var(--sh2)}
 .sec-eyebrow{color:#0d9488}
 .sec-title{font-size:1.2rem}
-.wa-btn,.wa-btn-oferta{white-space:nowrap}
 .prod-name{overflow-wrap:anywhere}
 
 /* Movimiento: entran suave, levantan al pasar, responden al tocar */
@@ -131,11 +125,10 @@ input[type=checkbox]{width:15px;height:15px;accent-color:var(--g);cursor:pointer
 .oferta-card{transition:transform .2s var(--ease),box-shadow .2s}
 @media(hover:hover){.prod-card:hover,.oferta-card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:transparent}.prod-card:hover .prod-img img{transform:scale(1.04)}}
 .prod-img img{transition:transform .35s var(--ease)}
-.wa-btn,.wa-btn-oferta,.back-btn{transition:transform .15s var(--ease),background .2s}
-.wa-btn:active,.wa-btn-oferta:active,.back-btn:active{transform:scale(.96)}
+.add-btn,.cart-fab,.qty button,.back-btn{transition:transform .15s var(--ease),background .2s}
+.add-btn:active,.cart-fab:active,.qty button:active,.back-btn:active{transform:scale(.96)}
 .carousel-btn:active{transform:translateY(-50%) scale(.92)}
 .oferta-grid{transition:transform .5s var(--ease)}
-.wa-btn,.wa-btn-oferta{min-height:44px}
 .search-inp,.cat-sel{min-height:44px}
 .back-btn{min-height:44px}
 .carousel-btn{width:44px;height:44px}
@@ -146,10 +139,60 @@ input[type=checkbox]{width:15px;height:15px;accent-color:var(--g);cursor:pointer
 .sk{position:relative;overflow:hidden;background:#ece6dc;border-radius:12px}
 .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:skSweep 1.3s ease-in-out infinite}
 .sk-card{height:260px;border-radius:var(--r2)}
+/* Cinta deslizante: ofertas de la semana y medios de pago */
+.mq{position:relative;overflow:hidden;background:#0a3d42;color:#fff;border-radius:12px;margin-bottom:16px;height:42px;display:flex;align-items:center}
+.mq-track{display:flex;width:max-content;animation:mq 45s linear infinite;will-change:transform}
+.mq-set{display:flex;flex-shrink:0;align-items:center;white-space:nowrap;font-size:.82rem;font-weight:700}
+.mq-set>span{display:inline-flex;align-items:center}
+.mq-set b{color:#fdba74;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.mq-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fdba74;margin:0 16px;flex-shrink:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq:hover .mq-track,.mq.pausa .mq-track{animation-play-state:paused}
+.mq-pause{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:rgba(10,61,66,.92);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:-8px 0 10px 4px #0a3d42}
+.mq-pause svg{width:12px;height:12px;fill:currentColor}
+.mq.sin-of .mq-of{display:none}
+@media(prefers-reduced-motion:reduce){.mq{height:auto;min-height:42px;padding:8px 14px}.mq-track{width:auto;flex-wrap:wrap}.mq-set{white-space:normal;flex-wrap:wrap}.mq [aria-hidden="true"],.mq-pause{display:none}}
+/* Carrito de consulta (sin precios) */
+.add-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;padding:8px;background:#c2410c;color:#fff;border:0;border-radius:100px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.add-btn:hover{background:#ad3a0a}
+.add-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.qty{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px;border:2px solid #c2410c;border-radius:100px;color:#c2410c;font-weight:800;font-size:.95rem}
+.qty button{width:42px;height:38px;border:0;background:transparent;color:#c2410c;font-size:1.25rem;font-weight:800;cursor:pointer;border-radius:100px;font-family:inherit;line-height:1}
+.qty button:hover{background:rgba(194,65,12,.1)}
+.qty span{min-width:24px;text-align:center}
+.cart-ctl{margin-top:10px}
+.cart-fab{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;background:#c2410c;color:#fff;border:0;border-radius:100px;padding:13px 20px;font:800 .92rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(120,40,10,.35);animation:fabIn .35s var(--ease) both}
+.cart-fab[hidden]{display:none}
+.cart-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cart-fab .n{background:#fff;color:#c2410c;border-radius:100px;min-width:24px;height:24px;padding:0 7px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem}
+.cart-fab.bump{animation:fabBump .35s var(--ease)}
+@keyframes fabIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes fabBump{40%{transform:translateX(-50%) scale(1.08)}}
+.main{padding-bottom:96px}
+.cart-dlg{border:0;padding:0;width:min(100%,520px);max-height:86vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:#fffaf3;color:var(--text);box-shadow:0 -10px 40px rgba(10,40,45,.3)}
+.cart-dlg[open]{display:flex;flex-direction:column;animation:sheetIn .3s var(--ease)}
+.cart-dlg::backdrop{background:rgba(10,40,45,.55)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.cart-dlg{margin:auto;border-radius:22px}}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 4px}
+.cart-head h2{font-size:1.15rem;font-weight:800}
+.cart-x{width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:var(--text);font-size:1.4rem;cursor:pointer;box-shadow:var(--sh);font-family:inherit}
+.cart-sub{padding:0 20px 10px;font-size:.84rem;color:var(--text2)}
+.cart-list{list-style:none;overflow:auto;flex:1;padding:0 20px;margin:0}
+.cart-list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--border)}
+.cart-list .cart-name{flex:1;font-size:.88rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.cart-list .cart-name small{display:block;font-weight:700;color:#c2410c;font-size:.74rem}
+.cart-list .cart-ctl{margin:0;width:128px;flex-shrink:0}
+.cart-foot{padding:14px 20px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--border)}
+.cart-send{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:100px;background:#15803d;color:#fff;font:800 .95rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.cart-send:hover{background:#166534}
+.cart-send svg{width:20px;height:20px;fill:currentColor}
+.cart-clear{min-height:44px;border:0;background:transparent;color:var(--text2);font:600 .82rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:underline}
+.cart-note{text-align:center;font-size:.74rem;color:var(--text2)}
+@media(prefers-reduced-motion:reduce){.cart-fab,.cart-dlg[open]{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* Accesibilidad: contraste de texto, etiquetas y estructura */
-.prod-price,.prod-cat,.sec-eyebrow,.precio-new,.result-count{color:#0f766e}
-.prod-price.consultar{color:#0f766e}
+.prod-cat,.precio-new,.result-count{color:#0f766e}
 .result-count{color:#5c5648}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
@@ -178,13 +221,10 @@ input[type=checkbox]{width:15px;height:15px;accent-color:var(--g);cursor:pointer
 
   <!-- TIENDA PÚBLICA -->
   <section id="sec-tienda" class="anim-up">
-    <div id="ofertas-pub" style="min-height:369px;visibility:hidden">
+    <section class="mq" id="mq" aria-label="Ofertas de la semana y medios de pago"><div class="mq-track"><div class="mq-set"><span class="mq-of"><b>Ofertas de la semana</b><i class="mq-dot"></i>Hasta agotar stock<i class="mq-dot"></i></span><span>Todas las compras se hacen en el local: efectivo<i class="mq-dot"></i>tarjeta de crédito (3 cuotas sin interés)<i class="mq-dot"></i>débito<i class="mq-dot"></i>Mercado Pago<i class="mq-dot"></i></span><span class="mq-of" aria-hidden="true"><b>Ofertas de la semana</b><i class="mq-dot"></i>Hasta agotar stock<i class="mq-dot"></i></span><span aria-hidden="true">Todas las compras se hacen en el local: efectivo<i class="mq-dot"></i>tarjeta de crédito (3 cuotas sin interés)<i class="mq-dot"></i>débito<i class="mq-dot"></i>Mercado Pago<i class="mq-dot"></i></span></div><div class="mq-set" aria-hidden="true"><span class="mq-of" aria-hidden="true"><b>Ofertas de la semana</b><i class="mq-dot"></i>Hasta agotar stock<i class="mq-dot"></i></span><span aria-hidden="true">Todas las compras se hacen en el local: efectivo<i class="mq-dot"></i>tarjeta de crédito (3 cuotas sin interés)<i class="mq-dot"></i>débito<i class="mq-dot"></i>Mercado Pago<i class="mq-dot"></i></span><span class="mq-of" aria-hidden="true"><b>Ofertas de la semana</b><i class="mq-dot"></i>Hasta agotar stock<i class="mq-dot"></i></span><span aria-hidden="true">Todas las compras se hacen en el local: efectivo<i class="mq-dot"></i>tarjeta de crédito (3 cuotas sin interés)<i class="mq-dot"></i>débito<i class="mq-dot"></i>Mercado Pago<i class="mq-dot"></i></span></div></div><button type="button" class="mq-pause" id="mq-pause" aria-pressed="false" aria-label="Pausar el texto en movimiento"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></section>
+    <div id="ofertas-pub" style="min-height:340px;visibility:hidden">
       <div class="ofertas-sec">
-        <div class="sec-eyebrow">Ofertas</div>
-        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-          <div class="sec-title" style="margin-bottom:0">Ofertas de la semana</div>
-          <div style="font-size:.72rem;color:#c2410c;font-weight:700;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.25);padding:3px 10px;border-radius:100px;white-space:nowrap">Hasta agotar stock</div>
-        </div>
+        <h2 class="sr-only">Ofertas de la semana</h2>
         <div class="oferta-carousel-wrap">
           <button class="carousel-btn carousel-btn-left" id="of-prev" onclick="ofCarousel(-1)" disabled aria-label="Ofertas anteriores">&#8249;</button>
           <div class="oferta-carousel-track">
@@ -211,6 +251,18 @@ input[type=checkbox]{width:15px;height:15px;accent-color:var(--g);cursor:pointer
 
 </div>
 
+<button type="button" class="cart-fab" id="cart-fab" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Mi consulta <span class="n" id="cart-fab-n">0</span></button>
+<dialog class="cart-dlg" id="cart-dlg" aria-labelledby="cart-t">
+  <div class="cart-head"><h2 id="cart-t">Mi consulta</h2><button type="button" class="cart-x" id="cart-close" aria-label="Cerrar">&times;</button></div>
+  <p class="cart-sub">Armá tu lista y te respondemos por WhatsApp con precio y stock.</p>
+  <ul class="cart-list" id="cart-list"></ul>
+  <div class="cart-foot">
+    <button type="button" class="cart-send" id="cart-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.057 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>Enviar consulta por WhatsApp</button>
+    <button type="button" class="cart-clear" id="cart-clear">Vaciar lista</button>
+    <p class="cart-note">Las compras se hacen en el local.</p>
+  </div>
+</dialog>
+<p class="sr-only" id="cart-live" role="status"></p>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -250,14 +302,12 @@ async function sbGet(tabla, query) {
 
 async function cargarDatos() {
   try {
-    const filas = await sbGet('productos', 'select=id,nombre,categoria,precio,imagen_url,created_at&publicado=eq.true&order=nombre');
+    const filas = await sbGet('productos', 'select=id,nombre,categoria,imagen_url,created_at&publicado=eq.true&order=nombre');
     if (filas.length) {
       // Lo cargado de golpe (importación inicial) no cuenta como "nuevo"
       const base = Math.min(...filas.map(r => Date.parse(r.created_at))) + 24 * 3600 * 1000;
       inv = filas.map(r => ({
         id: r.id, name: r.nombre, category: r.categoria, published: true, img: r.imagen_url,
-        priceNum: r.precio || 0,
-        price: r.precio != null ? '$' + Number(r.precio).toLocaleString('es-AR') : '',
         fechaAlta: Date.parse(r.created_at) > base ? Date.parse(r.created_at) : 0
       }));
       try {
@@ -301,7 +351,6 @@ function renderTienda(){
     return;
   }
   grid.innerHTML=pubs.map(p=>{
-    const waMsg=encodeURIComponent('Hola! Consulto por:\n*'+p.name+'*\n¿Tiene stock y cuál es el precio?');
     const imgH = p.img
       ? '<img src="' + esc(IMG_OPT[p.img] || p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;padding:8px" onerror="imgError(this)">'
       : '<div class="prod-img-ph"><svg fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" width="36"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>';
@@ -312,11 +361,7 @@ function renderTienda(){
       '<div class="prod-body">'+
         (p.category?'<div class="prod-cat">'+esc(p.category)+'</div>':'')+
         '<div class="prod-name">'+esc(p.name)+'</div>'+
-        '<div class="prod-price'+(p.price?'':' consultar')+'">'+esc(p.price||'Consultar precio')+'</div>'+
-        '<button class="wa-btn" onclick="consultarProd(\''+waMsg+'\')">'+
-          '<svg fill="currentColor" viewBox="0 0 24 24" width="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a3.46 3.46 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'+
-          'Consultar por WhatsApp'+
-        '</button>'+
+        ctl('p'+String(p.id).replace(/[^\w-]/g,''),p.name,'')+
       '</div>'+
     '</div>';
   }).join('');
@@ -380,20 +425,96 @@ function esProdNuevo(p) {
   return (Date.now() - p.fechaAlta) < DIAS_NUEVO * 24 * 60 * 60 * 1000;
 }
 
-function consultarProd(msg){window.open('https://wa.me/'+WA_NUM+'?text='+msg,'_blank');}
+
+// ══════════ MI CONSULTA (carrito sin precios) ══════════
+const CART_KEY = 'fg_consulta';
+let cart = [];
+try { cart = (JSON.parse(localStorage.getItem(CART_KEY) || '[]') || []).filter(i => i && i.k && i.n && i.q > 0).slice(0, 40); } catch (e) { cart = []; }
+function cartSave() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
+function cartQty(k) { const i = cart.find(x => x.k === k); return i ? i.q : 0; }
+const ICON_MAS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+function ctlHTML(k, n) {
+  const q = cartQty(k);
+  if (!q) return '<button type="button" class="add-btn" data-add aria-label="Agregar ' + esc(n) + ' a mi consulta">' + ICON_MAS + 'Agregar</button>';
+  return '<div class="qty" role="group" aria-label="Cantidad de ' + esc(n) + '"><button type="button" data-dec aria-label="Quitar uno de ' + esc(n) + '">&minus;</button><span>' + q + '</span><button type="button" data-inc aria-label="Agregar uno de ' + esc(n) + '">+</button></div>';
+}
+function ctl(k, n, o) { return '<div class="cart-ctl" data-k="' + esc(k) + '" data-n="' + esc(n) + '"' + (o ? ' data-o="' + esc(o) + '"' : '') + '>' + ctlHTML(k, n) + '</div>'; }
+function cartTotal() { return cart.reduce((t, i) => t + i.q, 0); }
+function cartLive(t) { const l = document.getElementById('cart-live'); if (l) l.textContent = t; }
+function cartChange(k, n, o, delta) {
+  const i = cart.findIndex(x => x.k === k);
+  if (i < 0) {
+    if (delta < 0) return;
+    if (cart.length >= 40) { toast('La lista admite hasta 40 productos. Enviá esta consulta y armá otra.', 'err'); return; }
+    cart.push({ k, n, o: o || '', q: 1 });
+    cartLive('Agregaste ' + n + ' a tu consulta');
+  } else {
+    cart[i].q = Math.min(99, cart[i].q + delta);
+    if (cart[i].q <= 0) { cart.splice(i, 1); cartLive('Quitaste ' + n + ' de tu consulta'); }
+  }
+  cartSave(); cartRefresh(k, delta > 0);
+}
+function cartRefresh(k, bump) {
+  document.querySelectorAll('.cart-ctl[data-k="' + k + '"]').forEach(c => { if (!c.closest('#cart-dlg')) c.innerHTML = ctlHTML(k, c.dataset.n); });
+  cartFab(bump);
+  const dlg = document.getElementById('cart-dlg');
+  if (dlg.open) { if (!cart.length) dlg.close(); else cartList(); }
+}
+function cartFab(bump) {
+  const fab = document.getElementById('cart-fab'), n = cartTotal();
+  fab.hidden = n === 0;
+  document.getElementById('cart-fab-n').textContent = n;
+  if (bump && n) { fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); }
+}
+function cartMsg() {
+  return 'Hola! Quiero consultar por estos productos:\n' + cart.map(i => '• ' + i.q + ' × ' + i.n + (i.o ? ' (oferta ' + i.o + ')' : '')).join('\n') + '\n¿Tienen stock y cuál es el precio?';
+}
+function cartList() {
+  const act = document.activeElement, fk = act && act.closest && act.closest('.cart-ctl') ? act.closest('.cart-ctl').dataset.k : null, ft = act && act.hasAttribute && (act.hasAttribute('data-dec') ? 'data-dec' : act.hasAttribute('data-inc') ? 'data-inc' : null);
+  document.getElementById('cart-list').innerHTML = cart.map(i =>
+    '<li><div class="cart-name">' + esc(i.n) + (i.o ? '<small>Oferta ' + esc(i.o) + '</small>' : '') + '</div>' +
+    '<div class="cart-ctl" data-k="' + esc(i.k) + '" data-n="' + esc(i.n) + '"' + (i.o ? ' data-o="' + esc(i.o) + '"' : '') + '>' + ctlHTML(i.k, i.n) + '</div></li>').join('');
+  document.getElementById('cart-send').setAttribute('data-cta', ('Consulta: ' + cart.map(i => i.q + '×' + i.n).join(', ')).slice(0, 100));
+  let to = fk && ft ? document.querySelector('#cart-list .cart-ctl[data-k="' + fk + '"] [' + ft + ']') : null;
+  if (!to) to = document.getElementById('cart-send');
+  to.focus();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-add],[data-inc],[data-dec]');
+  if (!b) return;
+  const c = b.closest('.cart-ctl');
+  if (c) cartChange(c.dataset.k, c.dataset.n, c.dataset.o || '', b.hasAttribute('data-dec') ? -1 : 1);
+});
+(function () {
+  const dlg = document.getElementById('cart-dlg');
+  document.getElementById('cart-fab').addEventListener('click', () => { cartList(); dlg.showModal(); });
+  document.getElementById('cart-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  document.getElementById('cart-clear').addEventListener('click', () => {
+    const ks = cart.map(i => i.k); cart = []; cartSave(); dlg.close(); ks.forEach(k => cartRefresh(k)); cartFab(); cartLive('Vaciaste tu consulta');
+  });
+  document.getElementById('cart-send').addEventListener('click', () => {
+    if (!cart.length) return;
+    window.open('https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(cartMsg()), '_blank', 'noopener');
+  });
+  cartFab();
+  // cinta: pausa manual
+  const mq = document.getElementById('mq'), mp = document.getElementById('mq-pause');
+  if (mp) mp.addEventListener('click', () => { const on = mq.classList.toggle('pausa'); mp.setAttribute('aria-pressed', on); mp.setAttribute('aria-label', on ? 'Reanudar el texto en movimiento' : 'Pausar el texto en movimiento'); });
+})();
 
 // ══════════ OFERTAS ══════════
 function renderOfsPub(){
   const sec=document.getElementById('ofertas-pub'),grid=document.getElementById('ofertas-pub-grid');
   if(!sec||!grid)return;
   const pubs=ofs.filter(o=>o.publicada!=='NO');
+  const mqEl=document.getElementById('mq');if(mqEl)mqEl.classList.toggle('sin-of',!pubs.length);
   sec.style.display=pubs.length?'block':'none';sec.style.minHeight='';sec.style.visibility='visible';
   if(!pubs.length)return;
   const money=n=>'$'+n.toLocaleString('es-AR');
   grid.innerHTML=pubs.map(o=>{
     const tieneNew=o.precioNew>0, tieneOld=o.precioOld>0;
     const pct=(tieneNew&&tieneOld&&o.precioOld>o.precioNew)?Math.round((1-o.precioNew/o.precioOld)*100):0;
-    const waMsg=encodeURIComponent('Hola! Quiero aprovechar la oferta:\n*'+o.nombre+'*'+(tieneNew?' a '+money(o.precioNew):'')+'\n¿Está disponible?');
     const imgH = o.img
       ? '<img src="' + esc(IMG_OPT[o.img] || o.img) + '" alt="' + esc(o.nombre) + '" decoding="async" style="width:100%;height:100%;object-fit:contain;padding:8px" onerror="imgError(this)">'
       : '<div class="prod-img-ph"><svg fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" width="32"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>';
@@ -406,10 +527,7 @@ function renderOfsPub(){
       '<div class="oferta-body">'+
         '<div class="oferta-nombre">'+esc(o.nombre)+'</div>'+
         precios+
-        '<button class="wa-btn-oferta" onclick="consultarProd(\''+waMsg+'\')">'+
-          '<svg fill="currentColor" viewBox="0 0 24 24" width="13"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a3.46 3.46 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'+
-          'Consultar'+
-        '</button>'+
+        ctl('o'+String(o.id).replace(/[^\w-]/g,''),o.nombre,tieneNew?money(o.precioNew):'')+
       '</div>'+
     '</div>';
   }).join('');
