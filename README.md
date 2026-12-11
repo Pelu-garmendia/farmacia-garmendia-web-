@@ -14,6 +14,9 @@ Sitio de Farmacia Garmendia (Garmendia 3402, Laferrere). Se publica en Netlify d
 Tablas `productos`, `ofertas` y `turnos_avisos`, y el bucket de fotos `productos`. Lectura pública solo de lo publicado; escribe únicamente el admin con sesión iniciada. Los avisos de turno se borran solos a las 8:30 hs (fin del turno).
 Una función programada de Netlify (`netlify/functions/supabase-keepalive.mjs`) hace una consulta por día para que el proyecto gratuito no se pause.
 
+## Precios y presentaciones
+Los precios **no se muestran en la tienda** y tampoco los puede leer el público desde la base: viven en la tabla `presentaciones` (nombre, código de barras, precio), visible solo para el admin. Cada producto tiene una o más presentaciones (tamaños, blister). Desde /admin → Productos se editan, y con **Importar lista de precios** se actualizan los precios de todas las presentaciones con código de barras subiendo el archivo de la droguería (`código;nombre;stock;precio`).
+
 ## Contador de visitas (propio, sin cookies)
 - `js/contar.js` avisa una visita por página y los toques a WhatsApp, teléfono y mapa. Solo cuenta en el sitio real, respeta "No rastrear" y no cuenta al dueño (el admin marca el dispositivo al iniciar sesión).
 - `netlify/functions/visita.mjs` recibe el aviso, descarta robots, le suma la ubicación aproximada que da Netlify y lo guarda en Supabase.

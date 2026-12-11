@@ -68,6 +68,19 @@ button{font:inherit;cursor:pointer}
 .toolbar .full{grid-column:1/-1}
 .prod{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .prod:last-child{border-bottom:0}
+.pres-box{margin:14px 0 4px}
+.pres-box h3{margin:0 0 2px;font-size:14px}
+.pres-row{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin-bottom:8px;padding:2px 10px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.pres-row .pr-full{grid-column:1/-1}
+.pres-row label{margin:8px 0 3px;font-size:12px}
+.pres-row input{background:var(--card)}
+.pres-row .pr-del{grid-column:1/-1;justify-self:end;margin-top:8px;padding:6px 12px;font-size:13px}
+.cambios{max-height:42vh;overflow:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+.cambios table{width:100%;border-collapse:collapse;font-size:12.5px}
+.cambios th,.cambios td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.cambios th{position:sticky;top:0;background:var(--card);font-size:11.5px;color:var(--muted)}
+.cambios td.num{text-align:right;white-space:nowrap}
+.cambios tr.alto td{background:#fff7ed}
 .thumb{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--bg);flex-shrink:0;border:1px solid var(--line)}
 .prod-info{flex:1;min-width:0}
 .prod-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -166,6 +179,7 @@ dialog form{padding:18px}
             <option value="">Publicados y ocultos</option><option value="pub">Solo publicados</option><option value="oculto">Solo ocultos</option>
           </select>
           <button class="btn full" type="button" id="p-nuevo">+ Nuevo producto</button>
+          <button class="btn-ghost full" type="button" id="p-lista-btn">Importar lista de precios</button>
         </div>
         <div id="p-lista"></div>
         <div class="pager"><button class="btn-ghost" type="button" id="p-ant">← Anterior</button><span id="p-pag" class="sub" style="margin:0"></span><button class="btn-ghost" type="button" id="p-sig">Siguiente →</button></div>
@@ -206,8 +220,12 @@ dialog form{padding:18px}
     <label for="dp-cat">Categoría</label>
     <input id="dp-cat" list="cats" maxlength="60" placeholder="Ej: Analgésico">
     <datalist id="cats"></datalist>
-    <label for="dp-precio">Precio (opcional, en pesos)</label>
-    <input id="dp-precio" type="number" min="0" step="1" inputmode="numeric" placeholder="Sin precio: se consulta por WhatsApp">
+    <div class="pres-box">
+      <h3>Presentaciones y precios</h3>
+      <p class="sub" style="margin-bottom:8px">Si el producto es uno solo, dejá una fila con el nombre vacío. Si tiene varios tamaños (o blister), una fila por cada uno. El precio no se muestra en la tienda.</p>
+      <div id="dp-pres"></div>
+      <button class="btn-ghost" type="button" id="dp-pres-mas">+ Agregar presentación</button>
+    </div>
     <label for="dp-foto">Foto</label>
     <input id="dp-foto" type="file" accept="image/*">
     <img class="preview hidden" id="dp-prev" alt="Vista previa">
@@ -220,6 +238,21 @@ dialog form{padding:18px}
       <button class="btn" type="submit" id="dp-guardar">Guardar</button>
     </div>
     <button class="btn btn-danger hidden" type="button" id="dp-borrar" style="margin-top:8px">Eliminar producto</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-lista">
+  <form method="dialog" id="f-lista">
+    <h2 style="margin:0 0 4px;font-size:17px">Importar lista de precios</h2>
+    <p class="sub">Subí el archivo de la droguería (texto con <code>código;nombre;stock;precio</code>). Se actualiza el precio de cada presentación que tenga código de barras. Antes de aplicar vas a ver los cambios.</p>
+    <label for="lista-file">Archivo</label>
+    <input id="lista-file" type="file" accept=".txt,.csv,text/plain">
+    <div id="lista-res"></div>
+    <p class="msg" id="msg-lista" role="alert"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" id="lista-cancel" style="background:none;color:var(--ink);border:1px solid var(--line)">Cerrar</button>
+      <button class="btn" type="button" id="lista-aplicar" disabled>Aplicar cambios</button>
+    </div>
   </form>
 </dialog>
 
@@ -463,6 +496,25 @@ function setPrev(img, url) { if (url) { img.src = url; img.classList.remove('hid
 // ═══════════════ PRODUCTOS ═══════════════
 const PP = 25;
 let productos = [], pagina = 1, editando = null;
+let presMap = {};   // producto_id -> presentaciones ordenadas
+async function cargarPresentaciones() {
+  const todas = [];
+  for (let desde = 0; ; desde += 1000) {
+    const { data, error } = await sb.from('presentaciones').select('*').order('orden').order('created_at').range(desde, desde + 999);
+    if (error) { msg('msg-prod', 'No se pudieron cargar las presentaciones.', 'err'); return; }
+    todas.push(...data);
+    if (data.length < 1000) break;
+  }
+  presMap = {};
+  todas.forEach(x => (presMap[x.producto_id] = presMap[x.producto_id] || []).push(x));
+}
+function resumenPrecio(p) {
+  const pr = presMap[p.id] || [], precios = pr.map(x => x.precio).filter(n => n != null).map(Number);
+  const partes = [];
+  if (pr.length > 1) partes.push(pr.length + ' presentaciones');
+  if (precios.length) partes.push((pr.length > 1 && Math.min(...precios) !== Math.max(...precios) ? 'desde ' : '') + fmt(Math.min(...precios)));
+  return partes.join(' · ');
+}
 
 async function cargarProductos() {
   const todos = [];
@@ -473,6 +525,7 @@ async function cargarProductos() {
     if (data.length < 1000) break;
   }
   productos = todos; cargados.productos = true;
+  await cargarPresentaciones();
   $('import-box').classList.toggle('hidden', productos.length > 0);
   const cats = [...new Set(productos.map(p => p.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   const actual = $('p-cat').value;
@@ -495,7 +548,7 @@ function renderProductos() {
     <div class="prod">
       <img class="thumb" loading="lazy" alt="" src="${esc(p.imagen_url)}" onerror="this.style.visibility='hidden'">
       <div class="prod-info"><b>${esc(p.nombre)}</b>
-        <small>${esc(p.categoria || 'Sin categoría')}${p.precio != null ? ' · ' + fmt(p.precio) : ''}</small>
+        <small>${esc(p.categoria || 'Sin categoría')}${resumenPrecio(p) ? ' · ' + resumenPrecio(p) : ''}</small>
         <span class="pill ${p.publicado ? 'pub' : 'oculto'}">${p.publicado ? 'Publicado' : 'Oculto'}</span></div>
       <button class="btn-ghost" type="button" data-id="${p.id}">Editar</button>
     </div>`).join('') || '<p class="sub">No hay productos con ese filtro.</p>';
@@ -511,12 +564,48 @@ $('p-lista').addEventListener('click', e => {
 $('p-nuevo').addEventListener('click', () => abrirProducto(null));
 
 vistaPrevia($('dp-foto'), $('dp-prev'));
+function filaPres(x) {
+  const d = document.createElement('div');
+  d.className = 'pres-row'; if (x.id) d.dataset.id = x.id;
+  d.innerHTML = `<div class="pr-full"><label>Presentación <span style="font-weight:400">(vacío si es única)</span><input class="pr-n" maxlength="80" placeholder="Ej: Lata 800 g, Blister x 10" value="${esc(x.nombre || '')}"></label></div>
+    <div><label>Código de barras<input class="pr-c" inputmode="numeric" maxlength="20" value="${esc(x.codigo || '')}"></label></div>
+    <div><label>Precio ($)<input class="pr-p" type="number" min="0" step="0.01" inputmode="decimal" value="${x.precio != null ? esc(x.precio) : ''}"></label></div>
+    <button class="btn-ghost pr-del" type="button">Quitar</button>`;
+  return d;
+}
+$('dp-pres-mas').addEventListener('click', () => { const f = filaPres({}); $('dp-pres').appendChild(f); f.querySelector('.pr-n').focus(); });
+$('dp-pres').addEventListener('click', e => {
+  const b = e.target.closest('.pr-del'); if (!b) return;
+  if ($('dp-pres').children.length > 1) b.closest('.pres-row').remove();
+  else { const r = b.closest('.pres-row'); r.querySelectorAll('input').forEach(i => i.value = ''); }
+});
+function leerPresentaciones() {
+  return [...$('dp-pres').children].map((r, i) => ({
+    id: r.dataset.id || null,
+    nombre: r.querySelector('.pr-n').value.trim(),
+    codigo: r.querySelector('.pr-c').value.trim() || null,
+    precio: r.querySelector('.pr-p').value === '' ? null : Number(r.querySelector('.pr-p').value),
+    orden: i
+  }));
+}
+async function guardarPresentaciones(pid, filas) {
+  const quedan = filas.filter(f => f.id).map(f => f.id);
+  const antes = (presMap[pid] || []).map(x => x.id).filter(id => !quedan.includes(id));
+  if (antes.length) { const { error } = await sb.from('presentaciones').delete().in('id', antes); if (error) throw error; }
+  const ahora = new Date().toISOString();
+  const existentes = filas.filter(f => f.id).map(f => ({ ...f, producto_id: pid, updated_at: ahora }));
+  const nuevas = filas.filter(f => !f.id).map(({ id, ...f }) => ({ ...f, producto_id: pid }));
+  if (existentes.length) { const { error } = await sb.from('presentaciones').upsert(existentes); if (error) throw error; }
+  if (nuevas.length) { const { error } = await sb.from('presentaciones').insert(nuevas); if (error) throw error; }
+}
 function abrirProducto(p) {
   editando = p;
   $('dp-titulo').textContent = p ? 'Editar producto' : 'Nuevo producto';
   $('dp-nombre').value = p ? p.nombre : '';
   $('dp-cat').value = p ? p.categoria : '';
-  $('dp-precio').value = p && p.precio != null ? p.precio : '';
+  const prs = p ? (presMap[p.id] || []) : [];
+  $('dp-pres').innerHTML = '';
+  (prs.length ? prs : [{}]).forEach(x => $('dp-pres').appendChild(filaPres(x)));
   $('dp-url').value = p ? p.imagen_url : '';
   $('dp-foto').value = '';
   $('dp-pub').checked = p ? p.publicado : true;
@@ -528,6 +617,12 @@ function abrirProducto(p) {
 $('dp-cancel').addEventListener('click', () => $('dlg-prod').close());
 $('f-prod').addEventListener('submit', async e => {
   e.preventDefault();
+  const pres = leerPresentaciones();
+  if (pres.length > 1) {
+    const nombres = pres.map(x => x.nombre.toLowerCase());
+    if (nombres.some(n => !n)) { msg('msg-dp', 'Con varias presentaciones, cada una necesita un nombre (ej: Lata 800 g).', 'err'); return; }
+    if (new Set(nombres).size !== nombres.length) { msg('msg-dp', 'Hay dos presentaciones con el mismo nombre.', 'err'); return; }
+  }
   const btn = $('dp-guardar'); btn.disabled = true; msg('msg-dp', 'Guardando…');
   try {
     let url = $('dp-url').value.trim();
@@ -536,14 +631,14 @@ $('f-prod').addEventListener('submit', async e => {
     const fila = {
       nombre: $('dp-nombre').value.trim(),
       categoria: $('dp-cat').value.trim(),
-      precio: $('dp-precio').value === '' ? null : Number($('dp-precio').value),
       publicado: $('dp-pub').checked,
       imagen_url: url,
       updated_at: new Date().toISOString()
     };
-    const q = editando ? sb.from('productos').update(fila).eq('id', editando.id) : sb.from('productos').insert(fila);
-    const { error } = await q;
+    const q = editando ? sb.from('productos').update(fila).eq('id', editando.id).select('id').single() : sb.from('productos').insert(fila).select('id').single();
+    const { data: guardado, error } = await q;
     if (error) throw error;
+    await guardarPresentaciones(guardado.id, pres);
     $('dlg-prod').close(); msg('msg-prod', '✓ Guardado. Ya se ve en la tienda.', 'ok');
     await cargarProductos();
   } catch (err) { msg('msg-dp', 'No se pudo guardar. Probá de nuevo.', 'err'); }
@@ -554,6 +649,62 @@ $('dp-borrar').addEventListener('click', async () => {
   const { error } = await sb.from('productos').delete().eq('id', editando.id);
   if (error) { msg('msg-dp', 'No se pudo eliminar.', 'err'); return; }
   $('dlg-prod').close(); msg('msg-prod', 'Producto eliminado.', 'ok'); cargarProductos();
+});
+
+// ═══════════════ IMPORTAR LISTA DE PRECIOS ═══════════════
+let cambiosLista = [];
+function leerArchivo(f) {
+  return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsText(f, 'ISO-8859-1'); });
+}
+$('p-lista-btn').addEventListener('click', () => {
+  $('lista-file').value = ''; $('lista-res').innerHTML = ''; msg('msg-lista', ''); $('lista-aplicar').disabled = true; cambiosLista = [];
+  $('dlg-lista').showModal();
+});
+$('lista-cancel').addEventListener('click', () => $('dlg-lista').close());
+$('lista-file').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  msg('msg-lista', 'Leyendo la lista…'); $('lista-res').innerHTML = ''; $('lista-aplicar').disabled = true;
+  try {
+    if (!cargados.productos) await cargarProductos();
+    const txt = await leerArchivo(f), lista = new Map();
+    for (const l of txt.split(/\r?\n/)) {
+      const c = l.split(';'); if (c.length < 4) continue;
+      const cod = c[0].trim(), pr = parseFloat(c[3].replace(',', '.')), st = parseFloat(c[2]) || 0;
+      if (!cod || !(pr > 0)) continue;
+      const prev = lista.get(cod);
+      if (!prev || st < prev.st) lista.set(cod, { pr, st });      // si el código se repite, gana la línea con stock
+    }
+    if (!lista.size) { msg('msg-lista', 'No encontré precios en ese archivo. ¿Es el de la droguería?', 'err'); return; }
+    let sinCodigo = 0, noEsta = 0, igual = 0; cambiosLista = [];
+    const nombre = {}; productos.forEach(p => nombre[p.id] = p.nombre);
+    Object.values(presMap).flat().forEach(x => {
+      if (!x.codigo) { sinCodigo++; return; }
+      const h = lista.get(x.codigo.trim());
+      if (!h) { noEsta++; return; }
+      if (x.precio != null && Math.abs(Number(x.precio) - h.pr) < 0.005) { igual++; return; }
+      cambiosLista.push({ id: x.id, nombre: (nombre[x.producto_id] || '?') + (x.nombre ? ' · ' + x.nombre : ''), viejo: x.precio == null ? null : Number(x.precio), nuevo: h.pr });
+    });
+    const pct = c => c.viejo ? (c.nuevo - c.viejo) / c.viejo : Infinity;
+    cambiosLista.sort((a, b) => Math.abs(pct(b)) - Math.abs(pct(a)));
+    const filas = cambiosLista.slice(0, 300).map(c => `<tr class="${c.viejo && Math.abs(pct(c)) > 0.3 ? 'alto' : ''}"><td>${esc(c.nombre)}</td><td class="num">${c.viejo == null ? '—' : fmt(c.viejo)}</td><td class="num">${fmt(c.nuevo)}</td><td class="num">${c.viejo ? (pct(c) > 0 ? '+' : '') + Math.round(pct(c) * 100) + '%' : 'nuevo'}</td></tr>`).join('');
+    $('lista-res').innerHTML = `<p class="sub" style="margin:10px 0 0"><b>${cambiosLista.length}</b> precios para actualizar · ${igual} sin cambios · ${noEsta} con código que no está en la lista · ${sinCodigo} presentaciones sin código de barras</p>` +
+      (cambiosLista.length ? `<div class="cambios"><table><thead><tr><th>Producto</th><th>Antes</th><th>Ahora</th><th></th></tr></thead><tbody>${filas}</tbody></table></div>${cambiosLista.length > 300 ? '<p class="sub">Se muestran los 300 con más diferencia.</p>' : ''}<p class="sub">Los renglones naranjas cambian más de 30%: revisalos.</p>` : '');
+    msg('msg-lista', '');
+    $('lista-aplicar').disabled = !cambiosLista.length;
+  } catch (err) { msg('msg-lista', 'No se pudo leer el archivo.', 'err'); }
+});
+$('lista-aplicar').addEventListener('click', async () => {
+  if (!cambiosLista.length) return;
+  const btn = $('lista-aplicar'); btn.disabled = true; msg('msg-lista', 'Actualizando…');
+  let fallas = 0; const ahora = new Date().toISOString();
+  for (let i = 0; i < cambiosLista.length; i += 20) {
+    const r = await Promise.all(cambiosLista.slice(i, i + 20).map(c => sb.from('presentaciones').update({ precio: c.nuevo, updated_at: ahora }).eq('id', c.id)));
+    r.forEach(x => { if (x.error) fallas++; });
+  }
+  const n = cambiosLista.length - fallas; cambiosLista = [];
+  await cargarPresentaciones(); renderProductos();
+  $('dlg-lista').close();
+  msg('msg-prod', fallas ? `Se actualizaron ${n} precios y ${fallas} fallaron. Probá de nuevo.` : `✓ Se actualizaron ${n} precios.`, fallas ? 'err' : 'ok');
 });
 
 // Importación inicial desde el inventario.json de GitHub (solo con la tabla vacía)
