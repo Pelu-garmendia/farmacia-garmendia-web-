@@ -244,7 +244,7 @@ dialog form{padding:18px}
 <dialog id="dlg-lista">
   <form method="dialog" id="f-lista">
     <h2 style="margin:0 0 4px;font-size:17px">Importar lista de precios</h2>
-    <p class="sub">Subí el archivo de la droguería (texto con <code>código;nombre;stock;precio</code>). Se actualiza el precio de cada presentación que tenga código de barras. Antes de aplicar vas a ver los cambios.</p>
+    <p class="sub">Subí el archivo de la droguería (texto con <code>código;nombre;stock;precio</code>). La lista se guarda para buscar por código de barras al editar un producto, y se actualiza el precio de cada presentación que ya tenga código. Antes de aplicar vas a ver los cambios.</p>
     <label for="lista-file">Archivo</label>
     <input id="lista-file" type="file" accept=".txt,.csv,text/plain">
     <div id="lista-res"></div>
@@ -568,11 +568,25 @@ function filaPres(x) {
   const d = document.createElement('div');
   d.className = 'pres-row'; if (x.id) d.dataset.id = x.id;
   d.innerHTML = `<div class="pr-full"><label>Presentación <span style="font-weight:400">(vacío si es única)</span><input class="pr-n" maxlength="80" placeholder="Ej: Lata 800 g, Blister x 10" value="${esc(x.nombre || '')}"></label></div>
-    <div><label>Código de barras<input class="pr-c" inputmode="numeric" maxlength="20" value="${esc(x.codigo || '')}"></label></div>
+    <div><label>Código de barras<input class="pr-c" inputmode="numeric" maxlength="20" value="${esc(x.codigo || '')}"><span class="pr-hint" style="display:block;font-size:12px;margin-top:3px;min-height:15px"></span></label></div>
     <div><label>Precio ($)<input class="pr-p" type="number" min="0" step="0.01" inputmode="decimal" value="${x.precio != null ? esc(x.precio) : ''}"></label></div>
     <button class="btn-ghost pr-del" type="button">Quitar</button>`;
   return d;
 }
+async function buscarCodigo(inp) {
+  const fila = inp.closest('.pres-row'), hint = fila.querySelector('.pr-hint'), cod = inp.value.trim();
+  hint.textContent = ''; hint.style.color = '';
+  if (!cod) return;
+  hint.textContent = 'Buscando…';
+  const { data, error } = await sb.from('catalogo_drogueria').select('nombre,precio').eq('codigo', cod).maybeSingle();
+  if (inp.value.trim() !== cod) return;
+  if (error) { hint.textContent = 'No se pudo buscar.'; hint.style.color = '#b91c1c'; return; }
+  if (!data) { hint.textContent = 'No está en la lista de la droguería: cargá el precio a mano.'; hint.style.color = '#b45309'; return; }
+  fila.querySelector('.pr-p').value = data.precio;
+  hint.textContent = '✓ ' + data.nombre + ' · ' + fmt(Number(data.precio)); hint.style.color = '#15803d';
+}
+$('dp-pres').addEventListener('change', e => { if (e.target.classList.contains('pr-c')) buscarCodigo(e.target); });
+$('dp-pres').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('pr-c')) { e.preventDefault(); buscarCodigo(e.target); } });
 $('dp-pres-mas').addEventListener('click', () => { const f = filaPres({}); $('dp-pres').appendChild(f); f.querySelector('.pr-n').focus(); });
 $('dp-pres').addEventListener('click', e => {
   const b = e.target.closest('.pr-del'); if (!b) return;
@@ -652,7 +666,7 @@ $('dp-borrar').addEventListener('click', async () => {
 });
 
 // ═══════════════ IMPORTAR LISTA DE PRECIOS ═══════════════
-let cambiosLista = [];
+let cambiosLista = [], listaCat = [];
 function leerArchivo(f) {
   return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsText(f, 'ISO-8859-1'); });
 }
@@ -666,13 +680,13 @@ $('lista-file').addEventListener('change', async e => {
   msg('msg-lista', 'Leyendo la lista…'); $('lista-res').innerHTML = ''; $('lista-aplicar').disabled = true;
   try {
     if (!cargados.productos) await cargarProductos();
-    const txt = await leerArchivo(f), lista = new Map();
+    const txt = await leerArchivo(f), lista = new Map(); listaCat = [];
     for (const l of txt.split(/\r?\n/)) {
       const c = l.split(';'); if (c.length < 4) continue;
-      const cod = c[0].trim(), pr = parseFloat(c[3].replace(',', '.')), st = parseFloat(c[2]) || 0;
+      const cod = c[0].trim(), pr = parseFloat(c[3].replace(',', '.'));
       if (!cod || !(pr > 0)) continue;
-      const prev = lista.get(cod);
-      if (!prev || st < prev.st) lista.set(cod, { pr, st });      // si el código se repite, gana la línea con stock
+      if (lista.has(cod)) continue;                                // código repetido: queda la primera línea
+      lista.set(cod, { pr }); listaCat.push({ codigo: cod, nombre: c[1].trim().slice(0, 200), precio: pr });
     }
     if (!lista.size) { msg('msg-lista', 'No encontré precios en ese archivo. ¿Es el de la droguería?', 'err'); return; }
     let sinCodigo = 0, noEsta = 0, igual = 0; cambiosLista = [];
@@ -687,24 +701,30 @@ $('lista-file').addEventListener('change', async e => {
     const pct = c => c.viejo ? (c.nuevo - c.viejo) / c.viejo : Infinity;
     cambiosLista.sort((a, b) => Math.abs(pct(b)) - Math.abs(pct(a)));
     const filas = cambiosLista.slice(0, 300).map(c => `<tr class="${c.viejo && Math.abs(pct(c)) > 0.3 ? 'alto' : ''}"><td>${esc(c.nombre)}</td><td class="num">${c.viejo == null ? '—' : fmt(c.viejo)}</td><td class="num">${fmt(c.nuevo)}</td><td class="num">${c.viejo ? (pct(c) > 0 ? '+' : '') + Math.round(pct(c) * 100) + '%' : 'nuevo'}</td></tr>`).join('');
-    $('lista-res').innerHTML = `<p class="sub" style="margin:10px 0 0"><b>${cambiosLista.length}</b> precios para actualizar · ${igual} sin cambios · ${noEsta} con código que no está en la lista · ${sinCodigo} presentaciones sin código de barras</p>` +
+    $('lista-res').innerHTML = `<p class="sub" style="margin:10px 0 0"><b>${listaCat.length.toLocaleString('es-AR')}</b> productos en la lista (se guardan para buscar por código) · <b>${cambiosLista.length}</b> precios para actualizar · ${igual} sin cambios · ${noEsta} con código que no está en la lista · ${sinCodigo} presentaciones sin código de barras</p>` +
       (cambiosLista.length ? `<div class="cambios"><table><thead><tr><th>Producto</th><th>Antes</th><th>Ahora</th><th></th></tr></thead><tbody>${filas}</tbody></table></div>${cambiosLista.length > 300 ? '<p class="sub">Se muestran los 300 con más diferencia.</p>' : ''}<p class="sub">Los renglones naranjas cambian más de 30%: revisalos.</p>` : '');
     msg('msg-lista', '');
-    $('lista-aplicar').disabled = !cambiosLista.length;
+    $('lista-aplicar').disabled = false;
   } catch (err) { msg('msg-lista', 'No se pudo leer el archivo.', 'err'); }
 });
 $('lista-aplicar').addEventListener('click', async () => {
-  if (!cambiosLista.length) return;
-  const btn = $('lista-aplicar'); btn.disabled = true; msg('msg-lista', 'Actualizando…');
+  if (!listaCat.length) return;
+  const btn = $('lista-aplicar'); btn.disabled = true;
   let fallas = 0; const ahora = new Date().toISOString();
+  for (let i = 0; i < listaCat.length; i += 2000) {
+    msg('msg-lista', `Guardando la lista… ${Math.min(i + 2000, listaCat.length).toLocaleString('es-AR')} de ${listaCat.length.toLocaleString('es-AR')}`);
+    const { error } = await sb.from('catalogo_drogueria').upsert(listaCat.slice(i, i + 2000).map(x => ({ ...x, updated_at: ahora })), { onConflict: 'codigo' });
+    if (error) { msg('msg-lista', 'No se pudo guardar la lista. Probá de nuevo.', 'err'); btn.disabled = false; return; }
+  }
+  msg('msg-lista', 'Actualizando precios…');
   for (let i = 0; i < cambiosLista.length; i += 20) {
     const r = await Promise.all(cambiosLista.slice(i, i + 20).map(c => sb.from('presentaciones').update({ precio: c.nuevo, updated_at: ahora }).eq('id', c.id)));
     r.forEach(x => { if (x.error) fallas++; });
   }
-  const n = cambiosLista.length - fallas; cambiosLista = [];
+  const n = cambiosLista.length - fallas, tot = listaCat.length; cambiosLista = []; listaCat = [];
   await cargarPresentaciones(); renderProductos();
   $('dlg-lista').close();
-  msg('msg-prod', fallas ? `Se actualizaron ${n} precios y ${fallas} fallaron. Probá de nuevo.` : `✓ Se actualizaron ${n} precios.`, fallas ? 'err' : 'ok');
+  msg('msg-prod', fallas ? `Se actualizaron ${n} precios y ${fallas} fallaron. Probá de nuevo.` : `✓ Lista guardada (${tot.toLocaleString('es-AR')} productos) y ${n} precios actualizados.`, fallas ? 'err' : 'ok');
 });
 
 // Importación inicial desde el inventario.json de GitHub (solo con la tabla vacía)

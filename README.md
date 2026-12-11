@@ -15,7 +15,7 @@ Tablas `productos`, `ofertas` y `turnos_avisos`, y el bucket de fotos `productos
 Una función programada de Netlify (`netlify/functions/supabase-keepalive.mjs`) hace una consulta por día para que el proyecto gratuito no se pause.
 
 ## Precios y presentaciones
-Los precios **no se muestran en la tienda** y tampoco los puede leer el público desde la base: viven en la tabla `presentaciones` (nombre, código de barras, precio), visible solo para el admin. Cada producto tiene una o más presentaciones (tamaños, blister). Desde /admin → Productos se editan, y con **Importar lista de precios** se actualizan los precios de todas las presentaciones con código de barras subiendo el archivo de la droguería (`código;nombre;stock;precio`).
+Los precios **no se muestran en la tienda** y tampoco los puede leer el público desde la base: viven en la tabla `presentaciones` (nombre, código de barras, precio), visible solo para el admin. Cada producto tiene una o más presentaciones (tamaños, blister). Desde /admin → Productos se editan, y con **Importar lista de precios** se actualizan los precios de todas las presentaciones con código de barras subiendo el archivo de la droguería (`código;nombre;stock;precio`). Esa carga también guarda toda la lista en la tabla `catalogo_drogueria` (solo admin): al escribir o escanear un código de barras en una presentación, el admin busca el producto y completa el precio solo.
 
 ## Contador de visitas (propio, sin cookies)
 - `js/contar.js` avisa una visita por página y los toques a WhatsApp, teléfono y mapa. Solo cuenta en el sitio real, respeta "No rastrear" y no cuenta al dueño (el admin marca el dispositivo al iniciar sesión).
