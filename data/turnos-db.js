@@ -45,7 +45,7 @@ const DB = {
           { nombre:"Figueroa",       dir:"E. Echeverria 3625",  tel:"",            wsp:"",               logo:"", cover:"" }
         ],
         F: [
-          { nombre:"Nueva Morales",  dir:"Ezeiza 6189",         tel:"",            wsp:"",               logo:"", cover:"" },
+          { nombre:"Farmarodri",      dir:"Ezeiza 6189",         tel:"",            wsp:"",               logo:"", cover:"" },
           { nombre:"El Hospitalito", dir:"Luro 6601",           tel:"",            wsp:"",               logo:"", cover:"" },
           { nombre:"Merlin",         dir:"Sudamerica 6446",     tel:"",            wsp:"",               logo:"", cover:"" }
         ],
