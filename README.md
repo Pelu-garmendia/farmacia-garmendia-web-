@@ -24,7 +24,7 @@ Los precios **no se muestran en la tienda** y tampoco los puede leer el público
 - Se ve en `/admin` → **Visitas**.
 
 ## Mantenimiento anual: calendario de turnos
-El calendario de `data/turnos-db.js` cubre un solo año. Al cargar uno nuevo, cambiar `CAL_YEAR` en `farmaclick.html` (hoy 2026). Mientras falte, FarmaClick muestra "Calendario pendiente" con un botón de WhatsApp.
+`data/turnos-db.js` tiene un campo por año: `calendario` (2026) y `calendario2027` (2027). Para cargar otro año, agregar su campo (`calendario2028`) y una línea en `CAL_CAMPOS` de `farmaclick.html`, y subir el `max` del selector de fecha. Si falta el calendario del año en curso, FarmaClick muestra "Calendario pendiente" con un botón de WhatsApp.
 
 ## Imágenes
 - `img/` — fotos y logos del sitio (con una semana de caché).
