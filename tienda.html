@@ -200,6 +200,22 @@ input[type=checkbox]{width:15px;height:15px;accent-color:var(--g);cursor:pointer
 .prod-cat,.precio-new,.result-count{color:#0f766e}
 .result-count{color:#5c5648}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* ─── CARGA ANIMADA: frasco 3D, siluetas de producto y llegada escalonada ─── */
+#ofertas-pub{position:relative}
+.espera{visibility:visible;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:aparece .3s .15s both}
+.espera p{margin:0;font-weight:700;font-size:1rem;color:#0a3d42}
+.frasco{--s:120px;width:var(--s);height:calc(var(--s)*1.5);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
+.frasco img{display:block;height:100%;width:calc(var(--s)*36);max-width:none;animation:llena 2.4s steps(36) infinite}
+@keyframes llena{to{transform:translateX(-100%)}}
+@keyframes aparece{from{opacity:0}}
+.sk-card{height:320px;background:#fff;padding:14px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--sh)}
+.sk-card svg{flex:1;min-height:0;width:100%;fill:#ece6dc}
+.sk-card i{display:block;height:12px;border-radius:6px;background:#ece6dc}
+.sk-card i:nth-of-type(1){width:45%;height:9px}.sk-card i:nth-of-type(2){width:80%}.sk-card i:nth-of-type(3){height:40px;border-radius:20px;margin-top:5px}
+.prod-card,.oferta-card{animation:cardIn .3s var(--ease) backwards}
+.prod-card:nth-child(2),.oferta-card:nth-child(2){animation-delay:.03s}.prod-card:nth-child(3),.oferta-card:nth-child(3){animation-delay:.06s}.prod-card:nth-child(4),.oferta-card:nth-child(4){animation-delay:.09s}
+.prod-card:nth-child(5),.oferta-card:nth-child(5){animation-delay:.12s}.prod-card:nth-child(6),.oferta-card:nth-child(6){animation-delay:.15s}.prod-card:nth-child(n+7),.oferta-card:nth-child(n+7){animation-delay:.18s}
+@media(prefers-reduced-motion:reduce){.frasco img{transform:translateX(-72.2222%)}}
 </style>
 </head>
 <body>
@@ -228,6 +244,7 @@ input[type=checkbox]{width:15px;height:15px;accent-color:var(--g);cursor:pointer
   <section id="sec-tienda" class="anim-up">
     <section class="mq" id="mq" aria-label="Ofertas de la semana y medios de pago"><div class="mq-track"><div class="mq-set"><span class="mq-of"><b>Ofertas hasta agotar stock</b><i class="mq-dot"></i></span><span>Todas las compras se hacen en el local: Efectivo<i class="mq-dot"></i>Tarjeta de Crédito (3 cuotas sin interés)<i class="mq-dot"></i>Débito<i class="mq-dot"></i>Mercado Pago<i class="mq-dot"></i></span><span class="mq-of" aria-hidden="true"><b>Ofertas hasta agotar stock</b><i class="mq-dot"></i></span><span aria-hidden="true">Todas las compras se hacen en el local: Efectivo<i class="mq-dot"></i>Tarjeta de Crédito (3 cuotas sin interés)<i class="mq-dot"></i>Débito<i class="mq-dot"></i>Mercado Pago<i class="mq-dot"></i></span></div><div class="mq-set" aria-hidden="true"><span class="mq-of" aria-hidden="true"><b>Ofertas hasta agotar stock</b><i class="mq-dot"></i></span><span aria-hidden="true">Todas las compras se hacen en el local: Efectivo<i class="mq-dot"></i>Tarjeta de Crédito (3 cuotas sin interés)<i class="mq-dot"></i>Débito<i class="mq-dot"></i>Mercado Pago<i class="mq-dot"></i></span><span class="mq-of" aria-hidden="true"><b>Ofertas hasta agotar stock</b><i class="mq-dot"></i></span><span aria-hidden="true">Todas las compras se hacen en el local: Efectivo<i class="mq-dot"></i>Tarjeta de Crédito (3 cuotas sin interés)<i class="mq-dot"></i>Débito<i class="mq-dot"></i>Mercado Pago<i class="mq-dot"></i></span></div></div><button type="button" class="mq-pause" id="mq-pause" aria-pressed="false" aria-label="Pausar el texto en movimiento"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></section>
     <div id="ofertas-pub" style="min-height:340px;visibility:hidden">
+      <div class="espera" id="espera" aria-hidden="true"><div class="frasco"><img src="img/3d/carga.webp" alt="" width="5760" height="240" fetchpriority="high"></div><p>Buscando las ofertas…</p></div>
       <div class="ofertas-sec">
         <h2 class="sr-only">Ofertas de la semana</h2>
         <div class="oferta-carousel-wrap">
@@ -337,8 +354,10 @@ async function cargarDatos() {
   renderTienda(); renderOfsPub(); updateCatSel();
 }
 
+// Siluetas para la espera: frasco, caja y tubo
+const FRASCO='M38 12h24v14h-3v6c10 3 15 9 15 18v44q0 6-6 6H32q-6 0-6-6V50c0-9 5-15 15-18v-6h-3z', CAJA='M16 30h68q3 0 3 3v52q0 3-3 3H16q-3 0-3-3V33q0-3 3-3z', TUBO='M34 10h32l5 72H29zM35 86h30v12q0 3-3 3H38q-3 0-3-3z', SILUETAS=[FRASCO,CAJA,TUBO,CAJA,TUBO,FRASCO];
 document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('prod-grid').innerHTML = '<span class="sr-only" role="status">Cargando productos…</span>' + '<div class="sk sk-card" aria-hidden="true"></div>'.repeat(6);
+  document.getElementById('prod-grid').innerHTML = '<span class="sr-only" role="status">Cargando productos…</span>' + SILUETAS.map(d => '<div class="sk sk-card" aria-hidden="true"><svg viewBox="0 0 100 110"><path d="' + d + '"/></svg><i></i><i></i><i></i></div>').join('');
   cargarDatos();
 });
 
@@ -535,6 +554,7 @@ document.addEventListener('click', e => {
 function renderOfsPub(){
   const sec=document.getElementById('ofertas-pub'),grid=document.getElementById('ofertas-pub-grid');
   if(!sec||!grid)return;
+  document.getElementById('espera')?.remove(); // llegaron los datos: se corta la animación
   const pubs=ofs.filter(o=>o.publicada!=='NO');
   const mqEl=document.getElementById('mq');if(mqEl)mqEl.classList.toggle('sin-of',!pubs.length);
   sec.style.display=pubs.length?'block':'none';sec.style.minHeight='';sec.style.visibility='visible';
