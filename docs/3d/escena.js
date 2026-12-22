@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.05;
@@ -53,6 +54,36 @@ P.carga = () => { const s = escena(), H = 66, d = 22, cu = 15.5;
   return { s, cam, f: p => { let golpe = 0; const sale = Math.max(0, (p - .86) / .14); cs.forEach((c, i) => { const u = (p - i * .046) / .15, d = c.userData; c.visible = u > 0 && sale < 1; if (!c.visible) return; const e = Math.min(1, u), m = T.MathUtils.smoothstep(e, .55, 1);
         const y = e < .82 ? 118 + (d.y - 118) * (e / .82) ** 2 : d.y + 1.8 * S((e - .82) / .18 * PI); c.position.set(d.x * m, y, d.z * m); c.quaternion.slerpQuaternions(pie, d.q, m); c.scale.setScalar(1.55 * (1 - sale) ** .7 || .001); if (u > .82 && u < 1.2) golpe = S((u - .82) / .38 * PI); });
       g.scale.set(1 + .012 * golpe, 1 - .015 * golpe, 1 + .012 * golpe); } }; };
+
+const caja = (x, y, z, r, m) => malla(new RoundedBoxGeometry(x, y, z, 8, r), m), torno = (p, m) => malla(new T.LatheGeometry(p.map(a => V2(...a)), 72), m), bola = (r, m) => malla(new T.SphereGeometry(r, 40, 28), m);
+const pon = (m, x, y, z) => { m.position.set(x, y, z); return m; };
+function cruz(t, prof, m) { const a = t / 3, h = new T.Shape(); [[-a / 2, -t / 2], [a / 2, -t / 2], [a / 2, -a / 2], [t / 2, -a / 2], [t / 2, a / 2], [a / 2, a / 2], [a / 2, t / 2], [-a / 2, t / 2], [-a / 2, a / 2], [-t / 2, a / 2], [-t / 2, -a / 2], [-a / 2, -a / 2]].forEach((q, i) => i ? h.lineTo(...q) : h.moveTo(...q));
+  const g = new T.ExtrudeGeometry(h, { depth: prof, bevelEnabled: true, bevelSize: .35, bevelThickness: .35, bevelSegments: 5 }); g.center(); return malla(g, m); }
+
+P.perfumeria = () => { const s = escena(), g = new T.Group(), oro = mat('#e9b13c', { metalness: .2, roughness: .2 });
+  g.add(pon(caja(14, 12.5, 7.5, 2.2, mat('#ee5f97', { roughness: .1, clearcoat: 1 })), 0, -4.5, 0), pon(caja(8.6, 5.4, .8, .35, mat(BLANCO)), 0, -4.8, 3.9), pon(malla(new T.CylinderGeometry(2.3, 2.6, 2, 40), oro), 0, 2.6, 0));
+  const h = corazon(.6, .4, mat(ROSA)); h.scale.setScalar(.17); g.add(pon(h, 0, -4.8, 4.5));
+  const cab = new T.Group(); cab.add(pon(malla(new T.CylinderGeometry(3, 3, 3.6, 48), oro), 0, 0, 0)); const pico = malla(new T.CylinderGeometry(.65, .65, 1.6, 20), mat(BLANCO)); pico.rotation.z = PI / 2; cab.add(pon(pico, -3.4, .3, 0)); g.add(cab);
+  const gotas = [...Array(9)].map((_, i) => { const b = bola(.75, mat('#ffffff', { transparent: true, roughness: .5 })); b.userData = { a: (i % 3 - 1) * .34 + S(i * 5) * .12, d: Math.floor(i / 3) * .055 }; g.add(b); return b; }); s.add(g);
+  return { s, cam: ORTO(27, 27, -1.2, -.6), f: p => { g.rotation.set(.2, .34 * S(p * 2 * PI), 0); const ap = Math.exp(-(((p - .2) / .06) ** 2)); cab.position.y = 5.1 - .9 * ap;
+    gotas.forEach(b => { const u = (p - .2 - b.userData.d) / .38, e = 1 - (1 - Math.max(0, u)) ** 2; b.visible = u > 0 && u < 1; b.position.set(-4.4 - 7 * e, 5.2 + b.userData.a * 9 * e - 1 * e * e, 0); b.scale.setScalar(.5 + 1 * e); b.material.opacity = .95 * (1 - Math.max(0, u)) ** .8; }); } }; };
+P.glucosa = () => { const s = escena(), g = new T.Group(), pf = []; for (let i = 0; i <= 48; i++) { const a = i / 48 * PI, r = 7.2 * S(a) * (S(a / 2) ** 1.25); pf.push([Math.max(0, r), 9.6 * Math.cos(a)]); }
+  const d = torno(pf.reverse(), mat('#d92332', { roughness: .1, clearcoat: 1 })); g.add(d); const c = caja(6, 6, 6, 1, mat('#fffdf8', { roughness: .75, clearcoat: 0 })); s.add(g, c);
+  return { s, cam: ORTO(27, 27), f: p => { const b = S(p * 2 * PI), a = Math.max(0, -b); g.position.set(-2.4, 1.6 + 1.2 * b, 0); g.scale.set(1 + .07 * a, 1 - .08 * a, 1 + .07 * a); c.position.set(7.4, -7.6, 4); c.rotation.set(.5, .7 + .25 * S(p * 2 * PI + 1), 0); } }; };
+P.carga_virtual = () => { const s = escena(), g = new T.Group(); g.add(caja(12.6, 22, 2.4, 1.15, mat('#17303a')), pon(caja(10.8, 18.6, .5, .25, mat('#4db8f5', { roughness: .15, emissive: '#2a8fd0', emissiveIntensity: .25 })), 0, .5, 1.15), pon(caja(3, .6, .3, .14, mat('#ffffff')), 0, -9.9, 1.25));
+  const bs = [0, 1, 2, 3].map(i => { const b = caja(1.7, 1, .9, .3, mat('#ffffff')); b.position.set(-3.3 + i * 2.2, 0, 1.7); g.add(b); return b; });
+  const m = new T.Group(), oro = mat('#f5b82e', { metalness: .2, roughness: .2 }), dis = malla(new T.CylinderGeometry(4.6, 4.6, 1.2, 64), oro), ar = malla(new T.TorusGeometry(4.3, .5, 14, 64), oro); dis.rotation.x = PI / 2; m.add(dis, pon(ar, 0, 0, .5));
+  const w = mat('#8a4b06', { roughness: .5 }), ese = new T.CatmullRomCurve3([[1.5, 1.5], [.2, 2.1], [-1.4, 1.3], [0, 0], [1.4, -1.3], [-.2, -2.1], [-1.5, -1.5]].map(a => new T.Vector3(a[0], a[1], .8))); m.add(malla(new T.TubeGeometry(ese, 50, .42, 12), w), pon(malla(new T.CapsuleGeometry(.34, 5, 6, 12), w), 0, 0, .8)); s.add(g, m);
+  return { s, cam: ORTO(28, 28, .8, 0), f: p => { g.rotation.set(.06, -.3 + .25 * S(p * 2 * PI), .05); g.position.x = -1.6; const cae = Math.max(0, (p - .88) / .12); bs.forEach((b, i) => { const u = T.MathUtils.smoothstep(p, .08 + i * .12, .2 + i * .12) * (1 - cae), h = 1 + (2.2 + i * 2.6) * u; b.scale.y = h; b.position.y = -4.2 + h / 2; }); m.position.set(6.6, -5.6 + .5 * S(p * 2 * PI), 6); m.rotation.y = .55 * S(p * 2 * PI + 1.2); } }; };
+P.masoterapia = () => { const s = escena(), g = new T.Group(), pd = (rx, ry, y, c) => { const b = bola(1, mat(c, { roughness: .42, clearcoat: .35 })); b.scale.set(rx, ry, rx * .8); b.position.y = y; g.add(b); return b; };
+  const a = pd(10.4, 3.3, -8.2, '#566873'), b = pd(7.8, 2.9, -2.5, '#7f929c'), c = pd(5.3, 2.3, 2.4, '#a9b8bf'), fl = new T.Group();
+  for (const [k, r, t] of [[8, 3.1, .35], [6, 2, .95]]) for (let i = 0; i < k; i++) { const e = new T.Group(), q = bola(1, mat(k > 6 ? '#f27aa5' : '#ffb3cc', { roughness: .4 })); q.scale.set(1.05, .42, 2); q.position.z = r * .72; q.rotation.x = -t; e.add(q); e.rotation.y = i / k * 2 * PI; fl.add(e); }
+  fl.add(pon(bola(1, mat('#ffd34d')), 0, 1, 0)); g.add(fl); s.add(g);
+  return { s, cam: ORTO(27, 27, 0, -1.4), f: p => { const w = S(p * 2 * PI), v = S(p * 2 * PI - .7); g.rotation.x = .3; b.position.x = .5 * w; b.rotation.z = -.03 * w; c.position.x = .95 * v; c.rotation.z = -.05 * v; fl.position.set(1.15 * v, 5.7 + .3 * w, 0); fl.rotation.set(.12, p * 2 * PI / 8 * 2, -.08 * v); } }; };
+P.atencion = () => { const s = escena(), g = new T.Group(), v = mat(BLANCO, { side: T.DoubleSide });
+  g.add(torno([[0, -9.6], [5.6, -9.6], [6.2, -9], [5.7, -8.2], [4.6, -7.4], [6.6, -6], [8.6, -3], [9.4, .6], [9.9, 2], [9.7, 2.8], [8.8, 2.8], [8.3, 1], [7.4, -2.4], [5, -5], [0, -5.8]], v)); const cr = cruz(6.4, .7, mat(VERDE)); cr.rotation.x = .2; g.add(pon(cr, 0, -2.4, 8.7));
+  const mz = new T.Group(); mz.add(torno([[0, 0], [1.7, .2], [2.5, 1.3], [2.5, 2.6], [1.5, 5], [1.15, 9], [1.3, 13], [1.9, 14.6], [1.7, 16], [0, 16.6]], mat(NARANJA))); g.add(mz); s.add(g);
+  return { s, cam: ORTO(29, 29, .4, 1), f: p => { const a = p * 2 * PI; g.rotation.set(.3, .16 * S(a), 0); mz.position.set(2.6 * Math.cos(a), -4.6, 2.2 * S(a)); mz.rotation.set(.1 * S(a), 0, -.42 + .14 * Math.cos(a)); } }; };
 
 window.tira = (nombre, n, w, h, sombra) => { // devuelve una tira horizontal de n cuadros
   const { s, cam, f } = P[nombre](), out = document.createElement('canvas'); out.width = w * n; out.height = h; const x = out.getContext('2d'); x.imageSmoothingQuality = 'high'; R.setSize(w * 2, h * 2);
