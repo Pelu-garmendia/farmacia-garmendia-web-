@@ -84,6 +84,12 @@ P.atencion = () => { const s = escena(), g = new T.Group(), v = mat(BLANCO, { si
   g.add(torno([[0, -9.6], [5.6, -9.6], [6.2, -9], [5.7, -8.2], [4.6, -7.4], [6.6, -6], [8.6, -3], [9.4, .6], [9.9, 2], [9.7, 2.8], [8.8, 2.8], [8.3, 1], [7.4, -2.4], [5, -5], [0, -5.8]], v)); const cr = cruz(6.4, .7, mat(VERDE)); cr.rotation.x = .2; g.add(pon(cr, 0, -2.4, 8.7));
   const mz = new T.Group(); mz.add(torno([[0, 0], [1.7, .2], [2.5, 1.3], [2.5, 2.6], [1.5, 5], [1.15, 9], [1.3, 13], [1.9, 14.6], [1.7, 16], [0, 16.6]], mat(NARANJA))); g.add(mz); s.add(g);
   return { s, cam: ORTO(29, 29, .4, 1), f: p => { const a = p * 2 * PI; g.rotation.set(.3, .16 * S(a), 0); mz.position.set(2.6 * Math.cos(a), -4.6, 2.2 * S(a)); mz.rotation.set(.1 * S(a), 0, -.42 + .14 * Math.cos(a)); } }; };
+P.turno = () => { const s = escena(), g = new T.Group(), pf = [], R0 = 8.4, k = .66; // pin: esfera que termina en punta
+  for (let i = 0; i <= 40; i++) { const a = PI / 2 - i / 40 * (PI / 2 + k); pf.push([Math.max(0, Math.cos(a) * R0), S(a) * R0]); }
+  const [x1, y1] = pf[pf.length - 1]; for (let i = 1; i <= 24; i++) { const u = i / 24; pf.push([x1 * (1 - u) ** 1.12 + .5 * S(u * PI / 2) * (1 - u ** 6), y1 + (-15.6 - y1) * u]); }
+  const cu = torno(pf.reverse(), mat(VERDE, { roughness: .2, clearcoat: 1 })); cu.scale.z = .8; g.add(cu);
+  const dis = malla(new T.CylinderGeometry(5.6, 5.6, 1.6, 64), mat(BLANCO)); dis.rotation.x = PI / 2; g.add(pon(dis, 0, .3, 5.6), pon(cruz(6.6, .7, mat(VERDE)), 0, .3, 6.7)); s.add(g);
+  return { s, cam: ORTO(30, 30, 0, -2.6), f: p => { const b = Math.abs(S(p * 2 * PI)), a = Math.max(0, 1 - b * 5); g.position.y = 2.6 * b; g.rotation.set(.1, .5 * S(p * 2 * PI), 0); g.scale.set(1 + .05 * a, 1 - .06 * a, 1); g.position.y -= .9 * a; } }; };
 
 window.tira = (nombre, n, w, h, sombra) => { // devuelve una tira horizontal de n cuadros
   const { s, cam, f } = P[nombre](), out = document.createElement('canvas'); out.width = w * n; out.height = h; const x = out.getContext('2d'); x.imageSmoothingQuality = 'high'; R.setSize(w * 2, h * 2);

@@ -525,7 +525,45 @@
     #farmacias-list { min-height: 260px; }
 
     .logo-img { height: 46px; width: auto; flex-shrink: 0; filter: drop-shadow(0 2px 10px rgba(13,148,136,.3)); }
-  </style>
+  /* ─── TURNOS ANIMADO: fondo por hora, tiempo restante, pin 3D ─── */
+.hero{position:relative;overflow:hidden;padding:26px 16px 28px}
+.hero[data-fluido=dia]{background:linear-gradient(150deg,#dcfce7,#86efac);color:#052e16}
+.hero[data-fluido=noche]{background:linear-gradient(150deg,#0f5c33,#052e16 60%);color:#f0fdf4}
+.fluido{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:swapIn .6s ease-out both}
+.hero[data-fluido=noche]::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.6px 1.6px at 12% 22%,#fff,#fff0),radial-gradient(1.2px 1.2px at 27% 9%,#fff,#fff0),radial-gradient(1.8px 1.8px at 46% 14%,#fff,#fff0),radial-gradient(1.2px 1.2px at 63% 7%,#fff,#fff0),radial-gradient(1.7px 1.7px at 78% 19%,#fff,#fff0),radial-gradient(1.3px 1.3px at 91% 31%,#fff,#fff0),radial-gradient(1.4px 1.4px at 5% 58%,#fff,#fff0),radial-gradient(1.7px 1.7px at 95% 66%,#fff,#fff0);animation:titila 4.5s ease-in-out infinite}
+@keyframes titila{50%{opacity:.35}}
+.turno{position:relative;z-index:1;max-width:460px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;text-align:left}
+.turno-pin{--s:112px;width:var(--s);height:var(--s);overflow:hidden}
+.turno-pin img{display:block;height:100%;width:calc(var(--s)*32);max-width:none;animation:pin 2.6s steps(32) infinite}
+@keyframes pin{to{transform:translateX(-100%)}}
+.turno p{margin:0}
+.hero .hero-locality{margin:0 0 6px}
+.hero[data-fluido=dia] .hero-locality{background:#052e16;color:#fff}
+.turno-n{font-size:clamp(21px,5.8vw,27px);font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.turno-n strong{display:inline-block;font-weight:800}
+.hero .hero-date{color:inherit;font-size:14px;margin:6px 0 0}
+.turno-tiempo{grid-column:1/-1;margin-top:10px}
+.turno-tiempo[hidden]{display:none}
+#turno-falta{font-size:16px;font-weight:700}
+.turno-barra{height:12px;border-radius:6px;overflow:hidden;margin:8px 0;background:#052e1626}
+.hero[data-fluido=noche] .turno-barra{background:#ffffff2b}
+.turno-barra i{position:relative;overflow:hidden;display:block;height:100%;width:var(--v,0%);border-radius:6px;background:#15803d;transition:width 1s var(--ease)}
+.hero[data-fluido=noche] .turno-barra i{background:#4ade80}
+.turno-barra i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff0,#ffffff8c,#fff0);transform:translateX(-100%);animation:skSweep 3.4s ease-in-out infinite}
+.hero .hero-note{color:inherit;font-size:13px;font-weight:500;margin:0}
+.hero .group-letter,.hero-note b{font-weight:800}
+#farmacias-list.sale .fcard,#farmacias-list.sale .coming-soon{animation:seva .15s ease-in both}
+#farmacias-list.quieta .fcard{animation:none}
+@keyframes seva{to{opacity:0;transform:translateX(-18px)}}
+.fcard{animation:fcIn .32s var(--ease) backwards}
+.fcard-row{padding-bottom:10px}
+.fcard-btn.maps{order:-1;flex:1 1 100%;min-height:48px;font-size:15px;background:#15803d !important;color:#fff}
+.fcard-btn.maps svg{width:20px;height:20px}
+@media(hover:hover){.fcard-btn.maps:hover{background:#166534 !important}}
+.fcard-btn.salta svg{animation:salta .45s var(--ease)}
+@keyframes salta{30%{transform:translateY(-9px) scale(1.12)}65%{transform:translateY(0) scale(1.1,.88)}}
+@media(min-width:700px){.turno-pin{--s:132px}}
+</style>
 </head>
 <body>
 
@@ -569,17 +607,24 @@
   </div>
 
   <!-- HERO -->
-  <div class="hero">
-    <div class="hero-locality" id="hero-locality">Laferrere</div>
-    <div class="hero-date" id="hero-date">Cargando...</div>
-    <div class="group-badge">
-      <div class="group-letter" id="group-letter">?</div>
-      <div class="group-label">
-        <strong id="group-name">...</strong>
-        farmacias de turno
+  <div class="hero" id="turno-hero" data-fluido="dia">
+    <script>/* día o noche según la hora de Argentina, antes de pintar */
+      function esNoche() { const h = new Date(Date.now() - 3 * 3600 * 1000).getUTCHours(); return h >= 20 || h < 7; }
+      document.getElementById('turno-hero').dataset.fluido = esNoche() ? 'noche' : 'dia';
+    </script>
+    <div class="turno">
+      <div class="turno-pin" aria-hidden="true"><img src="img/3d/turno.webp" alt="" width="6144" height="192" fetchpriority="high"></div>
+      <div class="turno-txt">
+        <div class="hero-locality" id="hero-locality">Laferrere</div>
+        <p class="turno-n"><strong id="group-name">...</strong> <span id="group-lbl"></span></p>
+        <div class="hero-date" id="hero-date">Cargando...</div>
+      </div>
+      <div class="turno-tiempo" id="turno-tiempo" hidden>
+        <p id="turno-falta"></p>
+        <div class="turno-barra" aria-hidden="true"><i id="turno-barra"></i></div>
+        <p class="hero-note"><span id="turno-cambia"></span><span id="turno-grupo"> · Grupo <b id="group-letter">?</b></span></p>
       </div>
     </div>
-    <div class="hero-note">Turno de 8:30 hs. hasta las 8:30 hs. del día siguiente</div>
   </div>
 
   <!-- CONTENIDO PRINCIPAL -->
@@ -825,6 +870,25 @@
     });
   }
 
+  // ══ CANTIDAD Y TIEMPO DEL TURNO ══
+  // n = cantidad de farmacias; si no hay dato, se muestra txt y se oculta el tiempo
+  function fcGrupo(letra, n, txt) {
+    document.getElementById('group-letter').textContent = letra;
+    fcSwap('group-name', n == null ? txt : String(n));
+    document.getElementById('group-lbl').textContent = n == null ? '' : n === 1 ? 'farmacia de turno' : 'farmacias de turno';
+    document.getElementById('turno-tiempo').hidden = n == null;
+    document.getElementById('turno-grupo').hidden = !n;
+    pintaTiempo();
+  }
+  function pintaTiempo() {
+    document.getElementById('turno-hero').dataset.fluido = esNoche() ? 'noche' : 'dia';
+    const ar = new Date(Date.now() - 3 * 3600 * 1000), min = ar.getUTCHours() * 60 + ar.getUTCMinutes();
+    const van = (min - 510 + 1440) % 1440, falta = 1440 - van, h = Math.floor(falta / 60), m = falta % 60; // cambia a las 8:30 = minuto 510
+    document.getElementById('turno-falta').textContent = 'Este turno termina en ' + [h ? h + ' h' : '', m ? m + ' min' : ''].filter(Boolean).join(' ');
+    document.getElementById('turno-cambia').textContent = (min < 510 ? 'Hoy' : 'Mañana') + ' a las 8:30 cambia';
+    document.getElementById('turno-barra').style.setProperty('--v', (van / 14.4).toFixed(1) + '%');
+  }
+
   // ══ CARGAR LOCALIDAD ══
   function loadLocality(loc) {
     const data = DB[loc];
@@ -833,8 +897,7 @@
 
     if (!data.calendario || data.calendario.length === 0) {
       currentCAL = {};
-      document.getElementById('group-letter').textContent = '?';
-      document.getElementById('group-name').textContent   = 'Próximamente';
+      fcGrupo('?', null, 'Próximamente');
       document.getElementById('farmacias-list').innerHTML = `
         <div class="coming-soon">
           <h3>Próximamente en ${data.nombre}</h3>
@@ -852,13 +915,11 @@
     document.getElementById('fecha-input').value = key;
 
     if (letra && data.grupos[letra] && data.grupos[letra].length) {
-      document.getElementById('group-letter').textContent = letra;
-      fcSwap('group-name', String(data.grupos[letra].length));
+      fcGrupo(letra, data.grupos[letra].length);
       renderCards(letra, loc);
     } else {
       const sinAnio = !(data[CAL_CAMPOS[now.getFullYear()]] || []).length;
-      document.getElementById('group-letter').textContent = sinAnio ? '?' : '-';
-      fcSwap('group-name', sinAnio ? '—' : '0');
+      fcGrupo('-', null, sinAnio ? 'Calendario pendiente' : 'Sin datos para hoy');
       document.getElementById('farmacias-list').innerHTML = sinAnio
         ? `<div class="coming-soon">
              <h3>Calendario ${now.getFullYear()} pendiente</h3>
@@ -869,8 +930,12 @@
     }
   }
 
+  let cambioT;
   function onLocalityChange() {
-    loadLocality(document.getElementById('locality-select').value);
+    const lista = document.getElementById('farmacias-list'), loc = document.getElementById('locality-select').value;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clearTimeout(cambioT); lista.classList.remove('quieta'); lista.classList.toggle('sale', !quieto);
+    cambioT = setTimeout(() => { lista.classList.remove('sale'); loadLocality(loc); }, quieto ? 0 : 150);
     document.getElementById('result-box').style.display = 'none';
   }
 
@@ -928,7 +993,7 @@
       const filas = await res.json();
       estadoProblemas = {};
       filas.forEach(r => { estadoProblemas[r.farmacia] = { inconveniente: true, motivo: textoAviso(r) }; });
-      if (currentGrupo) renderCards(currentGrupo, currentLocality);
+      if (filas.length && currentGrupo) { document.getElementById('farmacias-list').classList.add('quieta'); renderCards(currentGrupo, currentLocality); } // sin repetir la entrada
     } catch (e) {
       // Sin conexión con Supabase — seguimos mostrando el listado normal
     }
@@ -988,6 +1053,12 @@
     navigator.serviceWorker.register(URL.createObjectURL(blob), { scope: '/' }).catch(() => {});
   }
 
+  // El pin salta al tocar "Cómo llegar"
+  document.getElementById('farmacias-list').addEventListener('click', e => {
+    const b = e.target.closest('.fcard-btn.maps'); if (!b) return;
+    b.classList.remove('salta'); void b.offsetWidth; b.classList.add('salta');
+  });
+
   // ══ ARRANCAR ══
   loadLocality('laferrere');
 
@@ -995,10 +1066,12 @@
   let lastTurnoKey = todayKey();
   setInterval(() => {
     const k = todayKey();
+    if (currentGrupo) pintaTiempo();
     if (k !== lastTurnoKey) { lastTurnoKey = k; loadLocality(currentLocality || 'laferrere'); }
-  }, 60000);
+  }, 15000);
   cargarEstadoProblemas();
   </script>
+<script src="js/fluido.js" defer></script>
 <script src="js/contar.js" defer></script>
 </body>
 </html>
