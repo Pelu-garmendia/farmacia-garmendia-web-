@@ -293,6 +293,23 @@ body{background:#fffaf3}
 .hero-hours{display:flex;align-items:flex-start;gap:9px;font-size:.88rem;line-height:1.5;color:#5c5648;margin:0 0 26px;max-width:420px;animation:up .7s .35s both}
 .hero-hours svg{flex-shrink:0;margin-top:3px;color:#0f766e}
 .hero-hours b{color:#0a3d42}
+/* ─── PORTADA ANIMADA: fondo fluido, entrada corta y latido de WhatsApp ─── */
+.fluido{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:aparece .8s ease-out both}
+.con-fluido .blob{display:none}
+@keyframes aparece{from{opacity:0}}
+.hero-h1,.hero-slogan,.hero-p,.hero-hours,.hero-ctas,.hero-stats{animation:up .5s var(--ease-out) both}
+.hero-slogan{animation-delay:.07s}
+.hero-p{animation-delay:.14s}
+.hero-hours{animation-delay:.2s}
+.hero-ctas{animation-delay:.26s}
+.hero-stats{animation-delay:.32s}
+.hero-stage{animation:llega .8s var(--ease-out) both}
+@keyframes llega{from{transform:translateY(22px) scale(.95)}}
+.wa-fab span svg{animation:latido 7s 3s ease-in-out infinite}
+.wa-fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #c2410c;opacity:0;pointer-events:none;animation:onda 7s 3s ease-out infinite}
+@keyframes latido{0%,9%,100%{transform:scale(1)}2%{transform:scale(1.2)}4%{transform:scale(1)}6%{transform:scale(1.14)}}
+@keyframes onda{0%,1%{opacity:0;transform:scale(1)}2%{opacity:.6}14%,100%{opacity:0;transform:scale(1.65)}}
+@media(prefers-reduced-motion:reduce){.wa-fab span svg,.wa-fab::after{animation:none!important}}
 </style>
 <script>
 /* Si el usuario NO pidió reducir movimiento, los adornos esperan a GSAP (máx. 2,5 s). El texto nunca se oculta. */
@@ -571,6 +588,7 @@ window.addEventListener('DOMContentLoaded', function(){
   window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
 });
 </script>
+<script src="js/fluido.js" defer></script>
 <script src="js/contar.js" defer></script>
 </body>
 </html>
