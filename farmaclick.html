@@ -967,6 +967,7 @@
   //  Se cargan desde /admin. La lectura es pública (clave anon).
   // ══════════════════════════════════════════════════════
   const MOTIVOS_AVISO = {
+    no_hace_turno:    'No hace turno hoy',
     cerrada_temporal: 'Cerrada temporalmente',
     sin_personal:     'Sin personal',
     problema_tecnico: 'Problema técnico',
@@ -985,12 +986,13 @@
 
   async function cargarEstadoProblemas() {
     try {
-      const res = await fetch(SUPABASE_URL + '/rest/v1/turnos_avisos?select=farmacia,motivo,detalle,reabre_hora', {
+      const get = tabla => fetch(SUPABASE_URL + '/rest/v1/' + tabla + '?select=farmacia,motivo,detalle,reabre_hora', {
         headers: { apikey: SUPABASE_ANON_KEY },
         cache: 'no-store'
-      });
-      if (!res.ok) return;
-      const filas = await res.json();
+      }).then(r => r.ok ? r.json() : []).catch(() => []);
+      // Avisos en vivo + los que se cargaron con anticipación para el turno de hoy
+      const [vivos, prog] = await Promise.all([get('turnos_avisos'), get('turnos_avisos_prog')]);
+      const filas = [...prog, ...vivos];   // si hay los dos para la misma farmacia, gana el de ahora
       estadoProblemas = {};
       filas.forEach(r => { estadoProblemas[r.farmacia] = { inconveniente: true, motivo: textoAviso(r) }; });
       if (filas.length && currentGrupo) { document.getElementById('farmacias-list').classList.add('quieta'); renderCards(currentGrupo, currentLocality); } // sin repetir la entrada
