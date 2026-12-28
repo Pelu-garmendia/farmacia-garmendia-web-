@@ -47,6 +47,10 @@ button{font:inherit;cursor:pointer}
 .farm-wrap.on .estado{color:var(--danger)}
 .sw-box{display:flex;flex-direction:column;align-items:center;gap:3px}
 .farm-wrap:last-child{border-bottom:0}
+.pg-fechas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pg-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-left:5px solid var(--danger);border-radius:10px;margin-top:8px;background:var(--aviso-bg)}
+.pg-item b{display:block}.pg-item small{color:var(--muted);display:block}
+.pg-item button{border:0;background:none;color:var(--danger);font:inherit;font-weight:700;padding:8px;cursor:pointer}
 .farm-wrap + .farm-wrap{margin-top:0}
 .msg{min-height:20px;font-size:13.5px;margin:10px 0 0}
 .msg.err{color:var(--danger)}.msg.ok{color:var(--ok)}
@@ -161,6 +165,25 @@ dialog form{padding:18px}
       <div id="lista"></div>
       <p class="msg" id="msg-guardar" role="status"></p>
       <button class="btn" type="button" id="btn-guardar">Guardar cambios</button>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:17px">Programar un aviso</h2>
+      <p class="sub">Si una farmacia te avisa con días que no hace turno, cargalo ahora: aparece solo ese día en FarmaClick y se apaga solo. Cada día va de 8:30 a 8:30 del siguiente.</p>
+      <label for="pg-farm">Farmacia</label>
+      <select id="pg-farm"></select>
+      <div class="pg-fechas">
+        <div><label for="pg-desde">Desde (día del turno)</label><input id="pg-desde" type="date"></div>
+        <div><label for="pg-hasta">Hasta (opcional)</label><input id="pg-hasta" type="date"></div>
+      </div>
+      <label for="pg-motivo">Motivo</label>
+      <select id="pg-motivo"></select>
+      <label for="pg-detalle">Detalle (opcional)</label>
+      <input id="pg-detalle" maxlength="200" placeholder="Ej: la reemplaza Farmacia Valbuena">
+      <p class="msg" id="msg-prog" role="status"></p>
+      <button class="btn" type="button" id="btn-prog">Programar aviso</button>
+      <h3 style="margin:18px 0 6px;font-size:14px">Avisos programados</h3>
+      <div id="pg-lista"><p class="sub">Cargando…</p></div>
     </div>
     </div>
 
@@ -291,6 +314,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_KMW3N1ZQtAbVEwxuBA-Jgw_YrPBkL4m';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const MOTIVOS = {
+  no_hace_turno:    'No hace turno',
   cerrada_temporal: 'Cerrada temporalmente',
   sin_personal:     'Sin personal',
   problema_tecnico: 'Problema técnico',
@@ -358,7 +382,7 @@ $('lista').addEventListener('input', e => {
     e.target.closest('.farm-wrap').querySelector('.f-cont').textContent = e.target.value.length;
 });
 
-const EN_TOAST = new Set(['msg-guardar', 'msg-prod', 'msg-of', 'msg-vis']);
+const EN_TOAST = new Set(['msg-guardar', 'msg-prog', 'msg-prod', 'msg-of', 'msg-vis']);
 let toastT;
 function toast(t, err) {
   let el = $('toast');
@@ -391,6 +415,74 @@ async function cargarAvisos() {
   data.forEach(r => { if (new Date(r.vence_at).getTime() > ahora) avisos[r.farmacia] = r; });   // los vencidos cuentan como apagados
   render();
 }
+
+
+// ── Avisos programados: se cargan antes y aparecen solos el día del turno ──
+function turnoHoyKey() {
+  const d = new Date(Date.now() - (3 * 60 + 8 * 60 + 30) * 60e3);   // hora de Argentina menos 8:30
+  return d.toISOString().slice(0, 10);
+}
+const sumaDias = (k, n) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const fechaTxt = k => new Date(k + 'T12:00:00Z').toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+let programados = [];
+
+function pintaFormProg() {
+  $('pg-farm').innerHTML = farmaciasZona().map(f => `<option value="${esc(f.nombre)}">Farmacia ${esc(f.nombre)}</option>`).join('');
+  $('pg-motivo').innerHTML = Object.entries(MOTIVOS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  const hoy = turnoHoyKey();
+  $('pg-desde').min = hoy; $('pg-hasta').min = hoy;
+}
+
+async function cargarProg() {
+  const hoy = turnoHoyKey();
+  const { data, error } = await sb.from('turnos_avisos_prog').select('*').order('fecha');
+  if (error) { $('pg-lista').innerHTML = '<p class="sub">No se pudieron cargar los avisos programados.</p>'; return; }
+  const viejos = data.filter(r => r.fecha < hoy);
+  if (viejos.length) sb.from('turnos_avisos_prog').delete().lt('fecha', hoy);            // limpia los que ya pasaron
+  programados = data.filter(r => r.fecha >= hoy);
+  pintaProg();
+}
+
+function pintaProg() {
+  if (!programados.length) { $('pg-lista').innerHTML = '<p class="sub">No hay avisos programados.</p>'; return; }
+  const grupos = {};
+  programados.forEach(r => { (grupos[[r.farmacia, r.motivo, r.detalle].join('|')] ||= []).push(r); });
+  $('pg-lista').innerHTML = Object.values(grupos).map(rows => {
+    const r0 = rows[0], rangos = [];
+    rows.forEach(r => {
+      const ult = rangos[rangos.length - 1];
+      if (ult && sumaDias(ult.fin, 1) === r.fecha) ult.fin = r.fecha; else rangos.push({ ini: r.fecha, fin: r.fecha });
+    });
+    const cuando = rangos.map(g => g.ini === g.fin ? fechaTxt(g.ini) : fechaTxt(g.ini) + ' al ' + fechaTxt(g.fin)).join(' · ');
+    return `<div class="pg-item"><div><b>Farmacia ${esc(r0.farmacia)} · ${esc(MOTIVOS[r0.motivo] || r0.motivo)}</b><small>${esc(cuando)}${r0.detalle ? ' · ' + esc(r0.detalle) : ''}</small></div>
+      <button type="button" data-ids="${rows.map(r => r.id).join(',')}" aria-label="Quitar aviso programado de Farmacia ${esc(r0.farmacia)}">Quitar</button></div>`;
+  }).join('');
+}
+
+$('pg-lista').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-ids]'); if (!b) return;
+  b.disabled = true;
+  const { error } = await sb.from('turnos_avisos_prog').delete().in('id', b.dataset.ids.split(','));
+  if (error) { msg('msg-prog', 'No se pudo quitar. Probá de nuevo.', 'err'); b.disabled = false; return; }
+  msg('msg-prog', '✓ Aviso quitado.', 'ok'); cargarProg();
+});
+
+$('btn-prog').addEventListener('click', async () => {
+  const desde = $('pg-desde').value, hasta = $('pg-hasta').value || desde;
+  if (!desde) { msg('msg-prog', 'Elegí el día del turno.', 'err'); return; }
+  if (desde < turnoHoyKey()) { msg('msg-prog', 'Ese día ya pasó.', 'err'); return; }
+  if (hasta < desde) { msg('msg-prog', 'La fecha "hasta" no puede ser anterior a "desde".', 'err'); return; }
+  const filas = [];
+  for (let k = desde; k <= hasta && filas.length < 61; k = sumaDias(k, 1))
+    filas.push({ farmacia: $('pg-farm').value, fecha: k, motivo: $('pg-motivo').value, detalle: $('pg-detalle').value.trim().slice(0, 200) });
+  if (filas.length > 60) { msg('msg-prog', 'Máximo 60 días por vez.', 'err'); return; }
+  const btn = $('btn-prog'); btn.disabled = true;
+  const { error } = await sb.from('turnos_avisos_prog').upsert(filas, { onConflict: 'farmacia,fecha' });
+  btn.disabled = false;
+  if (error) { msg('msg-prog', 'No se pudo programar. Probá de nuevo.', 'err'); return; }
+  msg('msg-prog', filas.length === 1 ? '✓ Aviso programado.' : `✓ Avisos programados (${filas.length} días).`, 'ok');
+  $('pg-detalle').value = ''; cargarProg();
+});
 
 async function guardar() {
   const btn = $('btn-guardar');
@@ -426,6 +518,7 @@ function mostrar(sesion) {
   if (sesion) {
     try { localStorage.setItem('fg_no_contar', '1'); } catch (e) {}   // el contador no cuenta las visitas de este dispositivo
     cargarAvisos();
+    pintaFormProg(); cargarProg();
     moverInd();
   }
 }
